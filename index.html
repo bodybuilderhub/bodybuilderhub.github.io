@@ -4,209 +4,479 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>برنامج Push / Pull / Legs — GymPedia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
-    background: #f6f6f6;
-    color: #202122;
-    font-size: 14.5px;
-    line-height: 1.7;
-  }
-  a { color: #3366cc; text-decoration: none; }
-  a:hover { text-decoration: underline; }
 
-  /* ===== Header (Vector-like) ===== */
+  :root {
+    --bg1: #061527;
+    --bg2: #0a2138;
+    --bg3: #0e2c4a;
+    --panel: rgba(255,255,255,.045);
+    --panel2: rgba(255,255,255,.075);
+    --line: rgba(255,255,255,.14);
+    --line2: rgba(255,255,255,.24);
+    --txt: #e9f2f8;
+    --muted: #a9c4d6;
+    --gold: #f2b433;
+    --cyan: #57d2e8;
+    --green: #4ade80;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+    color: var(--txt);
+    font-size: 15px;
+    line-height: 1.85;
+    min-height: 100vh;
+    background:
+      radial-gradient(1100px 550px at 85% -8%, #17456f 0%, transparent 60%),
+      radial-gradient(900px 520px at -8% 28%, #123a61 0%, transparent 55%),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,.022) 0 2px, transparent 2px 30px),
+      linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg1) 100%);
+    background-attachment: fixed;
+  }
+  a { color: #6fd3ea; text-decoration: none; }
+  a:hover { text-decoration: underline; color: #9ae6f5; }
+
+  /* ===== Reading progress ===== */
+  #prog {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--gold), #ffdd7a);
+    z-index: 200; box-shadow: 0 0 8px rgba(242,180,51,.7);
+    transition: width .1s linear;
+  }
+
+  /* ===== Header ===== */
   header {
-    background: #fff;
-    border-bottom: 1px solid #a2a9b1;
-    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    background: linear-gradient(135deg, #071c33 0%, #0c2b4a 55%, #123a5f 100%);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 4px 18px rgba(0,0,0,.4);
     position: sticky; top: 0; z-index: 50;
   }
   .hwrap {
-    max-width: 1080px; margin: 0 auto; padding: 8px 16px;
+    max-width: 1080px; margin: 0 auto; padding: 9px 16px;
     display: flex; align-items: center; gap: 16px;
   }
-  .logo { display: flex; align-items: center; gap: 8px; }
-  .logo .mark { font-size: 26px; }
-  .logo .name { font-size: 19px; font-weight: 800; color: #202122; }
-  .logo .name span { color: #c98a08; }
-  .logo .tag { font-size: 10.5px; color: #54595d; display: block; margin-top: -3px; }
-  .search {
-    flex: 1; max-width: 460px; display: flex;
+  .logo { display: flex; align-items: center; gap: 9px; }
+  .logo .mark {
+    font-size: 24px; background: rgba(242,180,51,.15);
+    border: 1.5px solid rgba(242,180,51,.5); border-radius: 10px;
+    width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
   }
+  .logo .name { font-size: 20px; font-weight: 900; color: #fff; letter-spacing: .3px; }
+  .logo .name span { color: var(--gold); }
+  .logo .tag { font-size: 10.5px; color: var(--muted); display: block; margin-top: -4px; }
+  .search { flex: 1; max-width: 440px; display: flex; }
   .search input {
-    flex: 1; padding: 7px 12px; font-size: 13.5px;
-    border: 1px solid #a2a9b1; border-left: none;
-    border-radius: 2px 0 0 2px; outline: none; background: #fff;
+    flex: 1; padding: 9px 14px; font-size: 13.5px; font-family: inherit;
+    border: 1.5px solid var(--line2); border-left: none;
+    border-radius: 0 8px 8px 0; outline: none;
+    background: rgba(255,255,255,.08); color: #fff;
   }
-  .search input:focus { border-color: #36c; }
+  .search input::placeholder { color: #8fadc2; }
+  .search input:focus { border-color: var(--gold); }
   .search button {
-    padding: 7px 14px; border: 1px solid #a2a9b1; background: #f8f9fa;
-    border-radius: 0 2px 2px 0; cursor: pointer; font-size: 13px;
+    padding: 9px 18px; border: 1.5px solid var(--gold); background: var(--gold); color: #163033;
+    border-radius: 8px 0 0 8px; cursor: pointer; font-size: 13.5px; font-weight: 800;
+    font-family: inherit;
   }
-  .by { font-size: 11.5px; color: #54595d; white-space: nowrap; }
-  .by b { color: #1d5c62; }
+  .search button:hover { background: #ffca55; }
+  .by { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .by b { color: var(--gold); }
 
-  /* ===== Article layout ===== */
-  .page { max-width: 1080px; margin: 18px auto 0; padding: 0 16px; }
+  /* ===== Layout ===== */
+  .page { max-width: 1080px; margin: 20px auto 0; padding: 0 16px; }
   .article {
-    background: #fff;
-    border: 1px solid #a2a9b1;
-    border-radius: 2px;
-    padding: 24px 34px 30px;
+    background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.03));
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.35);
+    padding: 0 34px 32px;
+    backdrop-filter: blur(3px);
   }
-  h1 { font-size: 27px; font-weight: 400; line-height: 1.3; margin-bottom: 4px; }
-  .hatnote { font-style: italic; color: #54595d; font-size: 13.5px; padding-inline-start: 16px; margin-bottom: 14px; }
-  .subtitle { color: #54595d; font-size: 13px; border-bottom: 1px solid #a2a9b1; padding-bottom: 10px; margin-bottom: 16px; }
+  .hatnote { font-style: italic; color: var(--muted); font-size: 13.5px; padding-inline-start: 16px; margin: 18px 0 8px; }
+  .subtitle { color: var(--muted); font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 16px; }
+
+  /* ===== Hero ===== */
+  .hero {
+    background:
+      radial-gradient(600px 300px at 90% 0%, rgba(87,210,232,.16), transparent 65%),
+      linear-gradient(135deg, #0b2a4d 0%, #103b63 60%, #14507f 100%);
+    color: #fff;
+    margin: 0 -34px 22px;
+    padding: 30px 34px 26px;
+    border-bottom: 3px solid var(--gold);
+    border-radius: 14px 14px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "🏋️";
+    position: absolute; left: 26px; bottom: -28px;
+    font-size: 130px; opacity: .09; transform: rotate(-12deg);
+    pointer-events: none;
+  }
+  .hero .kicker { font-size: 11px; letter-spacing: 5px; font-weight: 800; color: var(--gold); }
+  .hero h1 { color: #fff; font-size: 33px; font-weight: 900; margin: 10px 0 8px; line-height: 1.35; }
+  .hero .hlead { color: #cfe3f2; font-size: 15px; max-width: 760px; line-height: 1.8; }
+  .hero .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .hero .stat {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 10px; padding: 8px 18px; text-align: center; min-width: 92px;
+    backdrop-filter: blur(2px);
+  }
+  .hero .stat b { display: block; font-size: 19px; color: var(--gold); line-height: 1.4; font-weight: 900; }
+  .hero .stat span { font-size: 11.5px; color: #cfe3f2; }
+  .hero .hlinks { margin-top: 18px; position: relative; z-index: 1; }
+  .hero .hlinks a {
+    display: inline-block; background: var(--gold); color: #163033;
+    font-weight: 800; font-size: 13.5px; padding: 9px 22px;
+    border-radius: 24px; text-decoration: none; margin-inline-end: 9px;
+    box-shadow: 0 4px 14px rgba(242,180,51,.3);
+  }
+  .hero .hlinks a:hover { background: #ffca55; text-decoration: none; }
+  .hero .hlinks a.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); box-shadow: none; }
+  .hero .hlinks a.ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ===== Rotating sports quote bar ===== */
+  .qbar {
+    margin: -6px 0 20px;
+    background: linear-gradient(90deg, rgba(242,180,51,.12), rgba(87,210,232,.09));
+    border: 1px solid rgba(242,180,51,.4);
+    border-inline-start: 5px solid var(--gold);
+    border-radius: 10px;
+    padding: 13px 20px;
+    display: flex; align-items: center; gap: 14px;
+    min-height: 62px;
+  }
+  .qbar .qmark { font-size: 30px; color: var(--gold); line-height: 1; }
+  .qbar .qtext { flex: 1; font-size: 14.5px; font-weight: 600; color: #fff; }
+  .qbar .qtext .who { display: block; font-size: 12px; color: var(--gold); font-weight: 800; margin-top: 3px; }
+  .qbar .qnext {
+    background: none; border: 1.5px solid var(--line2); color: var(--muted);
+    border-radius: 50%; width: 34px; height: 34px; cursor: pointer; font-size: 15px;
+    flex: 0 0 auto;
+  }
+  .qbar .qnext:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ===== Definition box ===== */
+  .defbox {
+    background: rgba(87,210,232,.07);
+    border: 1px solid rgba(87,210,232,.35);
+    border-inline-start: 5px solid var(--cyan);
+    border-radius: 10px;
+    padding: 15px 20px; margin: 16px 0;
+    font-size: 15px; line-height: 1.9;
+  }
+
+  /* ===== Principle cards ===== */
+  .cards { display: flex; flex-wrap: wrap; gap: 13px; margin: 18px 0; }
+  .card {
+    flex: 1 1 30%; min-width: 250px;
+    background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--cyan);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+  .card.gold { border-top-color: var(--gold); }
+  .card .ic { font-size: 24px; }
+  .card h4 { font-size: 15px; color: #fff; margin: 8px 0 3px; font-weight: 800; }
+  .card .en2 { font-size: 11.5px; color: var(--cyan); font-weight: 700; display: block; margin-bottom: 6px; }
+  .card.gold .en2 { color: var(--gold); }
+  .card p { font-size: 13.5px; color: #c9dcec; margin: 0; line-height: 1.7; }
 
   /* ===== Infobox ===== */
   .infobox {
     float: left;
     width: 300px;
-    margin: 0 0 16px 24px;
-    border: 1px solid #a2a9b1;
-    background: #f8f9fa;
+    margin: 4px 0 16px 24px;
+    border: 1px solid var(--line2);
+    background: rgba(255,255,255,.06);
     font-size: 13px;
-    line-height: 1.55;
-    border-collapse: collapse;
+    line-height: 1.6;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,.3);
   }
   .infobox .cap {
-    background: #d6d6e5; color: #000;
-    text-align: center; font-weight: 700; font-size: 14.5px;
-    padding: 8px; border: 1px solid #a2a9b1;
+    background: linear-gradient(135deg, #14507f, #1b6399); color: #fff;
+    text-align: center; font-weight: 800; font-size: 15px;
+    padding: 9px; letter-spacing: .3px;
   }
   .infobox .pic {
-    text-align: center; font-size: 60px; padding: 18px 0;
-    background: #eaf1f2; border-bottom: 1px solid #a2a9b1;
+    text-align: center; font-size: 56px; padding: 16px 0;
+    background: rgba(242,180,51,.1); border-bottom: 1px solid var(--line);
   }
-  .infobox .sub { background: #c8ccd1; text-align: center; font-weight: 700; padding: 4px; border: 1px solid #a2a9b1; }
+  .infobox .sub {
+    background: rgba(255,255,255,.13); text-align: center; font-weight: 800;
+    padding: 5px; color: #fff; font-size: 13px;
+    border-bottom: 1px solid var(--line);
+  }
   .infobox table { width: 100%; border-collapse: collapse; }
-  .infobox td { padding: 5px 8px; border: 1px solid #c8ccd1; vertical-align: top; }
-  .infobox td.k { background: #eaecf0; font-weight: 700; width: 42%; color: #202122; }
-  .infobox .filelink { text-align: center; padding: 7px; background: #fff; border-top: 1px solid #c8ccd1; }
-  .infobox .filelink a { font-weight: 700; }
+  .infobox td { padding: 6px 9px; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: top; color: var(--txt); }
+  .infobox td.k { background: rgba(255,255,255,.07); font-weight: 700; width: 42%; color: #fff; }
+  .infobox .filelink { text-align: center; padding: 9px; background: rgba(242,180,51,.14); }
+  .infobox .filelink a { font-weight: 800; color: var(--gold); }
 
-  /* ===== Sections (Vector h2 style) ===== */
+  /* ===== Sections ===== */
   h2 {
-    font-size: 21px; font-weight: 400;
-    border-bottom: 1px solid #a2a9b1;
-    margin: 26px 0 12px; padding-bottom: 4px;
+    font-size: 22px; font-weight: 800; color: #fff;
+    border-bottom: 2px solid rgba(242,180,51,.5);
+    margin: 30px 0 14px; padding-bottom: 7px;
     clear: both;
+    display: flex; align-items: baseline; gap: 10px;
   }
-  h3 { font-size: 17px; font-weight: 700; margin: 20px 0 8px; }
-  h2 .mw, h3 .mw { font-size: 12.5px; font-weight: 400; color: #54595d; margin-inline-start: 8px; }
-  p { margin: 9px 0; }
-  p b, li b { color: #000; }
-  ul, ol { margin: 8px 0 8px 0; padding-inline-start: 26px; }
-  li { margin: 3px 0; }
+  h2::before { content: "▸"; color: var(--gold); font-size: 17px; }
+  h3 { font-size: 17px; font-weight: 800; color: #fff; margin: 22px 0 8px; }
+  h2 .mw, h3 .mw { font-size: 12px; font-weight: 400; color: var(--muted); margin-inline-start: auto; }
+  h2 .mw a, h3 .mw a { color: var(--muted); }
+  p { margin: 10px 0; color: var(--txt); }
+  p b, li b, td b { color: #fff; font-weight: 800; }
+  ul, ol { margin: 9px 0; padding-inline-start: 28px; }
+  li { margin: 4px 0; }
 
   /* ===== TOC ===== */
   .toc {
-    display: table; margin: 14px auto;
-    background: #f8f9fa; border: 1px solid #a2a9b1;
-    padding: 12px 26px; min-width: 320px; font-size: 13.5px;
+    display: table; margin: 18px auto;
+    background: rgba(255,255,255,.06);
+    border: 1px solid var(--line2);
+    border-radius: 12px;
+    padding: 14px 30px; min-width: 340px; font-size: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
   }
-  .toc .toctitle { text-align: center; font-weight: 700; margin-bottom: 6px; }
+  .toc .toctitle {
+    text-align: center; font-weight: 900; margin-bottom: 8px; color: var(--gold);
+    letter-spacing: 2px; font-size: 13.5px;
+  }
   .toc ol { list-style: none; padding: 0; }
-  .toc li { margin: 2px 0; }
-  .toc .num { color: #54595d; margin-inline-end: 6px; }
-  .toc a { color: #3366cc; }
+  .toc li { margin: 4px 0; }
+  .toc .num {
+    display: inline-block; width: 22px; height: 22px; line-height: 22px;
+    text-align: center; background: rgba(87,210,232,.2); color: var(--cyan);
+    border-radius: 6px; font-size: 11.5px; font-weight: 800; margin-inline-end: 8px;
+  }
+  .toc a { color: #dceaf4; }
+  .toc a:hover { color: var(--gold); }
 
   /* ===== Tables ===== */
   table.grid {
-    width: 100%; border-collapse: collapse; margin: 10px 0 16px;
+    width: 100%; border-collapse: collapse; margin: 12px 0 18px;
     font-size: 13.5px;
+    background: rgba(255,255,255,.03);
+    border-radius: 10px;
+    overflow: hidden;
   }
-  table.grid th, table.grid td { border: 1px solid #a2a9b1; padding: 5px 9px; text-align: right; }
-  table.grid th { background: #eaecf0; font-weight: 700; }
-  table.grid tr:nth-child(even) td { background: #f8f9fa; }
-  .num2 { text-align: center; white-space: nowrap; font-weight: 600; }
+  table.grid th, table.grid td { border: 1px solid rgba(255,255,255,.15); padding: 7px 10px; text-align: right; }
+  table.grid th {
+    background: linear-gradient(180deg, #17527f, #123f66);
+    color: #fff; font-weight: 800; font-size: 13.5px;
+  }
+  table.grid tr:nth-child(even) td { background: rgba(255,255,255,.055); }
+  table.grid tr:nth-child(odd) td { background: rgba(255,255,255,.025); }
+  table.grid tr:hover td { background: rgba(87,210,232,.1); }
+  .num2 { text-align: center; white-space: nowrap; font-weight: 700; color: var(--gold); }
   .en { direction: ltr; unicode-bidi: embed; font-family: Consolas, "Segoe UI", Arial; }
-  caption { caption-side: top; font-weight: 700; text-align: right; padding: 4px 0; font-size: 14px; }
+  caption { caption-side: top; font-weight: 800; text-align: right; padding: 4px 0; font-size: 14px; color: #fff; }
 
   /* ===== Week strip ===== */
-  .week { display: flex; gap: 7px; margin: 12px 0 6px; flex-wrap: wrap; }
+  .week { display: flex; gap: 8px; margin: 14px 0 8px; flex-wrap: wrap; }
   .day {
-    flex: 1 1 130px; border: 1px solid #a2a9b1; background: #fff;
-    text-align: center; padding: 7px 4px; border-radius: 2px; font-size: 12.5px;
+    flex: 1 1 132px; border: 1px solid var(--line);
+    background: rgba(255,255,255,.05);
+    text-align: center; padding: 9px 5px; border-radius: 10px; font-size: 12.5px;
+    transition: transform .15s ease;
   }
-  .day .d { color: #54595d; font-size: 11.5px; }
-  .day .t { font-weight: 800; font-size: 13.5px; margin-top: 2px; }
-  .day .f { color: #7d8f92; font-size: 11px; margin-top: 2px; }
-  .day.push .t { color: #1c7a45; } .day.pull .t { color: #215da3; }
-  .day.legs .t { color: #b46a10; } .day.rest .t { color: #7d8f92; }
-  .day.push { background: #f2faf5; } .day.pull { background: #f2f6fc; }
-  .day.legs { background: #fdf8f0; } .day.rest { background: #f4f5f6; }
+  .day:hover { transform: translateY(-3px); }
+  .day .d { color: var(--muted); font-size: 11.5px; }
+  .day .t { font-weight: 900; font-size: 14px; margin-top: 3px; color: #fff; }
+  .day .f { color: #8fadc2; font-size: 11px; margin-top: 3px; }
+  .day.push .t { color: #4ade80; } .day.pull .t { color: #60a5fa; }
+  .day.legs .t { color: #fbbf24; } .day.rest .t { color: #94a3b8; }
+  .day.push { background: rgba(74,222,128,.08); border-color: rgba(74,222,128,.3); }
+  .day.pull { background: rgba(96,165,250,.08); border-color: rgba(96,165,250,.3); }
+  .day.legs { background: rgba(251,191,36,.08); border-color: rgba(251,191,36,.3); }
+  .day.rest { background: rgba(148,163,184,.08); border-color: rgba(148,163,184,.3); }
 
   /* ===== Note boxes ===== */
   .note {
-    background: #f8f9fa; border: 1px solid #c8ccd1;
-    border-inline-start: 4px solid #f2b433;
-    padding: 10px 16px; margin: 12px 0; font-size: 13.5px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid var(--line);
+    border-inline-start: 5px solid var(--gold);
+    border-radius: 10px;
+    padding: 13px 18px; margin: 14px 0; font-size: 14px;
   }
-  .note.green { border-inline-start-color: #1c7a45; }
-  .note.blue { border-inline-start-color: #215da3; }
-  .note.red { border-inline-start-color: #b32424; }
-  .note b { color: #000; }
+  .note.green { border-inline-start-color: #4ade80; background: rgba(74,222,128,.07); }
+  .note.blue { border-inline-start-color: #60a5fa; background: rgba(96,165,250,.07); }
+  .note.red { border-inline-start-color: #f87171; background: rgba(248,113,113,.08); }
+  .note b { color: #fff; }
 
   /* ===== Session blocks ===== */
-  .sess { margin: 14px 0 20px; }
+  .sess { margin: 16px 0 22px; }
   .sess-h {
-    background: #eaecf0; border: 1px solid #a2a9b1; border-bottom: none;
-    padding: 7px 14px; display: flex; align-items: center; gap: 12px;
-    font-weight: 700; font-size: 15px;
+    background: linear-gradient(135deg, #14507f, #0f3a60);
+    border: 1px solid var(--line2); border-bottom: none;
+    padding: 9px 16px; display: flex; align-items: center; gap: 12px;
+    font-weight: 900; font-size: 15.5px; color: #fff;
+    border-radius: 10px 10px 0 0;
   }
-  .sess-h .focus { font-weight: 400; font-size: 13px; color: #54595d; }
-  .sess-h .dur { margin-inline-start: auto; font-size: 12px; background: #fff; border: 1px solid #c8ccd1; padding: 1px 10px; border-radius: 10px; font-weight: 400; }
-  .sess table.grid { margin: 0; font-size: 13px; }
-  .sess table.grid td { padding: 4px 9px; }
-  .sess .idx { color: #9aa0a6; }
-  .sess .note-c { color: #54595d; font-size: 12.5px; }
+  .sess-h .focus { font-weight: 400; font-size: 13px; color: #b9d4e6; }
+  .sess-h .dur {
+    margin-inline-start: auto; font-size: 12px; background: rgba(242,180,51,.2);
+    border: 1px solid rgba(242,180,51,.5); color: var(--gold);
+    padding: 2px 12px; border-radius: 12px; font-weight: 700;
+  }
+  .sess table.grid { margin: 0; font-size: 13px; border-radius: 0 0 10px 10px; }
+  .sess table.grid td { padding: 6px 10px; }
+  .sess .idx { color: #7f9cb3; }
+  .sess .note-c { color: #a9c4d6; font-size: 12.5px; }
 
   /* ===== Library ===== */
-  .lib { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .lib { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
   .lib .grp {
-    flex: 1 1 46%; border: 1px solid #a2a9b1; background: #fff; font-size: 13px;
+    flex: 1 1 46%; border: 1px solid var(--line); background: rgba(255,255,255,.045);
+    font-size: 13px; border-radius: 10px; overflow: hidden;
   }
   .lib .grp h4 {
-    background: #eaecf0; margin: 0; padding: 5px 12px;
-    font-size: 13.5px; border-bottom: 1px solid #a2a9b1;
+    background: linear-gradient(135deg, #17527f, #123f66); margin: 0; padding: 7px 14px;
+    font-size: 13.5px; color: #fff; font-weight: 800;
+    border-bottom: 1px solid var(--line);
   }
-  .lib .grp ul { list-style: none; padding: 6px 12px; margin: 0; }
-  .lib .grp li { display: flex; justify-content: space-between; gap: 8px; padding: 2.5px 0; border-bottom: 1px dashed #eaecf0; }
+  .lib .grp ul { list-style: none; padding: 8px 14px; margin: 0; }
+  .lib .grp li {
+    display: flex; justify-content: space-between; gap: 8px; padding: 4px 0;
+    border-bottom: 1px dashed rgba(255,255,255,.12); color: var(--txt);
+  }
   .lib .grp li:last-child { border-bottom: none; }
-  .lib .tg { color: #54595d; font-size: 11px; white-space: nowrap; }
-  .lib .tg.key { color: #c98a08; font-weight: 700; }
+  .lib .tg { color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .lib .tg.key { color: var(--gold); font-weight: 800; }
 
   /* ===== References ===== */
-  .ref { font-size: 13px; color: #202122; }
-  .ref li { margin: 5px 0; }
-  .ref .marker { color: #3366cc; margin-inline-end: 6px; }
+  .ref { font-size: 13.5px; color: var(--txt); }
+  .ref li { margin: 7px 0; }
+  .ref .marker { color: var(--cyan); font-weight: 900; margin-inline-end: 6px; }
+
+  /* ===== Sports quotes grid ===== */
+  .quotes { display: flex; flex-wrap: wrap; gap: 13px; margin: 16px 0; }
+  .quote {
+    flex: 1 1 31%; min-width: 260px;
+    background: linear-gradient(160deg, rgba(242,180,51,.09), rgba(255,255,255,.03));
+    border: 1px solid rgba(242,180,51,.3);
+    border-radius: 12px;
+    padding: 18px 20px;
+    position: relative;
+    transition: transform .15s ease;
+  }
+  .quote:hover { transform: translateY(-4px); }
+  .quote::before {
+    content: "\201D";
+    position: absolute; top: 2px; inset-inline-end: 14px;
+    font-size: 62px; color: rgba(242,180,51,.35); font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .quote p { font-size: 14.5px; color: #fff; font-weight: 600; margin: 0 0 10px; line-height: 1.8; position: relative; z-index: 1; }
+  .quote .who { font-size: 12.5px; color: var(--gold); font-weight: 800; }
+  .quote .who span { color: var(--muted); font-weight: 400; display: block; font-size: 11.5px; }
+
+  /* ===== FAQ ===== */
+  .faq-intro { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+  details.faq {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin: 10px 0;
+    background: rgba(255,255,255,.045);
+    overflow: hidden;
+  }
+  details.faq summary {
+    cursor: pointer;
+    padding: 13px 17px;
+    font-weight: 800;
+    font-size: 14.5px;
+    color: #fff;
+    background: rgba(255,255,255,.05);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: inherit;
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::before {
+    content: "Q";
+    flex: 0 0 auto;
+    width: 26px; height: 26px;
+    background: linear-gradient(135deg, var(--cyan), #2b9fb8);
+    color: #062033;
+    border-radius: 50%;
+    font-size: 13px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  details.faq summary::after {
+    content: "+";
+    margin-inline-start: auto;
+    font-size: 21px; font-weight: 400; color: var(--muted);
+    line-height: 1;
+  }
+  details.faq[open] summary {
+    background: rgba(87,210,232,.12);
+    border-bottom: 1px solid var(--line);
+  }
+  details.faq[open] summary::after { content: "\2212"; color: var(--cyan); }
+  details.faq .ans {
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #d5e6f1;
+  }
+  details.faq .ans b { color: #fff; }
+  details.faq .ans ul { margin: 7px 0; }
 
   /* ===== Comments ===== */
   .comments-box {
-    border: 1px solid #a2a9b1; background: #fff; padding: 14px 18px; margin-top: 10px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.04);
+    padding: 16px 18px; margin-top: 12px; border-radius: 12px;
   }
-  .comments-fallback { font-size: 13.5px; background: #f8f9fa; border: 1px dashed #a2a9b1; padding: 10px 14px; margin-bottom: 12px; }
+  .comments-fallback {
+    font-size: 13.5px; background: rgba(242,180,51,.08);
+    border: 1px dashed rgba(242,180,51,.5); padding: 11px 15px;
+    margin-bottom: 14px; border-radius: 8px; color: var(--txt);
+  }
 
   /* ===== Footer ===== */
   footer {
-    max-width: 1080px; margin: 14px auto 30px; padding: 0 16px;
-    font-size: 12px; color: #54595d; text-align: center;
+    max-width: 1080px; margin: 18px auto 34px; padding: 0 16px;
+    font-size: 12.5px; color: var(--muted); text-align: center;
   }
-  footer .line { border-top: 1px solid #c8ccd1; padding-top: 8px; }
-  footer b { color: #1d5c62; }
+  footer .line {
+    border-top: 1px solid var(--line); padding-top: 12px;
+    background: rgba(255,255,255,.03); border-radius: 10px; padding: 12px 16px;
+    border: 1px solid var(--line);
+  }
+  footer b { color: var(--gold); }
 
   @media (max-width: 760px) {
     .infobox { float: none; width: 100%; margin: 0 0 14px; }
     .lib .grp { flex: 1 1 100%; }
     .search { display: none; }
-    .article { padding: 16px; }
+    .article { padding: 0 16px 24px; }
+    .hero { margin: 0 -16px 20px; padding: 24px 16px 22px; }
+    .hero h1 { font-size: 25px; }
+    h2 { font-size: 19px; }
+    .quote, .card { flex: 1 1 100%; }
   }
 </style>
 </head>
 <body>
+
+<div id="prog"></div>
 
 <header>
   <div class="hwrap">
@@ -228,8 +498,33 @@
 <div class="page">
 <div class="article">
 
-  <h1>برنامج Push / Pull / Legs</h1>
-  <div class="hatnote">مقال رئيسي: <a href="#s1">تدريب القوة</a> — للمستوى المتوسط ·6 أيام فالأسبوع</div>
+  <div class="hero">
+    <div class="kicker">GYMPEDIA · TRAINING SCIENCE</div>
+    <h1>برنامج Push / Pull / Legs</h1>
+    <div class="hlead">
+      برنامج تدرين احترافي للمستوى المتوسط —6 أيام فالأسبوع،42 حركة، نسختان (A/B) مع شرح كامل على
+      <b style="color:#f2b433">الميسيكيوليشن</b>، أجواء رياضية، وأجوبة على أكثر الأسئلة شيوعاً.
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>أيام تدرين</span></div>
+      <div class="stat"><b>42</b><span>حركة</span></div>
+      <div class="stat"><b>6-8</b><span>أسابيع</span></div>
+      <div class="stat"><b>RPE 7-8</b><span>مستوى الشدة</span></div>
+      <div class="stat"><b>PDF</b><span>4 صفحات</span></div>
+    </div>
+    <div class="hlinks">
+      <a href="Gym-Program-PPL.pdf" target="_blank">📥 تحميل الـ PDF</a>
+      <a class="ghost" href="#s3">ابدأ البرنامج ↓</a>
+    </div>
+  </div>
+
+  <div class="qbar">
+    <span class="qmark">❝</span>
+    <span class="qtext" id="qrot">الم تألمك؟ ألمك حاد؟ — <span class="who">أرنولد شوارزينيغر</span></span>
+    <button class="qnext" onclick="nextQuote()" title="الاقتباس الجايين">↻</button>
+  </div>
+
+  <div class="hatnote">مقال رئيسي: <a href="#s0">تدريب القوة</a> — للمستوى المتوسط ·6 أيام فالأسبوع</div>
   <div class="subtitle">من GymPedia — الموسوعة الحرة. آخر تعديل:28 دجنبر2026</div>
 
   <div class="infobox">
@@ -254,22 +549,76 @@
 
   <p>البرنامج كيركّز على <b>الحركات الأساسية المركّبة</b> (<span class="en">Barbell Bench Press, Squat, Row...</span>) بأوزان ثقيلة وتكرارات متوسطة، مضاف ليها حركات <span class="en">isolation</span> لبناء التوازن العضلي. التقدّم كيمشي بـ <b>التحميل التدريجي</b> (<span class="en">progressive overload</span>): كتزيد الوزن كل ما وصلت أعلى عدد التكرارات.</p>
 
+  <h2 id="s0">شنو هي الميسيكيوليشن؟ <span class="mw">[<a href="#s0">تعديل</a>]</span></h2>
+
+  <div class="defbox">
+    <b>تعريف:</b> <b>الميسيكيوليشن</b> (بالفرنسية <span class="en">Musculation</span>، وبالإنجليزية <span class="en">Bodybuilding / Resistance Training</span>) هي نشاط رياضي مبني على <b>المقاومة</b> — كتخدم عضلاتك ضد حمل خارجي (باربل، دومبل، ماكينات، كابلات) باش تزيد فـ <b>الكتلة العضلية</b>، <b>القوة</b>، <b>المظهر</b>، و<b>الأداء</b>. هادي ماشي غير "رفع الأوزان": هي علم كيركّز على الأداء الصحيح، التحميل التدريجي، التغذية، والاستشفاء.
+  </div>
+
+  <p>الميسيكيوليشن كتنبّه العضلة عن طريق <b>التوتر الميكانيكي</b> (<span class="en">mechanical tension</span>) و<b>الإجهاد الأيضي</b> (<span class="en">muscle damage / metabolic stress</span>)، ومن بعد العضلة كتتعافى وكتكبر — هادي هي عملية الـ <span class="en">hypertrophy</span>. باش توصل لنتيجة، خاصك3 أركان تخدمو مع بعضياتهم:</p>
+
+  <div class="cards">
+    <div class="card gold">
+      <span class="ic">🏋️</span>
+      <h4>التدريب</h4>
+      <span class="en2">TRAINING</span>
+      <p>حِمل ثقيل، مدى أوسع من التكرارات، وتحميل تدريجي مستمر. بلا زيادة فالحمل، العضلة ما غاديش تتكيف.</p>
+    </div>
+    <div class="card gold">
+      <span class="ic">🥗</span>
+      <h4>التغذية</h4>
+      <span class="en2">NUTRITION</span>
+      <p>بروتين <span class="en">1.6-2.2g</span> لكل كيلو، سعرات كافية (فائض للكتلة، عجز للخسارة)، وكارب قبل التمرين.</p>
+    </div>
+    <div class="card gold">
+      <span class="ic">😴</span>
+      <h4>الاستشفاء</h4>
+      <span class="en2">RECOVERY</span>
+      <p>نوم7-9 سوايع + أيام راحة. العضلة ما كتكبرش فالجيم — كتكبر فالوقت اللي كترتاح فيه.</p>
+    </div>
+    <div class="card">
+      <span class="ic">📈</span>
+      <h4>التحميل التدريجي</h4>
+      <span class="en2">PROGRESSIVE OVERLOAD</span>
+      <p>زيد الوزن ولا التكرارات أسبوعياً. هادي هي القاعدة رقم واحد فالبناء العضلي — بلاها، ما كاينش تقدّم.</p>
+    </div>
+    <div class="card">
+      <span class="ic">🎯</span>
+      <h4>الانتظام</h4>
+      <span class="en2">CONSISTENCY</span>
+      <p>أحسن برنامج فالدنيا ما عندو منين إلا كنتي منتظيم —6-8 أسابيع على الأقل قبل ما تحكم على النتيجة.</p>
+    </div>
+    <div class="card">
+      <span class="ic">📝</span>
+      <h4>التسجيل</h4>
+      <span class="en2">TRACKING</span>
+      <p>سجّل كل حصة (وزن + تكرارات). بلا تسجيل ما غاديش تعرف واش تقدّمتي ولا فين خاصك تعدّل.</p>
+    </div>
+  </div>
+
+  <div class="note blue">
+    <b>⚡ فوائد الميسيكيوليشن:</b> زيادة فالكتلة العضلية والقوة · وضعية جسدية أحسن · حرق سعرات أعلى حتى وانت مرتاح · عظام أقوى · تحسّن فالثقة والتركيز · تحسّن فالصحة العامة وتقليل خطر الإصابات.
+  </div>
+
   <div class="toc">
     <div class="toctitle">المحتويات</div>
     <ol>
-      <li><span class="num">1</span><a href="#s1">نظرة عامة</a></li>
-      <li><span class="num">2</span><a href="#s2">توزيع أيام الأسبوع</a></li>
-      <li><span class="num">3</span><a href="#s3">البرنامج — النصف الأول (A)</a></li>
-      <li><span class="num">4</span><a href="#s4">البرنامج — النصف الثاني (B)</a></li>
-      <li><span class="num">5</span><a href="#s5">دليل الحركات حسب العضلة</a></li>
-      <li><span class="num">6</span><a href="#s6">كيفاش تقدّم</a></li>
-      <li><span class="num">7</span><a href="#s7">التسخين والنظام الغذائي</a></li>
-      <li><span class="num">8</span><a href="#s8">المراجع والتنويه</a></li>
-      <li><span class="num">9</span><a href="#s9">التعليقات</a></li>
+      <li><span class="num">1</span><a href="#s0">شنو هي الميسيكيوليشن؟</a></li>
+      <li><span class="num">2</span><a href="#s1">نظرة عامة على البرنامج</a></li>
+      <li><span class="num">3</span><a href="#s2">توزيع أيام الأسبوع</a></li>
+      <li><span class="num">4</span><a href="#s3">البرنامج — النصف الأول (A)</a></li>
+      <li><span class="num">5</span><a href="#s4">البرنامج — النصف الثاني (B)</a></li>
+      <li><span class="num">6</span><a href="#s5">دليل الحركات حسب العضلة</a></li>
+      <li><span class="num">7</span><a href="#s6">كيفاش تقدّم</a></li>
+      <li><span class="num">8</span><a href="#s7">التسخين والنظام الغذائي</a></li>
+      <li><span class="num">9</span><a href="#quotes">أجواء رياضية — اقتباسات</a></li>
+      <li><span class="num">10</span><a href="#faq">الأسئلة الشائعة (FAQ)</a></li>
+      <li><span class="num">11</span><a href="#s8">المراجع والتنويه</a></li>
+      <li><span class="num">12</span><a href="#s9">التعليقات</a></li>
     </ol>
   </div>
 
-  <h2 id="s1">نظرة عامة <span class="mw">[<a href="#s1">تعديل</a>]</span></h2>
+  <h2 id="s1">نظرة عامة على البرنامج <span class="mw">[<a href="#s1">تعديل</a>]</span></h2>
   <table class="grid">
     <tr><th style="width:24%">النقطة</th><th>التفصيل</th></tr>
     <tr><td>نظام التدريب</td><td><span class="en">Push / Pull / Legs</span> مكرّر مرتين فالسيمانة (نسخة A + نسخة B)</td></tr>
@@ -282,7 +631,7 @@
   <div class="note">
     <b>📌 القواعد ديال الذهب:</b>
     <ul>
-      <li><b>التسخين:</b>5-10 دقايق <span class="en">cardio</span> + جوج مجموعات خفيفين على نفس الحركة.</li>
+      <li><b>التسخين:</b> 5-10 دقايق <span class="en">cardio</span> + جوج مجموعات خفيفين على نفس الحركة.</li>
       <li><b>الأداء:</b> <span class="en">full range of motion</span> ديما، بلا <span class="en">momentum</span> و بلا قفز فالوزن.</li>
       <li><b>التنفس:</b> شهيق قبل النزول، زفير فالجهد.</li>
       <li><b>التسجيل:</b> سجّل كل حصة (وزن + تكرارات) — بلا تسجيل ما غاديش تعرف واش تقدّمتي.</li>
@@ -308,9 +657,9 @@
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
       <tr><td class="num2 idx">1</td><td class="en">Barbell Bench Press</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الحركة الأساسية — زيد الوزن تدريجياً</td></tr>
-      <tr><td class="num2 idx">2</td><td class="en">Incline Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">زاوية30° — Upper Chest</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Incline Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">زاوية 30° — Upper Chest</td></tr>
       <tr><td class="num2 idx">3</td><td class="en">Seated Dumbbell Shoulder Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">Back مستقيم على البنك</td></tr>
-      <tr><td class="num2 idx">4</td><td class="en">Cable Fly</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت2 ثواني فالانقباض</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Cable Fly</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت ثانيتين فالانقباض</td></tr>
       <tr><td class="num2 idx">5</td><td class="en">Dumbbell Lateral Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">Side Delts — وزن خفيف</td></tr>
       <tr><td class="num2 idx">6</td><td class="en">Triceps Rope Pushdown</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">مكبس مراسي — انقباض فالنهاية</td></tr>
       <tr><td class="num2 idx">7</td><td class="en">Overhead Dumbbell Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Long Head Triceps</td></tr>
@@ -340,7 +689,7 @@
       <tr><td class="num2 idx">3</td><td class="en">Romanian Deadlift</td><td class="num2">3 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">نزول تحكمي حتى تحس بالاتنساح</td></tr>
       <tr><td class="num2 idx">4</td><td class="en">Lying Leg Curl</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت فوق ثانيتين</td></tr>
       <tr><td class="num2 idx">5</td><td class="en">Leg Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">إنهاء على Quads</td></tr>
-      <tr><td class="num2 idx">6</td><td class="en">Standing Calf Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">تأخير فالهبوط2-3 ثواني</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Standing Calf Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">تأخير فالهبوط 2-3 ثواني</td></tr>
       <tr><td class="num2 idx">7</td><td class="en">Hanging Leg Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Core — بلا تأرجح</td></tr>
     </table>
   </div>
@@ -394,7 +743,7 @@
   <div class="lib">
     <div class="grp"><h4>Chest —7 حركات</h4><ul>
       <li><span class="en">Barbell Bench Press</span><span class="tg key">أساسية</span></li>
-      <li><span class="en">Incline Barbell Press</span><span class="tg">زاوية30°</span></li>
+      <li><span class="en">Incline Barbell Press</span><span class="tg">زاوية 30°</span></li>
       <li><span class="en">Incline Dumbbell Press</span><span class="tg">العلوي</span></li>
       <li><span class="en">Flat Dumbbell Press</span><span class="tg">مسطح</span></li>
       <li><span class="en">Cable Fly</span><span class="tg">عزل</span></li>
@@ -464,28 +813,165 @@
     <b>📈 الـ Progressive Overload:</b>
     <ul>
       <li>وصلت أعلى تكرارات فالمجموعة الأساسية؟ زيد <b>2.5kg</b> (أعلى/تقل) و <b>5kg</b> (ساقين) و عاود من أسفل المدى.</li>
-      <li>الأداء نقص3 مجموعات متتالية؟ نزل الوزن شوية و عاود بناء — الأهم هو الأداء ماشي الرقم.</li>
-      <li>كل6-8 أسابيع: أسبوع <span class="en">deload</span> = نفس الحركات ولكن بـ50-60% ديال الوزن.</li>
+      <li>الأداء نقص 3 مجموعات متتالية؟ نزل الوزن شوية و عاود بناء — الأهم هو الأداء ماشي الرقم.</li>
+      <li>كل 6-8 أسابيع: أسبوع <span class="en">deload</span> = نفس الحركات ولكن بـ 50-60% ديال الوزن.</li>
       <li>سجّل كل حصة فدفتر ولا <span class="en">app</span> — بلا تسجيل ما كاينش تقدّم واضح.</li>
     </ul>
   </div>
 
   <h2 id="s7">التسخين والنظام الغذائي <span class="mw">[<a href="#s7">تعديل</a>]</span></h2>
   <div class="note blue">
-    <b>🔥 قبل كل حصة:</b>5-10 دقايق <span class="en">cardio</span> خفيف + مجموعتين متدرّجين على الحركة الأساسية (من50% لـ75% ديال وزن الشغل).
+    <b>🔥 قبل كل حصة:</b> 5-10 دقايق <span class="en">cardio</span> خفيف + مجموعتين متدرّجين على الحركة الأساسية (من 50% لـ 75% ديال وزن الشغل).
   </div>
   <ul>
     <li><b>البروتين:</b> <span class="en">1.6-2.2g</span> لكل كيلو من وزنك فاليوم.</li>
-    <li><b>النوم:</b>7-9 سوايع — العضلات كتكبر فالنوم ماشي فالجيم.</li>
-    <li><b>السعرات:</b> خفّف10-20% إلا بغيتي تخسّر، زايد10% إلا بغيتي تزيد فالكتلة.</li>
+    <li><b>النوم:</b> 7-9 سوايع — العضلات كتكبر فالنوم ماشي فالجيم.</li>
+    <li><b>السعرات:</b> خفّف 10-20% إلا بغيتي تخسّر، زايد 10% إلا بغيتي تزيد فالكتلة.</li>
     <li><b>الماء:</b> لتر ونص فالنهار على الأقل، وزيد شوية فالجيم.</li>
   </ul>
+
+  <h2 id="quotes">أجواء رياضية — اقتباسات <span class="mw">[<a href="#quotes">تعديل</a>]</span></h2>
+  <p>كلمات كتعطيك القوة ملي توصل لنقطة التعب — من أحسن لاعبين و مدربين فالعالم:</p>
+
+  <div class="quotes">
+    <div class="quote">
+      <p>"ما تقلقش من الألم اليوم... تعلّم باش تعيش باقي حياتك بصفة بطل."</p>
+      <div class="who">Muhammad Ali<span>أعظم ملاكم فالتاريخ</span></div>
+    </div>
+    <div class="quote">
+      <p>"آخر 3 ولا4 تكرارات هي اللي كيخليو العضلة تكبر."</p>
+      <div class="who">Arnold Schwarzenegger<span>7× Mr. Olympia</span></div>
+    </div>
+    <div class="quote">
+      <p>"الحديد ما كيكذبش عليك أبداً — كيعطيك ديما حسب اللي عطيتيه."</p>
+      <div class="who">Arnold Schwarzenegger<span>أسطورة كمال الأجسام</span></div>
+    </div>
+    <div class="quote">
+      <p>"كلشي باغي يولي بوديبلدر... ولكن حتى واحد ما باغي يرفع الأوزان الثقيلة."</p>
+      <div class="who">Ronnie Coleman<span>8× Mr. Olympia</span></div>
+    </div>
+    <div class="quote">
+      <p>"القوة ما كتجيش من حجم الجسم... كتجيش من راسك."</p>
+      <div class="who">Ronnie Coleman<span>8× Mr. Olympia</span></div>
+    </div>
+    <div class="quote">
+      <p>"ما خاصكش تكون مثالي باش تبدا... ولكن خاصك تبدا باش تولي مثالي."</p>
+      <div class="who">Zig Ziglar<span>محفّز و مطوّر ذات</span></div>
+    </div>
+  </div>
+
+  <div class="note gold" style="border-inline-start-color:#f2b433;background:rgba(242,180,51,.08)">
+    <b>🔥 القاعدة اللي كيتفقو عليها كامل:</b> النتيجة ماشي فالجيم وحدة — الجيم كيخليك تتعب، التغذية كتعطيك المادة، والنوم كيخلّي الجسم يصايب. <b>خلي الثلاثة مجموعات وحدة.</b>
+  </div>
+
+  <h2 id="faq">الأسئلة الشائعة (FAQ) <span class="mw">[<a href="#faq">تعديل</a>]</span></h2>
+  <p class="faq-intro">أكثر الأسئلة اللي كيطرحها الناس على اللياقة و كمال الأجسام فالنت — مع أجوبة مباشرة و عملية:</p>
+
+  <details class="faq" open>
+    <summary>شحال من مرة فالسيمانة خاصني نتمرن؟</summary>
+    <div class="ans">
+      حسب المستوى: <b>المبتدئ</b> 3-4 مرات (تكفي) — <b>المتوسط</b> 5-6 مرات وهو حالتك فهاد المقال (PPL مكرر =6 أيام) — <b>المتقدّم</b> 6-7 مع توزيع أحسن للأحمال.
+      <br>القاعدة: <b>كل عضلة خاصها تتدرب مرتين فالسيمانة</b> على الأقل باش النمو يكون أحسن — وهادشي علاش PPL مكرر كيخدم مزيان.
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>واش خاصني ندير كارديو؟ وفين نحطّو فالبرنامج؟</summary>
+    <div class="ans">
+      <b>إيه</b> — الكارديو مهم للصحة، الاستشفاء، وتحمّل أحمال أثقل. الخيارات:
+      <ul>
+        <li><b>أحسن وقت:</b> بعد التمرين ولا على حدة (فوق الـ NEAT اليومي)</li>
+        <li><b>الكمية:</b> 2-4 جلسات فسيمانة، 20-30 دقيقة <span class="en">LISS</span> (مشي سريع/دراجة)</li>
+        <li>بلا ما تخاف — الكارديو المعقول ما كيحرقش العضلة، والعكس: الكارديو القليل كيحسّن الاستشفاء</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>شحال ناكل بروتين فاليوم؟ وواش خاصني مكمّلات؟</summary>
+    <div class="ans">
+      <b>البروتين:</b> <span class="en">1.6-2.2g</span> لكل كيلو من وزنك — مثال:80 كيلو = <b>128-176g</b> فاليوم، موزّعين على 3-4 وجبات.
+      <br><b>المكمّلات:</b> ماشي ضرورية إلا كنتي كتأكل مزيان، ولكن <b>3 وحدات مفيدة فعلاً</b>:
+      <ul>
+        <li><b>Creatine Monohydrate</b> — 5g فاليوم (أحسن مكمّل مثبت علمياً)</li>
+        <li><b>Whey Protein</b> — إلا صعّب عليك توصل للبروتين من الأكل</li>
+        <li><b>Caffeine</b> — قبل التمرين للطاقة (اختياري)</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>علاش ما كنزيدش فالوزن حيت كنتمن بزاف؟</summary>
+    <div class="ans">
+      الأسباب الأشهر:
+      <ul>
+        <li><b>السعرات:</b> كتأكل بحال اللي كتخرج — خاصك <b>فائض سعري خفيف</b> (200-300 سعرة)</li>
+        <li><b>ما كتسجّلش:</b> بلا تسجيل ما غاديش تعرف واش فعلاً كتزيد فالحمل</li>
+        <li><b>التحميل التدريجي:</b> كتعمل نفس الأوزان كل أسبوع = العضلة ما عندها سبب تتكيف</li>
+        <li><b>النوم و الستريس:</b> قلة النوم كتزيد الكورتيزول و كتقلّل النمو</li>
+      </ul>
+      الحل: سجّل كل حصة، زايد وزن شوية كل ما وصلت أعلى تكرارات، وكل مزيان، ونم 7-9 سوايع.
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>شحال كياخد الوقت باش نشوف نتائج؟</summary>
+    <div class="ans">
+      <ul>
+        <li><b>2-4 أسابيع:</b> تحس بالقوة و الطاقة (تكيف عصبي)</li>
+        <li><b>6-8 أسابيع:</b> الفرق يبدا يبان فالمirror و فالأوزان</li>
+        <li><b>3-6 شهور:</b> نتائج واضحة للناس اللي ما كيعرفوكش</li>
+        <li><b>عام كامل:</b> تحوّل حقيقي — الانتظام هو السر</li>
+      </ul>
+      خاصك <b>6-8 أسابيع على الأقل</b> قبل ما تحكم على أي برنامج.
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>واش الألم اللاحق (DOMS) معناه أن التمرين كان مزيان؟</summary>
+    <div class="ans">
+      <b>لا بالضرورة.</b> الألم اللاحق (<span class="en">DOMS</span>) كيأثر على <b>المحفّزات</b> كثر من الكتلة العضلية، وكيقل مع الوقت (التكيّف).
+      <br>المؤشرات الحقيقية للتمرين المزيان: <b>1.</b> تحس بالتوتر فالعضلة (<span class="en">mind-muscle connection</span>) · <b>2.</b> كتزيد فالحمل أو التكرارات أسبوعياً · <b>3.</b> الأداء كيتحسّن.
+      <br>وبالنسبة للـ DOMS: عادي، ولكن <b>ألم حاد فالمفصل = وقّف الحركة</b> واستشر مختص.
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>واش نكمل التمرين إلا كنت مريض ولا مصاب؟</summary>
+    <div class="ans">
+      <b>قاعدة عامة:</b> الألم فوق العضلة (DOMS) = تكمل عادي. <b>ألم فالمفصل أو الرباط</b> = وقّف الحركة التي كتسبب الألم واستشر مختص.
+      <br>وإلا كنت مريض بحرارة أو انفلونزا: <b>راحة كاملة</b> — التمرين كيضعف المناعة أكثر.
+      <br>ملاحظة: ماشي كل الألم مؤشر تقدّم — الاستشفاء المزيان (نوم + أكل) أهم من مطاردة الألم.
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>واش البرنامج هادو صالح للنساء تاني؟</summary>
+    <div class="ans">
+      <b>إيه،100%.</b> المبادئ نفسها (تحميل تدريجي، بروتين كافي، استشفاء) كتطبق على الجميع.
+      <br>الفرق فقط: النسب و الأهداف — إلا كان الهدف <b>تنشيف</b>، زايد الكارديو شوية و عجز سعري خفيف؛ وإن كان الهدف <b>كتلة عضلية</b>، كمّل بحال ما هو.
+      <br>ماشي صحيح أن التمرين بوزن ثقيل غادي يخلي المرأة "متكتلة" — هادشي كيحتاج هرمونات ما كيتملكهاش بشكل طبيعي.
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>واش نقدر ندمج ديدليفت مع البرنامج؟ فين؟</summary>
+    <div class="ans">
+      <b>إيه</b> — ولكن <span class="en">Deadlift</span> ثقيل بزاف على <span class="en">CNS</span>، علاش كننصحو:
+      <ul>
+        <li><b>أحسن مكان:</b> PULL A أول حركة (4 × 5-6) و نقص من حجم Row شوية</li>
+        <li>ولا <b>مرة فسيمانة فقط</b> مع <span class="en">RDL</span> باقي أيام الظهر</li>
+        <li>بلا ما تزيد Deadlift و RDL ثقيلين فالحصة نفسهم — الاستشفاء غادي يأثر</li>
+      </ul>
+    </div>
+  </details>
 
   <h2 id="s8">المراجع والتنويه <span class="mw">[<a href="#s8">تعديل</a>]</span></h2>
   <ol class="ref">
     <li><span class="marker">^</span> American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i> — التسخين والتقدّم بالتحميل التدريجي.</li>
     <li><span class="marker">^</span> National Strength and Conditioning Association. <i>NSCA's Essentials of Strength Training and Conditioning</i> — تقسيم PPL وكفاءة التكرارات المتوسطة.</li>
-    <li><span class="marker">^</span> Schoenfeld et al. (2016). <i>Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training</i> — المدى ديال التكرارات6-12.</li>
+    <li><span class="marker">^</span> Schoenfeld et al. (2016). <i>Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training</i> — المدى ديال التكرارات 6-12.</li>
+    <li><span class="marker">^</span> Helms et al. (2014). <i>Evidence-based recommendations for natural bodybuilding contest preparation</i> — البروتين و التوزيع الغذائي.</li>
   </ol>
   <div class="note red">
     <b>⚠️ تنويه:</b> هاد المقال لأغراض تثقيفية شخصية وماشي نصيحة طبية — استشير <span class="en">professional</span> قبل ما تبدا أي برنامج، خصوصاً إلا عندك إصابة سابقة.
@@ -507,7 +993,7 @@
         data-reactions-enabled="1"
         data-emit-metadata="0"
         data-input-position="bottom"
-        data-theme="light"
+        data-theme="dark"
         data-lang="ar"
         crossorigin="anonymous"
         async>
@@ -520,7 +1006,7 @@
 
 <footer>
   <div class="line">
-    💪 <b>GymPedia</b> — مقال شخصي صنع بـ ❤️ من طرف <b>wassime</b> ·2026 ·
+    💪 <b>GymPedia</b> — مقال شخصي صنع بـ ❤️ من طرف <b>wassime</b> · 2026 ·
     كيتشارك بهاد الترخيص: حر للنسخ مع الإسناد ·
     <a href="Gym-Program-PPL.pdf" target="_blank">نسخة PDF</a> ·
     <a href="https://github.com/wassime14/wassime14.github.io">المصدر على GitHub</a>
@@ -532,6 +1018,38 @@ function findInPage() {
   var q = document.getElementById('q').value.trim();
   if (q) window.find ? window.find(q) : null;
 }
+
+/* Reading progress bar */
+window.addEventListener('scroll', function () {
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+  document.getElementById('prog').style.width = pct + '%';
+});
+
+/* Rotating sports quotes */
+var QUOTES = [
+  ["ما تقلقش من الألم اليوم... تعلّم باش تعيش باقي حياتك بصفة بطل.", "Muhammad Ali"],
+  ["آخر 3 ولا4 تكرارات هي اللي كيخليو العضلة تكبر.", "Arnold Schwarzenegger"],
+  ["الحديد ما كيكذبش عليك أبداً — كيعطيك ديما حسب اللي عطيتيه.", "Arnold Schwarzenegger"],
+  ["كلشي باغي يولي بوديبلدر... ولكن حتى واحد ما باغي يرفع الأوزان الثقيلة.", "Ronnie Coleman"],
+  ["القوة ما كتجيش من حجم الجسم... كتجيش من راسك.", "Ronnie Coleman"],
+  ["ما خاصكش يكون مثالي باش تبدا... ولكن خاصك تبدا باش تولي مثالي.", "Zig Ziglar"],
+  ["النتيجة ماشي فالجيم وحدة — الجيم كيخليك تتعب، الأكل كيعطيك المادة، والنوم كيخلّي الجسم يصايب.", "GymPedia"]
+];
+var qi = 0;
+function renderQuote() {
+  var el = document.getElementById('qrot');
+  if (!el) return;
+  el.style.opacity = 0;
+  setTimeout(function () {
+    el.innerHTML = QUOTES[qi][0] + ' <span class="who">' + QUOTES[qi][1] + '</span>';
+    el.style.transition = 'opacity .4s';
+    el.style.opacity = 1;
+  }, 250);
+}
+function nextQuote() { qi = (qi + 1) % QUOTES.length; renderQuote(); }
+setInterval(nextQuote, 7000);
 </script>
 
 </body>
