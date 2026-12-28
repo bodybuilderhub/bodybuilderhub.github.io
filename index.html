@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>برنامج Push / Pull / Legs — GymPedia</title>
+<title>برامج التدريب — GymPedia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -43,7 +43,6 @@
   a { color: #6fd3ea; text-decoration: none; }
   a:hover { text-decoration: underline; color: #9ae6f5; }
 
-  /* ===== Reading progress ===== */
   #prog {
     position: fixed; top: 0; left: 0; height: 3px; width: 0%;
     background: linear-gradient(90deg, var(--gold), #ffdd7a);
@@ -51,7 +50,6 @@
     transition: width .1s linear;
   }
 
-  /* ===== Header ===== */
   header {
     background: linear-gradient(135deg, #071c33 0%, #0c2b4a 55%, #123a5f 100%);
     border-bottom: 3px solid var(--gold);
@@ -71,7 +69,7 @@
   .logo .name { font-size: 20px; font-weight: 900; color: #fff; letter-spacing: .3px; }
   .logo .name span { color: var(--gold); }
   .logo .tag { font-size: 10.5px; color: var(--muted); display: block; margin-top: -4px; }
-  .search { flex: 1; max-width: 440px; display: flex; }
+  .search { flex: 1; max-width: 380px; display: flex; }
   .search input {
     flex: 1; padding: 9px 14px; font-size: 13.5px; font-family: inherit;
     border: 1.5px solid var(--line2); border-left: none;
@@ -86,10 +84,25 @@
     font-family: inherit;
   }
   .search button:hover { background: #ffca55; }
+  .trbtn {
+    padding: 9px 14px; border: 1.5px solid var(--cyan); background: rgba(87,210,232,.12);
+    color: var(--cyan); border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 800;
+    font-family: inherit; white-space: nowrap;
+  }
+  .trbtn:hover { background: rgba(87,210,232,.25); }
+  body.hide-tr .trbtn { border-color: var(--line2); color: var(--muted); background: rgba(255,255,255,.06); }
   .by { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
   .by b { color: var(--gold); }
 
-  /* ===== Layout ===== */
+  body.hide-tr .tr { display: none !important; }
+  .sub-ar { font-size: 14.5px; color: var(--muted); font-weight: 600; margin: -7px 0 14px; }
+  .tr-line {
+    border-top: 1px dashed rgba(255,255,255,.22);
+    margin-top: 10px; padding-top: 8px;
+    font-size: 13.5px; color: var(--muted); line-height: 1.9;
+  }
+  .toc-ar { font-size: 12px; color: var(--muted); font-weight: 400; }
+
   .page { max-width: 1080px; margin: 20px auto 0; padding: 0 16px; }
   .article {
     background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.03));
@@ -102,7 +115,6 @@
   .hatnote { font-style: italic; color: var(--muted); font-size: 13.5px; padding-inline-start: 16px; margin: 18px 0 8px; }
   .subtitle { color: var(--muted); font-size: 13px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 16px; }
 
-  /* ===== Hero ===== */
   .hero {
     background:
       radial-gradient(600px 300px at 90% 0%, rgba(87,210,232,.16), transparent 65%),
@@ -144,7 +156,6 @@
   .hero .hlinks a.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); box-shadow: none; }
   .hero .hlinks a.ghost:hover { border-color: var(--gold); color: var(--gold); }
 
-  /* ===== Rotating sports quote bar ===== */
   .qbar {
     margin: -6px 0 20px;
     background: linear-gradient(90deg, rgba(242,180,51,.12), rgba(87,210,232,.09));
@@ -165,7 +176,51 @@
   }
   .qbar .qnext:hover { border-color: var(--gold); color: var(--gold); }
 
-  /* ===== Definition box ===== */
+  /* ===== Split chooser (top) ===== */
+  .chooser {
+    background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.035));
+    border: 1px solid var(--line2);
+    border-top: 3px solid var(--gold);
+    border-radius: 14px;
+    padding: 16px 18px 14px;
+    margin: 4px 0 18px;
+    box-shadow: 0 8px 26px rgba(0,0,0,.3);
+  }
+  .chooser .ctitle {
+    text-align: center; font-weight: 900; color: var(--gold);
+    font-size: 16px; letter-spacing: .5px; margin-bottom: 4px;
+  }
+  .chooser .csub { text-align: center; color: var(--muted); font-size: 12.5px; margin-bottom: 12px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choice {
+    flex: 1 1 190px; min-width: 175px; text-align: center;
+    background: rgba(255,255,255,.05);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 10px;
+    cursor: pointer;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    font-family: inherit; color: var(--txt);
+  }
+  .choice:hover { transform: translateY(-3px); border-color: var(--cyan); }
+  .choice .cn { display: block; font-weight: 900; font-size: 14px; color: #fff; direction: ltr; }
+  .choice .cd { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.6; }
+  .choice .ct {
+    display: inline-block; font-size: 10.5px; font-weight: 800; margin-top: 7px;
+    padding: 2px 10px; border-radius: 10px;
+    background: rgba(242,180,51,.16); color: var(--gold);
+    border: 1px solid rgba(242,180,51,.4);
+  }
+  .choice.on { border-color: var(--gold); background: rgba(242,180,51,.12); box-shadow: 0 6px 18px rgba(242,180,51,.18); }
+  .choice.on .cn { color: var(--gold); }
+  .chooser .pickhint { margin-top: 11px; font-size: 12.5px; color: #c9dcec; background: rgba(87,210,232,.07); border: 1px dashed rgba(87,210,232,.4); border-radius: 8px; padding: 8px 12px; line-height: 1.8; }
+  .chooser .pickhint b { color: var(--gold); }
+
+  /* ===== Split blocks ===== */
+  .split { display: none; }
+  .split.on { display: block; }
+  #split-area { scroll-margin-top: 80px; }
+
   .defbox {
     background: rgba(87,210,232,.07);
     border: 1px solid rgba(87,210,232,.35);
@@ -174,8 +229,8 @@
     padding: 15px 20px; margin: 16px 0;
     font-size: 15px; line-height: 1.9;
   }
+  .defbox .en-main { direction: ltr; text-align: left; unicode-bidi: plaintext; }
 
-  /* ===== Principle cards ===== */
   .cards { display: flex; flex-wrap: wrap; gap: 13px; margin: 18px 0; }
   .card {
     flex: 1 1 30%; min-width: 250px;
@@ -189,12 +244,11 @@
   .card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
   .card.gold { border-top-color: var(--gold); }
   .card .ic { font-size: 24px; }
-  .card h4 { font-size: 15px; color: #fff; margin: 8px 0 3px; font-weight: 800; }
+  .card h4 { font-size: 15px; color: #fff; margin: 8px 0 3px; font-weight: 800; direction: ltr; text-align: right; }
   .card .en2 { font-size: 11.5px; color: var(--cyan); font-weight: 700; display: block; margin-bottom: 6px; }
   .card.gold .en2 { color: var(--gold); }
   .card p { font-size: 13.5px; color: #c9dcec; margin: 0; line-height: 1.7; }
 
-  /* ===== Infobox ===== */
   .infobox {
     float: left;
     width: 300px;
@@ -227,30 +281,29 @@
   .infobox .filelink { text-align: center; padding: 9px; background: rgba(242,180,51,.14); }
   .infobox .filelink a { font-weight: 800; color: var(--gold); }
 
-  /* ===== Sections ===== */
   h2 {
     font-size: 22px; font-weight: 800; color: #fff;
     border-bottom: 2px solid rgba(242,180,51,.5);
     margin: 30px 0 14px; padding-bottom: 7px;
     clear: both;
     display: flex; align-items: baseline; gap: 10px;
+    direction: ltr; justify-content: flex-end;
   }
-  h2::before { content: "▸"; color: var(--gold); font-size: 17px; }
-  h3 { font-size: 17px; font-weight: 800; color: #fff; margin: 22px 0 8px; }
-  h2 .mw, h3 .mw { font-size: 12px; font-weight: 400; color: var(--muted); margin-inline-start: auto; }
-  h2 .mw a, h3 .mw a { color: var(--muted); }
+  h2::before { content: "▸"; color: var(--gold); font-size: 17px; order: -1; }
+  h2 .mw { font-size: 12px; font-weight: 400; color: var(--muted); margin-inline-start: auto; direction: rtl; }
+  h2 .mw a { color: var(--muted); }
+  h3 { font-size: 17px; font-weight: 800; color: #fff; margin: 22px 0 8px; clear: both; }
   p { margin: 10px 0; color: var(--txt); }
   p b, li b, td b { color: #fff; font-weight: 800; }
   ul, ol { margin: 9px 0; padding-inline-start: 28px; }
   li { margin: 4px 0; }
 
-  /* ===== TOC ===== */
   .toc {
     display: table; margin: 18px auto;
     background: rgba(255,255,255,.06);
     border: 1px solid var(--line2);
     border-radius: 12px;
-    padding: 14px 30px; min-width: 340px; font-size: 14px;
+    padding: 14px 30px; min-width: 400px; font-size: 14px;
     box-shadow: 0 6px 18px rgba(0,0,0,.25);
   }
   .toc .toctitle {
@@ -267,7 +320,6 @@
   .toc a { color: #dceaf4; }
   .toc a:hover { color: var(--gold); }
 
-  /* ===== Tables ===== */
   table.grid {
     width: 100%; border-collapse: collapse; margin: 12px 0 18px;
     font-size: 13.5px;
@@ -287,18 +339,19 @@
   .en { direction: ltr; unicode-bidi: embed; font-family: Consolas, "Segoe UI", Arial; }
   caption { caption-side: top; font-weight: 800; text-align: right; padding: 4px 0; font-size: 14px; color: #fff; }
 
-  /* ===== Week strip ===== */
   .week { display: flex; gap: 8px; margin: 14px 0 8px; flex-wrap: wrap; }
   .day {
     flex: 1 1 132px; border: 1px solid var(--line);
     background: rgba(255,255,255,.05);
-    text-align: center; padding: 9px 5px; border-radius: 10px; font-size: 12.5px;
-    transition: transform .15s ease;
+    text-align: center; padding: 10px 5px; border-radius: 10px; font-size: 12.5px;
+    transition: transform .15s ease, box-shadow .15s ease;
   }
-  .day:hover { transform: translateY(-3px); }
+  a.day { display: block; text-decoration: none; color: inherit; cursor: pointer; }
+  a.day:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,.35); text-decoration: none; border-color: var(--gold); }
   .day .d { color: var(--muted); font-size: 11.5px; }
-  .day .t { font-weight: 900; font-size: 14px; margin-top: 3px; color: #fff; }
-  .day .f { color: #8fadc2; font-size: 11px; margin-top: 3px; }
+  .day .t { font-weight: 900; font-size: 14px; margin-top: 3px; color: #fff; direction: ltr; }
+  .day .f { color: #8fadc2; font-size: 11px; margin-top: 3px; direction: ltr; }
+  .day .go { font-size: 10.5px; font-weight: 800; color: var(--gold); margin-top: 6px; letter-spacing: .3px; }
   .day.push .t { color: #4ade80; } .day.pull .t { color: #60a5fa; }
   .day.legs .t { color: #fbbf24; } .day.rest .t { color: #94a3b8; }
   .day.push { background: rgba(74,222,128,.08); border-color: rgba(74,222,128,.3); }
@@ -306,7 +359,6 @@
   .day.legs { background: rgba(251,191,36,.08); border-color: rgba(251,191,36,.3); }
   .day.rest { background: rgba(148,163,184,.08); border-color: rgba(148,163,184,.3); }
 
-  /* ===== Note boxes ===== */
   .note {
     background: rgba(255,255,255,.06);
     border: 1px solid var(--line);
@@ -319,14 +371,15 @@
   .note.red { border-inline-start-color: #f87171; background: rgba(248,113,113,.08); }
   .note b { color: #fff; }
 
-  /* ===== Session blocks ===== */
-  .sess { margin: 16px 0 22px; }
+  .sess { margin: 16px 0 22px; scroll-margin-top: 90px; }
   .sess-h {
     background: linear-gradient(135deg, #14507f, #0f3a60);
     border: 1px solid var(--line2); border-bottom: none;
     padding: 9px 16px; display: flex; align-items: center; gap: 12px;
     font-weight: 900; font-size: 15.5px; color: #fff;
     border-radius: 10px 10px 0 0;
+    direction: ltr;
+    flex-wrap: wrap;
   }
   .sess-h .focus { font-weight: 400; font-size: 13px; color: #b9d4e6; }
   .sess-h .dur {
@@ -334,12 +387,12 @@
     border: 1px solid rgba(242,180,51,.5); color: var(--gold);
     padding: 2px 12px; border-radius: 12px; font-weight: 700;
   }
+  .sess-h .dayof { font-size: 11.5px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); color: #dceaf4; padding: 2px 10px; border-radius: 12px; font-weight: 700; direction: rtl; }
   .sess table.grid { margin: 0; font-size: 13px; border-radius: 0 0 10px 10px; }
   .sess table.grid td { padding: 6px 10px; }
   .sess .idx { color: #7f9cb3; }
   .sess .note-c { color: #a9c4d6; font-size: 12.5px; }
 
-  /* ===== Library ===== */
   .lib { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
   .lib .grp {
     flex: 1 1 46%; border: 1px solid var(--line); background: rgba(255,255,255,.045);
@@ -349,6 +402,7 @@
     background: linear-gradient(135deg, #17527f, #123f66); margin: 0; padding: 7px 14px;
     font-size: 13.5px; color: #fff; font-weight: 800;
     border-bottom: 1px solid var(--line);
+    direction: ltr; text-align: right;
   }
   .lib .grp ul { list-style: none; padding: 8px 14px; margin: 0; }
   .lib .grp li {
@@ -359,12 +413,10 @@
   .lib .tg { color: var(--muted); font-size: 11px; white-space: nowrap; }
   .lib .tg.key { color: var(--gold); font-weight: 800; }
 
-  /* ===== References ===== */
   .ref { font-size: 13.5px; color: var(--txt); }
   .ref li { margin: 7px 0; }
   .ref .marker { color: var(--cyan); font-weight: 900; margin-inline-end: 6px; }
 
-  /* ===== Sports quotes grid ===== */
   .quotes { display: flex; flex-wrap: wrap; gap: 13px; margin: 16px 0; }
   .quote {
     flex: 1 1 31%; min-width: 260px;
@@ -383,10 +435,9 @@
     line-height: 1;
   }
   .quote p { font-size: 14.5px; color: #fff; font-weight: 600; margin: 0 0 10px; line-height: 1.8; position: relative; z-index: 1; }
-  .quote .who { font-size: 12.5px; color: var(--gold); font-weight: 800; }
-  .quote .who span { color: var(--muted); font-weight: 400; display: block; font-size: 11.5px; }
+  .quote .who { font-size: 12.5px; color: var(--gold); font-weight: 800; direction: ltr; text-align: right; }
+  .quote .who span { color: var(--muted); font-weight: 400; display: block; font-size: 11.5px; direction: rtl; }
 
-  /* ===== FAQ ===== */
   .faq-intro { color: var(--muted); font-size: 14px; margin-bottom: 6px; }
   details.faq {
     border: 1px solid var(--line);
@@ -439,7 +490,6 @@
   details.faq .ans b { color: #fff; }
   details.faq .ans ul { margin: 7px 0; }
 
-  /* ===== Comments ===== */
   .comments-box {
     border: 1px solid var(--line); background: rgba(255,255,255,.04);
     padding: 16px 18px; margin-top: 12px; border-radius: 12px;
@@ -450,7 +500,6 @@
     margin-bottom: 14px; border-radius: 8px; color: var(--txt);
   }
 
-  /* ===== Footer ===== */
   footer {
     max-width: 1080px; margin: 18px auto 34px; padding: 0 16px;
     font-size: 12.5px; color: var(--muted); text-align: center;
@@ -470,7 +519,9 @@
     .hero { margin: 0 -16px 20px; padding: 24px 16px 22px; }
     .hero h1 { font-size: 25px; }
     h2 { font-size: 19px; }
-    .quote, .card { flex: 1 1 100%; }
+    .quote, .card, .choice { flex: 1 1 100%; }
+    .day { flex: 1 1 44%; }
+    .toc { min-width: 0; }
   }
 </style>
 </head>
@@ -484,13 +535,14 @@
       <span class="mark">💪</span>
       <div>
         <span class="name">Gym<span>Pedia</span></span>
-        <span class="tag">الموسوعة الحرة ديال اللياقة</span>
+        <span class="tag">الموسوعة الحرة للياقة البدنية</span>
       </div>
     </div>
     <div class="search">
-      <input type="text" placeholder="قلب فالمقال... مثلا: Bench, Squat" id="q">
-      <button onclick="findInPage()">قلّب</button>
+      <input type="text" placeholder="ابحث في المقال... مثلاً: Bench, Squat" id="q">
+      <button onclick="findInPage()">بحث</button>
     </div>
+    <button class="trbtn" onclick="toggleTr()" title="إظهار / إخفاء الترجمة العربية تحت المصطلحات">🌐 <span id="trstate">الترجمة</span></button>
     <div class="by">made by <b>wassime</b></div>
   </div>
 </header>
@@ -500,44 +552,82 @@
 
   <div class="hero">
     <div class="kicker">GYMPEDIA · TRAINING SCIENCE</div>
-    <h1>برنامج Push / Pull / Legs</h1>
+    <h1>برامج التدريب في Bodybuilding</h1>
     <div class="hlead">
-      برنامج تدرين احترافي للمستوى المتوسط —6 أيام فالأسبوع،42 حركة، نسختان (A/B) مع شرح كامل على
-      <b style="color:#f2b433">الميسيكيوليشن</b>، أجواء رياضية، وأجوبة على أكثر الأسئلة شيوعاً.
+      <b style="color:#f2b433">5 برامج تدريب كاملة</b> لجميع المستويات — <span class="en">Push/Pull/Legs · Upper/Lower · Full Body · Arnold · Bodypart</span> —
+      مع جدول أسبوعي ينقلك إلى برنامج كل يوم، شرح كامل لـ <b style="color:#f2b433">Bodybuilding</b>، أجواء رياضية، وأجوبة على أكثر الأسئلة شيوعاً.
     </div>
     <div class="stats">
-      <div class="stat"><b>6</b><span>أيام تدرين</span></div>
-      <div class="stat"><b>42</b><span>حركة</span></div>
+      <div class="stat"><b>5</b><span>برامج</span></div>
+      <div class="stat"><b>42+</b><span>حركة</span></div>
       <div class="stat"><b>6-8</b><span>أسابيع</span></div>
       <div class="stat"><b>RPE 7-8</b><span>مستوى الشدة</span></div>
       <div class="stat"><b>PDF</b><span>4 صفحات</span></div>
     </div>
     <div class="hlinks">
       <a href="Gym-Program-PPL.pdf" target="_blank">📥 تحميل الـ PDF</a>
-      <a class="ghost" href="#s3">ابدأ البرنامج ↓</a>
+      <a class="ghost" href="#choose">اختر برنامجك ↓</a>
     </div>
   </div>
 
   <div class="qbar">
     <span class="qmark">❝</span>
-    <span class="qtext" id="qrot">الم تألمك؟ ألمك حاد؟ — <span class="who">أرنولد شوارزينيغر</span></span>
-    <button class="qnext" onclick="nextQuote()" title="الاقتباس الجايين">↻</button>
+    <span class="qtext" id="qrot">هل آلمك الأمر؟ الألم حادّ؟ — <span class="who">أرنولد شوارزينيغر</span></span>
+    <button class="qnext" onclick="nextQuote()" title="الاقتباس التالي">↻</button>
   </div>
 
-  <div class="hatnote">مقال رئيسي: <a href="#s0">تدريب القوة</a> — للمستوى المتوسط ·6 أيام فالأسبوع</div>
-  <div class="subtitle">من GymPedia — الموسوعة الحرة. آخر تعديل:28 دجنبر2026</div>
+  <div class="chooser" id="choose">
+    <div class="ctitle">🎯 اختر البرنامج المناسب لك</div>
+    <div class="csub">اضغط على أي برنامج لعرضه بالكامل — نفس التصميم، حصصه، وجدوله الأسبوعي</div>
+    <div class="choices">
+      <button class="choice on" data-k="ppl" onclick="pickSplit('ppl')">
+        <span class="cn">PUSH / PULL / LEGS</span>
+        <span class="cd">6 أيام · نسختان A/B · التركيز على كل مجموعة عضلية مرتين أسبوعياً</span>
+        <span class="ct">متوسط ← متقدم</span>
+      </button>
+      <button class="choice" data-k="ul" onclick="pickSplit('ul')">
+        <span class="cn">UPPER / LOWER</span>
+        <span class="cd">4 أيام · تقسيم نصف علوي/سفلي · توازن ممتاز بين الجهد والاستشفاء</span>
+        <span class="ct">مبتدئ ← متوسط</span>
+      </button>
+      <button class="choice" data-k="fb" onclick="pickSplit('fb')">
+        <span class="cn">FULL BODY</span>
+        <span class="cd">3 أيام فقط · كل العضلة في الحصة · الأسرع للبداية وقلة الوقت</span>
+        <span class="ct">مبتدئ</span>
+      </button>
+      <button class="choice" data-k="arn" onclick="pickSplit('arn')">
+        <span class="cn">ARNOLD SPLIT</span>
+        <span class="cd">6 أيام · صدر+ظهر · أكتاف+ذراعين · ساقين — الطريقة الكلاسيكية</span>
+        <span class="ct">متقدم</span>
+      </button>
+      <button class="choice" data-k="bro" onclick="pickSplit('bro')">
+        <span class="cn">BODYPART SPLIT</span>
+        <span class="cd">5 أيام · عضلة واحدة لكل يوم (Bro Split) · أكبر تركيز لعضلة واحدة</span>
+        <span class="ct">متوسط ← متقدم</span>
+      </button>
+    </div>
+    <div class="pickhint">
+      💡 <b>كيفاش تختار؟</b> تدربت أقل من 6 أشهر؟ ← <b>Full Body</b> أو <b>Upper/Lower</b> ·
+      مستوى متوسط ووقت كافٍ؟ ← <b>PPL</b> (6 أيام) أو <b>Upper/Lower</b> (4 أيام) ·
+      متقدّم ومحب التنوع؟ ← <b>Arnold</b> · بغيتي تركيز كامل لعضلة كل يوم؟ ← <b>Bodypart</b> ·
+      رجعت بعد إصابة أو راحة طويلة؟ ← ابدأ بـ <b>Full Body</b> 3 أيام.
+    </div>
+  </div>
+
+  <div class="hatnote">مقال رئيسي: <a href="#s0">تدريب القوة</a> — جميع المستويات · من3 إلى 6 أيام في الأسبوع</div>
+  <div class="subtitle">من GymPedia — الموسوعة الحرة. آخر تعديل: 28 دجنبر 2026</div>
 
   <div class="infobox">
-    <div class="cap">برنامج Push / Pull / Legs</div>
+    <div class="cap">برامج التدريب — GymPedia</div>
     <div class="pic">🏋️</div>
     <div class="sub">معطيات عامة</div>
     <table>
-      <tr><td class="k">النوع</td><td>تقسيم عضلي (Split)</td></tr>
-      <tr><td class="k">المستوى</td><td>متوسط — <span class="en">Intermediate</span></td></tr>
-      <tr><td class="k">أيام التدريب</td><td>6 + يوم راحة</td></tr>
-      <tr><td class="k">مدة الحصة</td><td>60-75 دقيقة</td></tr>
-      <tr><td class="k">المعدات</td><td>جيم كامل</td></tr>
-      <tr><td class="k">عدد الحركات</td><td>42 (6 حصص × 7)</td></tr>
+      <tr><td class="k">عدد البرامج</td><td>5 برامج كاملة</td></tr>
+      <tr><td class="k">النوع</td><td>تقسيمات عضلية (Splits)</td></tr>
+      <tr><td class="k">المستوى</td><td>مبتدئ ← متقدم</td></tr>
+      <tr><td class="k">أيام التدريب</td><td>3-6 حسب البرنامج</td></tr>
+      <tr><td class="k">مدة الحصة</td><td>45-75 دقيقة</td></tr>
+      <tr><td class="k">المعدات</td><td><span class="en">Gym</span> كامل</td></tr>
       <tr><td class="k">مدة الدورة</td><td>6-8 أسابيع</td></tr>
       <tr><td class="k">مستوى الشدة</td><td><span class="en">RPE 7-8</span></td></tr>
       <tr><td class="k">المؤلف</td><td><b>wassime</b> (2026)</td></tr>
@@ -545,203 +635,609 @@
     <div class="filelink">📎 <a href="Gym-Program-PPL.pdf" target="_blank">تحميل الـ PDF (4 صفحات)</a></div>
   </div>
 
-  <p><b>برنامج التدرين Push / Pull / Legs</b> (المعروف اختصاراً بـ <span class="en">PPL</span>) هو برنامج تدرين مصمّم للمستوى المتوسط، كيقسّم العضلات على <b>6 أيام</b> فالأسبوع بتقسيم منطقي: حركات <span class="en">Push</span> (دفع) نهار، حركات <span class="en">Pull</span> (جذب) نهار، والساقين نهار — وكل نهار كيجي فنسخة <span class="en">A</span> ونسخة <span class="en">B</span> باش التنوع يبقى كامل.</p>
+  <p><b>برنامج التدريب Push / Pull / Legs</b> (يُعرف اختصاراً بـ <span class="en">PPL</span>) هو البرنامج الافتراضي في هذا المقال، يقسّم العضلات على <b>6 أيام</b> في الأسبوع بتقسيم منطقي: حركات <span class="en">Push</span> (دفع) يوماً، حركات <span class="en">Pull</span> (جذب) يوماً، وتمارين الساقين يوماً — وكل يوم يأتي في نسخة <span class="en">A</span> ونسخة <span class="en">B</span> حتى يبقى التنوع كاملاً. وبجانبه <b>4 برامج أخرى كاملة</b> (اخترها من الأعلى) تناسب مستويات وأوقات مختلفة.</p>
 
-  <p>البرنامج كيركّز على <b>الحركات الأساسية المركّبة</b> (<span class="en">Barbell Bench Press, Squat, Row...</span>) بأوزان ثقيلة وتكرارات متوسطة، مضاف ليها حركات <span class="en">isolation</span> لبناء التوازن العضلي. التقدّم كيمشي بـ <b>التحميل التدريجي</b> (<span class="en">progressive overload</span>): كتزيد الوزن كل ما وصلت أعلى عدد التكرارات.</p>
+  <p>يركز جميع البرامج على <b>الحركات الأساسية المركّبة</b> (<span class="en">Barbell Bench Press, Squat, Row...</span>) بأوزان ثقيلة ومتوسطة التكرارات، تضاف إليها حركات <span class="en">isolation</span> لبناء التوازن العضلي. ويتم التقدّم بـ <b>التحميل التدريجي</b> (<span class="en">progressive overload</span>): تزيد الوزن كلما وصلت إلى أعلى عدد تكرارات.</p>
 
-  <h2 id="s0">شنو هي الميسيكيوليشن؟ <span class="mw">[<a href="#s0">تعديل</a>]</span></h2>
+  <h2 id="s0">What is Bodybuilding? <span class="mw">[<a href="#s0">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">ما هو كمال الأجسام (Bodybuilding)؟</p>
 
   <div class="defbox">
-    <b>تعريف:</b> <b>الميسيكيوليشن</b> (بالفرنسية <span class="en">Musculation</span>، وبالإنجليزية <span class="en">Bodybuilding / Resistance Training</span>) هي نشاط رياضي مبني على <b>المقاومة</b> — كتخدم عضلاتك ضد حمل خارجي (باربل، دومبل، ماكينات، كابلات) باش تزيد فـ <b>الكتلة العضلية</b>، <b>القوة</b>، <b>المظهر</b>، و<b>الأداء</b>. هادي ماشي غير "رفع الأوزان": هي علم كيركّز على الأداء الصحيح، التحميل التدريجي، التغذية، والاستشفاء.
+    <span class="en-main"><b>Definition:</b> <b>Bodybuilding</b> (known as <span class="en">Musculation</span> in French, and <span class="en">Resistance Training</span> in English) is a physical activity based on <b>resistance</b> — you work your muscles against an external load (<span class="en">barbell, dumbbell, machine, cable</span>) to increase <b>muscle mass</b>, <b>strength</b>, <b>appearance</b>, and <b>performance</b>. It is not just "lifting weights": it is a science focused on proper form, progressive overload, nutrition, and recovery.</span>
+    <div class="tr-line tr"><b>الترجمة:</b> كمال الأجسام نشاط رياضي مبني على <b>المقاومة</b> — تُدرب عضلاتك ضد حمل خارجي (باربل، دومبل، ماكينات، كابلات) لزيادة <b>الكتلة العضلية</b> و<b>القوة</b> و<b>المظهر</b> و<b>الأداء</b>. ليس مجرد «رفع أوزان»: بل علم يركّز على الأداء الصحيح، والتحميل التدريجي، والتغذية، والاستشفاء.</div>
   </div>
 
-  <p>الميسيكيوليشن كتنبّه العضلة عن طريق <b>التوتر الميكانيكي</b> (<span class="en">mechanical tension</span>) و<b>الإجهاد الأيضي</b> (<span class="en">muscle damage / metabolic stress</span>)، ومن بعد العضلة كتتعافى وكتكبر — هادي هي عملية الـ <span class="en">hypertrophy</span>. باش توصل لنتيجة، خاصك3 أركان تخدمو مع بعضياتهم:</p>
+  <p>تنبّه <b>Bodybuilding</b> العضلة عن طريق <b>التوتر الميكانيكي</b> (<span class="en">mechanical tension</span>) و<b>الإجهاد الأيضي</b> (<span class="en">muscle damage / metabolic stress</span>)، ثم تتعافى العضلة وتكبر — وهذه هي عملية الـ <span class="en">hypertrophy</span>. وللوصول إلى نتيجة، تحتاج إلى 3 أركان تعمل معاً:</p>
 
   <div class="cards">
     <div class="card gold">
       <span class="ic">🏋️</span>
-      <h4>التدريب</h4>
-      <span class="en2">TRAINING</span>
-      <p>حِمل ثقيل، مدى أوسع من التكرارات، وتحميل تدريجي مستمر. بلا زيادة فالحمل، العضلة ما غاديش تتكيف.</p>
+      <h4>Training</h4>
+      <span class="en2 tr">التدريب</span>
+      <p>حِمْل ثقيل، مدى أوسع من التكرارات، وتحميل تدريجي مستمر. بدون زيادة في الحمل، لن تتكيف العضلة.</p>
     </div>
     <div class="card gold">
       <span class="ic">🥗</span>
-      <h4>التغذية</h4>
-      <span class="en2">NUTRITION</span>
-      <p>بروتين <span class="en">1.6-2.2g</span> لكل كيلو، سعرات كافية (فائض للكتلة، عجز للخسارة)، وكارب قبل التمرين.</p>
+      <h4>Nutrition</h4>
+      <span class="en2 tr">التغذية</span>
+      <p>بروتين <span class="en">1.6-2.2g</span> لكل كيلو، سعرات كافية (فائض لزيادة الكتلة، عجز لخسارة الدهون)، وكارب قبل التمرين.</p>
     </div>
     <div class="card gold">
       <span class="ic">😴</span>
-      <h4>الاستشفاء</h4>
-      <span class="en2">RECOVERY</span>
-      <p>نوم7-9 سوايع + أيام راحة. العضلة ما كتكبرش فالجيم — كتكبر فالوقت اللي كترتاح فيه.</p>
+      <h4>Recovery</h4>
+      <span class="en2 tr">الاستشفاء</span>
+      <p>نوم 7-9 ساعات + أيام راحة. العضلة لا تكبر في الصالة — بل تكبر وقت الراحة.</p>
     </div>
     <div class="card">
       <span class="ic">📈</span>
-      <h4>التحميل التدريجي</h4>
-      <span class="en2">PROGRESSIVE OVERLOAD</span>
-      <p>زيد الوزن ولا التكرارات أسبوعياً. هادي هي القاعدة رقم واحد فالبناء العضلي — بلاها، ما كاينش تقدّم.</p>
+      <h4>Progressive Overload</h4>
+      <span class="en2 tr">التحميل التدريجي</span>
+      <p>زِد الوزن أو التكرارات أسبوعياً. هذه القاعدة رقم واحد في البناء العضلي — بدونها لا يوجد تقدّم.</p>
     </div>
     <div class="card">
       <span class="ic">🎯</span>
-      <h4>الانتظام</h4>
-      <span class="en2">CONSISTENCY</span>
-      <p>أحسن برنامج فالدنيا ما عندو منين إلا كنتي منتظيم —6-8 أسابيع على الأقل قبل ما تحكم على النتيجة.</p>
+      <h4>Consistency</h4>
+      <span class="en2 tr">الانتظام</span>
+      <p>أحسن برنامج في العالم لا يفيدك إلا كنت منتظماً — 6-8 أسابيع على الأقل قبل أن تحكم على النتيجة.</p>
     </div>
     <div class="card">
       <span class="ic">📝</span>
-      <h4>التسجيل</h4>
-      <span class="en2">TRACKING</span>
-      <p>سجّل كل حصة (وزن + تكرارات). بلا تسجيل ما غاديش تعرف واش تقدّمتي ولا فين خاصك تعدّل.</p>
+      <h4>Tracking</h4>
+      <span class="en2 tr">التسجيل</span>
+      <p>سجّل كل حصة (وزن + تكرارات). بدون تسجيل لن تعرف هل تقدّمت وأين تحتاج إلى تعديل.</p>
     </div>
   </div>
 
   <div class="note blue">
-    <b>⚡ فوائد الميسيكيوليشن:</b> زيادة فالكتلة العضلية والقوة · وضعية جسدية أحسن · حرق سعرات أعلى حتى وانت مرتاح · عظام أقوى · تحسّن فالثقة والتركيز · تحسّن فالصحة العامة وتقليل خطر الإصابات.
+    <b>⚡ فوائد Bodybuilding:</b> زيادة في الكتلة العضلية والقوة · وضعية جسدية أفضل · حرق سعرات أعلى حتى وأنت مرتاح · عظام أقوى · تحسّن في الثقة والتركيز · تحسّن الصحة العامة وتقليل خطر الإصابات.
   </div>
 
   <div class="toc">
     <div class="toctitle">المحتويات</div>
     <ol>
-      <li><span class="num">1</span><a href="#s0">شنو هي الميسيكيوليشن؟</a></li>
-      <li><span class="num">2</span><a href="#s1">نظرة عامة على البرنامج</a></li>
-      <li><span class="num">3</span><a href="#s2">توزيع أيام الأسبوع</a></li>
-      <li><span class="num">4</span><a href="#s3">البرنامج — النصف الأول (A)</a></li>
-      <li><span class="num">5</span><a href="#s4">البرنامج — النصف الثاني (B)</a></li>
-      <li><span class="num">6</span><a href="#s5">دليل الحركات حسب العضلة</a></li>
-      <li><span class="num">7</span><a href="#s6">كيفاش تقدّم</a></li>
-      <li><span class="num">8</span><a href="#s7">التسخين والنظام الغذائي</a></li>
-      <li><span class="num">9</span><a href="#quotes">أجواء رياضية — اقتباسات</a></li>
-      <li><span class="num">10</span><a href="#faq">الأسئلة الشائعة (FAQ)</a></li>
-      <li><span class="num">11</span><a href="#s8">المراجع والتنويه</a></li>
-      <li><span class="num">12</span><a href="#s9">التعليقات</a></li>
+      <li><span class="num">1</span><a href="#s0">What is Bodybuilding? <span class="toc-ar tr">— ما هو كمال الأجسام؟</span></a></li>
+      <li><span class="num">2</span><a href="#choose">Choose a Program <span class="toc-ar tr">— اختر برنامجك (5 خيارات)</span></a></li>
+      <li><span class="num">3</span><a href="#s2" onclick="showSplit('ppl')">Weekly Schedule — PPL <span class="toc-ar tr">— جدول الأسبوع</span></a></li>
+      <li><span class="num">4</span><a href="#s3" onclick="showSplit('ppl')">Program — First Half (A) <span class="toc-ar tr">— النصف الأول</span></a></li>
+      <li><span class="num">5</span><a href="#s4" onclick="showSplit('ppl')">Program — Second Half (B) <span class="toc-ar tr">— النصف الثاني</span></a></li>
+      <li><span class="num">6</span><a href="#s5">Exercise Library <span class="toc-ar tr">— دليل الحركات حسب العضلة</span></a></li>
+      <li><span class="num">7</span><a href="#s6">How to Progress <span class="toc-ar tr">— كيف تقدّم + RPE</span></a></li>
+      <li><span class="num">8</span><a href="#s7">Warm-up &amp; Nutrition <span class="toc-ar tr">— التسخين والتغذية</span></a></li>
+      <li><span class="num">9</span><a href="#quotes">Sports Quotes <span class="toc-ar tr">— أجواء رياضية</span></a></li>
+      <li><span class="num">10</span><a href="#faq">FAQ <span class="toc-ar tr">— الأسئلة الشائعة (15 سؤالاً)</span></a></li>
+      <li><span class="num">11</span><a href="#s8">References <span class="toc-ar tr">— المراجع والتنويه</span></a></li>
+      <li><span class="num">12</span><a href="#s9">Comments <span class="toc-ar tr">— التعليقات</span></a></li>
     </ol>
   </div>
 
-  <h2 id="s1">نظرة عامة على البرنامج <span class="mw">[<a href="#s1">تعديل</a>]</span></h2>
+  <div id="split-area">
+
+  <div class="split on" id="sp-ppl">
+  <h2 id="s1">Program Overview — PUSH / PULL / LEGS <span class="mw">[<a href="#s1">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">نظرة عامة على البرنامج — النسخة الافتراضية (6 أيام)</p>
   <table class="grid">
     <tr><th style="width:24%">النقطة</th><th>التفصيل</th></tr>
-    <tr><td>نظام التدريب</td><td><span class="en">Push / Pull / Legs</span> مكرّر مرتين فالسيمانة (نسخة A + نسخة B)</td></tr>
+    <tr><td>نظام التدريب</td><td><span class="en">Push / Pull / Legs</span> مكرَّر مرتين في الأسبوع (نسخة A + نسخة B)</td></tr>
     <tr><td>الراحة بين المجموعات</td><td>الحركات الأساسية: <b>2-3 دقيقة</b> — المساعدة: <b>60-90 ثانية</b></td></tr>
-    <tr><td>مستوى الشدة</td><td><span class="en">RPE 7-8</span> = تبقى ديما على 1-2 مجموعات بعيد على الفشل</td></tr>
-    <tr><td>مبدأ التقدّم</td><td>زيد الوزن كل ما وصلت أعلى عدد التكرارات (أعلى الجسم = <span class="en">+2.5kg</span> · الساقين = <span class="en">+5kg</span>)</td></tr>
-    <tr><td>المدة</td><td>6-8 أسابيع، من بعد أسبوع <span class="en">deload</span> ولا تبدّل الحركات</td></tr>
+    <tr><td>مستوى الشدة</td><td><span class="en">RPE 7-8</span> = تبقى دائماً على بُعد 1-2 مجموعة من الفشل</td></tr>
+    <tr><td>مبدأ التقدّم</td><td>زِد الوزن كلما وصلت أعلى عدد تكرارات (أعلى الجسم = <span class="en">+2.5kg</span> · الساقين = <span class="en">+5kg</span>)</td></tr>
+    <tr><td>المدة</td><td>6-8 أسابيع، ثم أسبوع <span class="en">deload</span> أو تبديل الحركات</td></tr>
   </table>
 
   <div class="note">
-    <b>📌 القواعد ديال الذهب:</b>
+    <b>📌 القواعد الذهبية (تسري على جميع البرامج):</b>
     <ul>
-      <li><b>التسخين:</b> 5-10 دقايق <span class="en">cardio</span> + جوج مجموعات خفيفين على نفس الحركة.</li>
-      <li><b>الأداء:</b> <span class="en">full range of motion</span> ديما، بلا <span class="en">momentum</span> و بلا قفز فالوزن.</li>
-      <li><b>التنفس:</b> شهيق قبل النزول، زفير فالجهد.</li>
-      <li><b>التسجيل:</b> سجّل كل حصة (وزن + تكرارات) — بلا تسجيل ما غاديش تعرف واش تقدّمتي.</li>
-      <li><b>الألم:</b> <span class="en">soreness</span> عادية، ولكن <span class="en">pain</span> حاد فالمفصل = وقّف الحركة.</li>
+      <li><b>التسخين:</b> 5-10 دقائق <span class="en">cardio</span> + مجموعتان خفيفان على نفس الحركة.</li>
+      <li><b>الأداء:</b> <span class="en">full range of motion</span> دائماً، بدون <span class="en">momentum</span> وبدون قفز في الوزن.</li>
+      <li><b>التنفس:</b> شهيق قبل النزول، زفير عند الجهد.</li>
+      <li><b>التسجيل:</b> سجّل كل حصة (وزن + تكرارات) — بدون تسجيل لن تعرف هل تقدّمت.</li>
+      <li><b>الألم:</b> <span class="en">soreness</span> عادية، لكن <span class="en">pain</span> حادّ في المفصل = أوقف الحركة.</li>
     </ul>
   </div>
 
-  <h2 id="s2">توزيع أيام الأسبوع <span class="mw">[<a href="#s2">تعديل</a>]</span></h2>
+  <h2 id="s2">Weekly Schedule <span class="mw">[<a href="#s2">تعديل</a>]</span></h2>
+  <p class="sub-ar">جدول أيام الأسبوع (PPL) — <b style="color:#f2b433">اضغط على أي يوم</b> وسينقلك مباشرة إلى برنامج ذلك اليوم:</p>
   <div class="week">
-    <div class="day push"><div class="d">الاثنين</div><div class="t">PUSH A</div><div class="f">Chest · Shoulders · Triceps</div></div>
-    <div class="day pull"><div class="d">الثلاثاء</div><div class="t">PULL A</div><div class="f">Back · Biceps</div></div>
-    <div class="day legs"><div class="d">الأربعاء</div><div class="t">LEGS A</div><div class="f">Quads · Calves</div></div>
-    <div class="day push"><div class="d">الخميس</div><div class="t">PUSH B</div><div class="f">Chest · Shoulders · Triceps</div></div>
-    <div class="day pull"><div class="d">الجمعة</div><div class="t">PULL B</div><div class="f">Back · Rear Delts</div></div>
-    <div class="day legs"><div class="d">السبت</div><div class="t">LEGS B</div><div class="f">Hamstrings · Calves</div></div>
-    <div class="day rest"><div class="d">الأحد</div><div class="t">راحة</div><div class="f">مشي خفيف</div></div>
+    <a class="day push" href="#push-a"><div class="d">الاثنين</div><div class="t">PUSH A</div><div class="f">Chest · Shoulders · Triceps</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day pull" href="#pull-a"><div class="d">الثلاثاء</div><div class="t">PULL A</div><div class="f">Back · Biceps</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day legs" href="#legs-a"><div class="d">الأربعاء</div><div class="t">LEGS A</div><div class="f">Quads · Calves</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day push" href="#push-b"><div class="d">الخميس</div><div class="t">PUSH B</div><div class="f">Chest · Shoulders · Triceps</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day pull" href="#pull-b"><div class="d">الجمعة</div><div class="t">PULL B</div><div class="f">Back · Rear Delts</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day legs" href="#legs-b"><div class="d">السبت</div><div class="t">LEGS B</div><div class="f">Hamstrings · Calves</div><div class="go">افتح البرنامج ↙</div></a>
+    <div class="day rest"><div class="d">الأحد</div><div class="t">REST</div><div class="f">راحة</div><div class="go">مشي خفيف فقط</div></div>
+  </div>
+  <div class="note blue">
+    <b>💡 ملاحظة:</b> كل حصة أدناه مرتبطة بيومها في الجدول — بعد الضغط على اليوم ستنزل مباشرة إلى جدول التمارين مع التمرير السلس (<span class="en">smooth scroll</span>).
   </div>
 
-  <h2 id="s3">البرنامج — النصف الأول (A) <span class="mw">[<a href="#s3">تعديل</a>]</span></h2>
+  <h2 id="s3">Program — First Half (A) <span class="mw">[<a href="#s3">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">البرنامج — النصف الأول (A): حصص الأيام الاثنين · الثلاثاء · الأربعاء</p>
 
-  <div class="sess">
-    <div class="sess-h">PUSH A <span class="focus">Focus: Chest — Flat + Front Delts</span><span class="dur">~70 min</span></div>
+  <div class="sess" id="push-a">
+    <div class="sess-h">PUSH A <span class="dayof">الاثنين</span> <span class="focus">Focus: Chest — Flat + Front Delts</span><span class="dur">~70 min</span></div>
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
-      <tr><td class="num2 idx">1</td><td class="en">Barbell Bench Press</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الحركة الأساسية — زيد الوزن تدريجياً</td></tr>
-      <tr><td class="num2 idx">2</td><td class="en">Incline Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">زاوية 30° — Upper Chest</td></tr>
-      <tr><td class="num2 idx">3</td><td class="en">Seated Dumbbell Shoulder Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">Back مستقيم على البنك</td></tr>
-      <tr><td class="num2 idx">4</td><td class="en">Cable Fly</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت ثانيتين فالانقباض</td></tr>
-      <tr><td class="num2 idx">5</td><td class="en">Dumbbell Lateral Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">Side Delts — وزن خفيف</td></tr>
-      <tr><td class="num2 idx">6</td><td class="en">Triceps Rope Pushdown</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">مكبس مراسي — انقباض فالنهاية</td></tr>
-      <tr><td class="num2 idx">7</td><td class="en">Overhead Dumbbell Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Long Head Triceps</td></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Bench Press</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الحركة الأساسية — زِد الوزن تدريجياً</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Incline Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">زاوية 30° — <span class="en">Upper Chest</span></td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Seated Dumbbell Shoulder Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">ظهر مستقيم على البنك</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Cable Fly</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت ثانيتين عند الانقباض</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Dumbbell Lateral Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c"><span class="en">Side Delts</span> — وزن خفيف</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Triceps Rope Pushdown</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">مكبس الحبل — انقباض في النهاية</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Overhead Dumbbell Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c"><span class="en">Long Head Triceps</span></td></tr>
     </table>
   </div>
 
-  <div class="sess">
-    <div class="sess-h">PULL A <span class="focus">Focus: Back Width + Biceps</span><span class="dur">~65 min</span></div>
+  <div class="sess" id="pull-a">
+    <div class="sess-h">PULL A <span class="dayof">الثلاثاء</span> <span class="focus">Focus: Back Width + Biceps</span><span class="dur">~65 min</span></div>
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
-      <tr><td class="num2 idx">1</td><td class="en">Pull-Up / Lat Pulldown</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">ما قدرتيش Pull-Up؟ بدّلها بـ Lat Pulldown</td></tr>
-      <tr><td class="num2 idx">2</td><td class="en">Barbell Row</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">جسم مايل للأمام، بطن مشدود</td></tr>
-      <tr><td class="num2 idx">3</td><td class="en">Chest-Supported Row</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">ثبّت ثانيتين فالنهاية</td></tr>
-      <tr><td class="num2 idx">4</td><td class="en">Straight-Arm Pulldown</td><td class="num2">3 × 12-15</td><td class="num2">60-90 s</td><td class="note-c">عزل على Lats</td></tr>
-      <tr><td class="num2 idx">5</td><td class="en">Face Pull</td><td class="num2">3 × 15-20</td><td class="num2">60 s</td><td class="note-c">Shoulder health — ما تهملهاش</td></tr>
-      <tr><td class="num2 idx">6</td><td class="en">Barbell Curl</td><td class="num2">3 × 8-10</td><td class="num2">60 s</td><td class="note-c">Biceps بوزن متوسط</td></tr>
-      <tr><td class="num2 idx">7</td><td class="en">Hammer Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">Brachialis + Brachioradialis</td></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Pull-Up / Lat Pulldown</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">لم تستطع <span class="en">Pull-Up</span>؟ استبدلها بـ <span class="en">Lat Pulldown</span></td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Barbell Row</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">جسم مائل للأمام، بطن مشدود</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Chest-Supported Row</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">ثبّت ثانيتين في النهاية</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Straight-Arm Pulldown</td><td class="num2">3 × 12-15</td><td class="num2">60-90 s</td><td class="note-c">عزل على الـ <span class="en">Lats</span></td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Face Pull</td><td class="num2">3 × 15-20</td><td class="num2">60 s</td><td class="note-c">صحة الكتف — لا تهملها</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Barbell Curl</td><td class="num2">3 × 8-10</td><td class="num2">60 s</td><td class="note-c"><span class="en">Biceps</span> بوزن متوسط</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Hammer Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c"><span class="en">Brachialis + Brachioradialis</span></td></tr>
     </table>
   </div>
 
-  <div class="sess">
-    <div class="sess-h">LEGS A <span class="focus">Focus: Quads + Calves</span><span class="dur">~75 min</span></div>
+  <div class="sess" id="legs-a">
+    <div class="sess-h">LEGS A <span class="dayof">الأربعاء</span> <span class="focus">Focus: Quads + Calves</span><span class="dur">~75 min</span></div>
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
-      <tr><td class="num2 idx">1</td><td class="en">Barbell Back Squat</td><td class="num2">4 × 6-8</td><td class="num2">3 min</td><td class="note-c">الملكية — عمق على الأقل parallel</td></tr>
-      <tr><td class="num2 idx">2</td><td class="en">Leg Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">بلا ما ترفع Glutes</td></tr>
-      <tr><td class="num2 idx">3</td><td class="en">Romanian Deadlift</td><td class="num2">3 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">نزول تحكمي حتى تحس بالاتنساح</td></tr>
-      <tr><td class="num2 idx">4</td><td class="en">Lying Leg Curl</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت فوق ثانيتين</td></tr>
-      <tr><td class="num2 idx">5</td><td class="en">Leg Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">إنهاء على Quads</td></tr>
-      <tr><td class="num2 idx">6</td><td class="en">Standing Calf Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">تأخير فالهبوط 2-3 ثواني</td></tr>
-      <tr><td class="num2 idx">7</td><td class="en">Hanging Leg Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Core — بلا تأرجح</td></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Back Squat</td><td class="num2">4 × 6-8</td><td class="num2">3 min</td><td class="note-c">الحركة الملكية — عمق على الأقل <span class="en">parallel</span></td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Leg Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">بدون رفع الـ <span class="en">Glutes</span></td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Romanian Deadlift</td><td class="num2">3 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">نزول متحكَّم حتى تشعر بالاتنساح</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Lying Leg Curl</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت في الأعلى ثانيتين</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Leg Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">إنهاء على الـ <span class="en">Quads</span></td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Standing Calf Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">تأخير في الهبوط 2-3 ثواني</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Hanging Leg Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c"><span class="en">Core</span> — بدون تأرجح</td></tr>
     </table>
   </div>
 
-  <h2 id="s4">البرنامج — النصف الثاني (B) <span class="mw">[<a href="#s4">تعديل</a>]</span></h2>
+  <h2 id="s4">Program — Second Half (B) <span class="mw">[<a href="#s4">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">البرنامج — النصف الثاني (B): حصص الخميس · الجمعة · السبت</p>
 
-  <div class="sess">
-    <div class="sess-h">PUSH B <span class="focus">Focus: Upper Chest + Side Delts</span><span class="dur">~70 min</span></div>
+  <div class="sess" id="push-b">
+    <div class="sess-h">PUSH B <span class="dayof">الخميس</span> <span class="focus">Focus: Upper Chest + Side Delts</span><span class="dur">~70 min</span></div>
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
-      <tr><td class="num2 idx">1</td><td class="en">Incline Barbell Press</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الحركة الأساسية ديال النهار</td></tr>
-      <tr><td class="num2 idx">2</td><td class="en">Flat Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">مدى أوسع من الباربل</td></tr>
-      <tr><td class="num2 idx">3</td><td class="en">Machine Shoulder Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">ثبات أحسن من الدومبل</td></tr>
-      <tr><td class="num2 idx">4</td><td class="en">Pec Deck (Machine Fly)</td><td class="num2">3 × 12-15</td><td class="num2">60-90 s</td><td class="note-c">stretch + انقباض</td></tr>
-      <tr><td class="num2 idx">5</td><td class="en">Cable Lateral Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">ضغط ثابت طول الحركة</td></tr>
-      <tr><td class="num2 idx">6</td><td class="en">Skull Crusher</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">مكبس مستقيم — أداء نظيف</td></tr>
-      <tr><td class="num2 idx">7</td><td class="en">Overhead Cable Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">ضغط قوي فالوضعية الممدودة</td></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Incline Barbell Press</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الحركة الأساسية لليوم</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Flat Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">مدى أوسع من الـ <span class="en">Barbell</span></td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Machine Shoulder Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">ثبات أفضل من الـ <span class="en">Dumbbell</span></td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Pec Deck (Machine Fly)</td><td class="num2">3 × 12-15</td><td class="num2">60-90 s</td><td class="note-c"><span class="en">stretch</span> + انقباض</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Cable Lateral Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">ضغط ثابت طوال الحركة</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Skull Crusher</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">ضغط مستقيم — أداء نظيف</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Overhead Cable Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">ضغط قوي في الوضعية الممدودة</td></tr>
     </table>
   </div>
 
-  <div class="sess">
-    <div class="sess-h">PULL B <span class="focus">Focus: Back Thickness + Rear Delts</span><span class="dur">~65 min</span></div>
+  <div class="sess" id="pull-b">
+    <div class="sess-h">PULL B <span class="dayof">الجمعة</span> <span class="focus">Focus: Back Thickness + Rear Delts</span><span class="dur">~65 min</span></div>
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
-      <tr><td class="num2 idx">1</td><td class="en">Barbell Row (Overhand)</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">أوزان ثقيلة — ثبات فالجذع</td></tr>
-      <tr><td class="num2 idx">2</td><td class="en">T-Bar Row / Machine Row</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">شدّ ثانيتين فالنهاية</td></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Row (Overhand)</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">أوزان ثقيلة — ثبات في الجذع</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">T-Bar Row / Machine Row</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">شدّ ثانيتين في النهاية</td></tr>
       <tr><td class="num2 idx">3</td><td class="en">Close-Grip Lat Pulldown</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">شدّ الكتفين للوراء</td></tr>
-      <tr><td class="num2 idx">4</td><td class="en">Seated Cable Row</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">بلا تأرجح الجسم</td></tr>
-      <tr><td class="num2 idx">5</td><td class="en">Rear Delt Fly (Machine)</td><td class="num2">4 × 15-20</td><td class="num2">60 s</td><td class="note-c">وزن خفيف — تكرارات بزاف</td></tr>
-      <tr><td class="num2 idx">6</td><td class="en">Incline Dumbbell Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">إطالة ممتازة على Biceps</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Seated Cable Row</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">بدون تأرجح الجسم</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Rear Delt Fly (Machine)</td><td class="num2">4 × 15-20</td><td class="num2">60 s</td><td class="note-c">وزن خفيف — تكرارات كثيرة</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Incline Dumbbell Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">إطالة ممتازة على الـ <span class="en">Biceps</span></td></tr>
       <tr><td class="num2 idx">7</td><td class="en">Cable Curl</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">ضغط ثابت + انقباض</td></tr>
     </table>
   </div>
 
-  <div class="sess">
-    <div class="sess-h">LEGS B <span class="focus">Focus: Hamstrings + Glutes + Calves</span><span class="dur">~75 min</span></div>
+  <div class="sess" id="legs-b">
+    <div class="sess-h">LEGS B <span class="dayof">السبت</span> <span class="focus">Focus: Hamstrings + Glutes + Calves</span><span class="dur">~75 min</span></div>
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
-      <tr><td class="num2 idx">1</td><td class="en">Front Squat / Hack Squat</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">ثقيل على Quads</td></tr>
-      <tr><td class="num2 idx">2</td><td class="en">Bulgarian Split Squat</td><td class="num2">3 × 8-10 / رجل</td><td class="num2">90 s</td><td class="note-c">توازن + عمق — صعوبة ولكن فعالة</td></tr>
-      <tr><td class="num2 idx">3</td><td class="en">Leg Press (Feet High)</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">رجلين فوق = Glutes أكثر</td></tr>
-      <tr><td class="num2 idx">4</td><td class="en">Nordic Curl / Leg Curl</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">حماية الركبة + Hamstrings</td></tr>
-      <tr><td class="num2 idx">5</td><td class="en">Barbell Hip Thrust</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">ثبّت ثانيتين فوق</td></tr>
-      <tr><td class="num2 idx">6</td><td class="en">Seated Calf Raise</td><td class="num2">4 × 15-20</td><td class="num2">60 s</td><td class="note-c">Soleus</td></tr>
-      <tr><td class="num2 idx">7</td><td class="en">Cable Crunch</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Core بالمقاومة</td></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Front Squat / Hack Squat</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">ثقيل على الـ <span class="en">Quads</span></td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Bulgarian Split Squat</td><td class="num2">3 × 8-10 / رجل</td><td class="num2">90 s</td><td class="note-c">توازن + عمق — صعبة لكن فعّالة</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Leg Press (Feet High)</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">قدمان في الأعلى = <span class="en">Glutes</span> أكثر</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Nordic Curl / Leg Curl</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">حماية الركبة + <span class="en">Hamstrings</span></td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Barbell Hip Thrust</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">ثبّت ثانيتين في الأعلى</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Seated Calf Raise</td><td class="num2">4 × 15-20</td><td class="num2">60 s</td><td class="note-c"><span class="en">Soleus</span></td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Cable Crunch</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c"><span class="en">Core</span> بالمقاومة</td></tr>
+    </table>
+  </div>
+  </div><!-- /sp-ppl -->
+
+  <div class="split" id="sp-ul">
+  <h2 id="ul-ov">Program Overview — UPPER / LOWER <span class="mw">[<a href="#ul-ov">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">نظرة عامة على برنامج النصف العلوي/السفلي — 4 أيام في الأسبوع</p>
+  <table class="grid">
+    <tr><th style="width:24%">النقطة</th><th>التفصيل</th></tr>
+    <tr><td>نظام التدريب</td><td><span class="en">Upper / Lower</span> مكرَّر مرتين في الأسبوع (A + B)</td></tr>
+    <tr><td>أيام التدريب</td><td><b>4 أيام</b> + 3 أيام راحة (اثنين، ثلاثاء، خميس، جمعة)</td></tr>
+    <tr><td>مدة الحصة</td><td>60-70 دقيقة</td></tr>
+    <tr><td>الراحة بين المجموعات</td><td>الحركات الأساسية: <b>2-3 دقيقة</b> — المساعدة: <b>60-90 ثانية</b></td></tr>
+    <tr><td>مستوى الشدة</td><td><span class="en">RPE 7-8</span></td></tr>
+    <tr><td>مبدأ التقدّم</td><td>زِد الوزن كلما وصلت أعلى عدد تكرارات (<span class="en">+2.5kg</span> أعلى الجسم · <span class="en">+5kg</span> الساقين)</td></tr>
+    <tr><td>الأنسب لـ</td><td>المبتدئ والمتوسط · من يعمل ويملك 4 أيام فقط · من يريد توازناً بين القوة والكتلة</td></tr>
+    <tr><td>المدة</td><td>6-8 أسابيع ثم أسبوع <span class="en">deload</span></td></tr>
+  </table>
+
+  <div class="note green">
+    <b>✅ مزايا وعيوب Upper/Lower:</b>
+    <ul>
+      <li><b>مزايا:</b> 4 أيام فقط في الأسبوع · استشفاء ممتاز بين الحصص · تكرار عالٍ لكل عضلة (مرتان أسبوعياً) · حصة Upper تجمع صدر + ظهر + أكتاف = كفاءة عالية في الوقت.</li>
+      <li><b>عيوب:</b> الحصة طويلة قليلاً (8 حركات) — لذلك قُسّمت إلى نسختين A/B · أقل تنوعاً من PPL لمن يريد6 أيام.</li>
+    </ul>
+  </div>
+
+  <h3 id="wk-ul">Weekly Schedule — UPPER / LOWER</h3>
+  <p class="sub-ar">جدول أيام الأسبوع — <b style="color:#f2b433">اضغط على أي يوم</b> لينقلك إلى حصته:</p>
+  <div class="week">
+    <a class="day push" href="#ul-ua"><div class="d">الاثنين</div><div class="t">UPPER A</div><div class="f">Chest · Back · Shoulders</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day legs" href="#ul-la"><div class="d">الثلاثاء</div><div class="t">LOWER A</div><div class="f">Quads · Hamstrings</div><div class="go">افتح البرنامج ↙</div></a>
+    <div class="day rest"><div class="d">الأربعاء</div><div class="t">REST</div><div class="f">راحة</div><div class="go">مشي خفيف</div></div>
+    <a class="day push" href="#ul-ub"><div class="d">الخميس</div><div class="t">UPPER B</div><div class="f">Shoulders · Back · Arms</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day legs" href="#ul-lb"><div class="d">الجمعة</div><div class="t">LOWER B</div><div class="f">Glutes · Hamstrings</div><div class="go">افتح البرنامج ↙</div></a>
+    <div class="day rest"><div class="d">السبت</div><div class="t">REST</div><div class="f">راحة</div><div class="go">Cardio خفيف</div></div>
+    <div class="day rest"><div class="d">الأحد</div><div class="t">REST</div><div class="f">راحة</div><div class="go">راحة كاملة</div></div>
+  </div>
+
+  <div class="sess" id="ul-ua">
+    <div class="sess-h">UPPER A <span class="dayof">الاثنين</span> <span class="focus">Focus: Strength — Chest &amp; Rows</span><span class="dur">~70 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Bench Press</td><td class="num2">4 × 5-8</td><td class="num2">2-3 min</td><td class="note-c">الأثقال أولاً — الحركة الأساسية</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Barbell Row</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">جسم مائل للأمام، بطن مشدود</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Seated Dumbbell Shoulder Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">ظهر مستقيم على البنك</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Lat Pulldown</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">شدّ الكتفين للأسفل — عرض الظهر</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Cable Fly</td><td class="num2">3 × 12-15</td><td class="num2">60-90 s</td><td class="note-c">ثبّت ثانيتين عند الانقباض</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Barbell Curl</td><td class="num2">3 × 8-10</td><td class="num2">60 s</td><td class="note-c">بدون تأرجح الجسم</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Triceps Rope Pushdown</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">انقباض في النهاية</td></tr>
     </table>
   </div>
 
-  <h2 id="s5">دليل الحركات حسب العضلة <span class="mw">[<a href="#s5">تعديل</a>]</span></h2>
-  <p>القائمة الكاملة ديال الحركات المستعملة فالبرنامج والممكنة تبدّل بها:</p>
+  <div class="sess" id="ul-la">
+    <div class="sess-h">LOWER A <span class="dayof">الثلاثاء</span> <span class="focus">Focus: Quads — Squat Day</span><span class="dur">~70 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Back Squat</td><td class="num2">4 × 6-8</td><td class="num2">3 min</td><td class="note-c">الحركة الملكية — عمق <span class="en">parallel</span> على الأقل</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Romanian Deadlift</td><td class="num2">3 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">إطالة على الـ <span class="en">Hamstrings</span></td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Leg Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">قدمان في منتصف اللوح</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Lying Leg Curl</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت في الأعلى ثانيتين</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Leg Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">إنهاء على الـ <span class="en">Quads</span></td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Standing Calf Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">تأخير في الهبوط 2-3 ثواني</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Hanging Leg Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Core — بدون تأرجح</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="ul-ub">
+    <div class="sess-h">UPPER B <span class="dayof">الخميس</span> <span class="focus">Focus: Shoulders &amp; Back</span><span class="dur">~70 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Overhead Press (Barbell)</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الأساسية للأكتاف — جذع مشدود</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Chest-Supported Row</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">ثبّت ثانيتين في النهاية</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Incline Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">زاوية 30° — <span class="en">Upper Chest</span></td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Face Pull</td><td class="num2">3 × 15-20</td><td class="num2">60 s</td><td class="note-c">صحة الكتف — لا تهملها</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Dumbbell Lateral Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">وزن خفيف — تحكّم كامل</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Hammer Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c"><span class="en">Brachialis</span> + سماكة الساعد</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Skull Crusher</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">أداء نظيف — بلا انحناء المرفقين</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="ul-lb">
+    <div class="sess-h">LOWER B <span class="dayof">الجمعة</span> <span class="focus">Focus: Posterior Chain — Glutes</span><span class="dur">~70 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Front Squat / Hack Squat</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">ثقيل على الـ <span class="en">Quads</span> — أو مركّز أكثر</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Barbell Hip Thrust</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">ثبّت ثانيتين في الأعلى</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Bulgarian Split Squat</td><td class="num2">3 × 8-10 / رجل</td><td class="num2">90 s</td><td class="note-c">توازن + عمق — صعبة لكن فعّالة</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Nordic Curl / Leg Curl</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">حماية الركبة + <span class="en">Hamstrings</span></td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Seated Calf Raise</td><td class="num2">4 × 15-20</td><td class="num2">60 s</td><td class="note-c"><span class="en">Soleus</span> — تأخير في الهبوط</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Ab Wheel Rollout</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">متقدم — بلا انحناء في الظهر</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Cable Crunch</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Core بالمقاومة</td></tr>
+    </table>
+  </div>
+  </div><!-- /sp-ul -->
+
+  <div class="split" id="sp-fb">
+  <h2 id="fb-ov">Program Overview — FULL BODY <span class="mw">[<a href="#fb-ov">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">نظرة عامة على برنامج الجسم الكامل — 3 أيام فقط في الأسبوع</p>
+  <table class="grid">
+    <tr><th style="width:24%">النقطة</th><th>التفصيل</th></tr>
+    <tr><td>نظام التدريب</td><td><span class="en">Full Body</span> — كل العضلات في كل حصة (3 حصص مختلفة A/B/C)</td></tr>
+    <tr><td>أيام التدريب</td><td><b>3 أيام</b> (اثنين · أربعاء · جمعة) + 4 أيام راحة</td></tr>
+    <tr><td>مدة الحصة</td><td>45-60 دقيقة فقط</td></tr>
+    <tr><td>الراحة بين المجموعات</td><td>الحركات الأساسية: <b>2-3 دقيقة</b> — المساعدة: <b>60-90 ثانية</b></td></tr>
+    <tr><td>مستوى الشدة</td><td><span class="en">RPE 7-8</span></td></tr>
+    <tr><td>مبدأ التقدّم</td><td>زِد الوزن كلما وصلت أعلى تكرارات — التقدّم هنا أسرع في الأشهر الأولى</td></tr>
+    <tr><td>الأنسب لـ</td><td><b>المبتدئ</b> · من يبدأ من جديد بعد فترة · محدودو الوقت · العودة بعد إصابة</td></tr>
+    <tr><td>المدة</td><td>6-8 أسابيع ثم الانتقال إلى Upper/Lower أو PPL</td></tr>
+  </table>
+
+  <div class="note green">
+    <b>✅ مزايا وعيوب Full Body:</b>
+    <ul>
+      <li><b>مزايا:</b> 3 أيام فقط = سهل الالتزام · تكرار <b>3 مرات أسبوعياً</b> لكل عضلة (الأفضل للمبتدئ) · حصص قصيرة · تقدّم سريع في الأشهر الأولى.</li>
+      <li><b>عيوب:</b> كل حركة ثقيلة تتكرر أكثر — راقب الاستشفاء جيداً · أقل تنوعاً في الحركات (6-7 فقط لكل حصة) · قد يصبح مملاً بعد 3-4 أشهر.</li>
+    </ul>
+  </div>
+
+  <h3 id="wk-fb">Weekly Schedule — FULL BODY</h3>
+  <p class="sub-ar">جدول أيام الأسبوع — <b style="color:#f2b433">اضغط على أي يوم</b> لينقلك إلى حصته:</p>
+  <div class="week">
+    <a class="day push" href="#fb-a"><div class="d">الاثنين</div><div class="t">FULL A</div><div class="f">Squat · Bench</div><div class="go">افتح البرنامج ↙</div></a>
+    <div class="day rest"><div class="d">الثلاثاء</div><div class="t">REST</div><div class="f">راحة</div><div class="go">مشي خفيف</div></div>
+    <a class="day pull" href="#fb-b"><div class="d">الأربعاء</div><div class="t">FULL B</div><div class="f">Deadlift · OHP</div><div class="go">افتح البرنامج ↙</div></a>
+    <div class="day rest"><div class="d">الخميس</div><div class="t">REST</div><div class="f">راحة</div><div class="go">Cardio خفيف</div></div>
+    <a class="day legs" href="#fb-c"><div class="d">الجمعة</div><div class="t">FULL C</div><div class="f">Front Squat · Row</div><div class="go">افتح البرنامج ↙</div></a>
+    <div class="day rest"><div class="d">السبت</div><div class="t">REST</div><div class="f">راحة</div><div class="go">نشاط خفيف</div></div>
+    <div class="day rest"><div class="d">الأحد</div><div class="t">REST</div><div class="f">راحة</div><div class="go">راحة كاملة</div></div>
+  </div>
+
+  <div class="sess" id="fb-a">
+    <div class="sess-h">FULL BODY A <span class="dayof">الاثنين</span> <span class="focus">Focus: Squat + Bench</span><span class="dur">~55 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Back Squat</td><td class="num2">4 × 6-8</td><td class="num2">3 min</td><td class="note-c">ابدأ الحصة بالحركة الأثقل</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Barbell Bench Press</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">ثبات كامل — بلا قفز في الوزن</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Lat Pulldown</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">شدّ الكتفين للأسفل</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Dumbbell Lateral Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">وزن خفيف — تحكّم كامل</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Triceps Rope Pushdown</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">انقباض في النهاية</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Hanging Leg Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Core — بلا تأرجح</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="fb-b">
+    <div class="sess-h">FULL BODY B <span class="dayof">الأربعاء</span> <span class="focus">Focus: Deadlift + Overhead Press</span><span class="dur">~55 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Deadlift</td><td class="num2">3 × 5</td><td class="num2">3 min</td><td class="note-c">أساسية ثقيلة — مرة واحدة أسبوعياً فقط</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Overhead Press (Barbell)</td><td class="num2">3 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">جذع مشدود — بلا انحناء للخلف</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Barbell Row</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">ثبات في الجذع</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Barbell Curl</td><td class="num2">3 × 8-10</td><td class="num2">60 s</td><td class="note-c">بلا تأرجح</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Leg Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">حجم إضافي للساقين</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Plank</td><td class="num2">3 × 45-60 s</td><td class="num2">60 s</td><td class="note-c">شدّ البطن طوال المدة</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="fb-c">
+    <div class="sess-h">FULL BODY C <span class="dayof">الجمعة</span> <span class="focus">Focus: Front Squat + Pull</span><span class="dur">~55 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Front Squat / Hack Squat</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">مركّز أكثر على الـ <span class="en">Quads</span></td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Incline Barbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">زاوية 30° — <span class="en">Upper Chest</span></td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Chest-Supported Row</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">ثبّت ثانيتين في النهاية</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Cable Lateral Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">ضغط ثابت طوال الحركة</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Lying Leg Curl</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت في الأعلى ثانيتين</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Cable Crunch</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Core بالمقاومة</td></tr>
+    </table>
+  </div>
+  </div><!-- /sp-fb -->
+
+  <div class="split" id="sp-arn">
+  <h2 id="arn-ov">Program Overview — ARNOLD SPLIT <span class="mw">[<a href="#arn-ov">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">نظرة عامة على تقسيم أرنولد الكلاسيكي — 6 أيام: صدر+ظهر · أكتاف+ذراعين · ساقين</p>
+  <table class="grid">
+    <tr><th style="width:24%">النقطة</th><th>التفصيل</th></tr>
+    <tr><td>نظام التدريب</td><td>3 حصص تُكرَّر مرتين: <span class="en">Chest &amp; Back · Shoulders &amp; Arms · Legs</span></td></tr>
+    <tr><td>أيام التدريب</td><td><b>6 أيام</b> + يوم راحة واحد (الأحد)</td></tr>
+    <tr><td>مدة الحصة</td><td>65-75 دقيقة</td></tr>
+    <tr><td>الراحة بين المجموعات</td><td>الحركات الأساسية: <b>2-3 دقيقة</b> — المساعدة: <b>60-90 ثانية</b></td></tr>
+    <tr><td>مستوى الشدة</td><td><span class="en">RPE 7-8</span></td></tr>
+    <tr><td>مبدأ التقدّم</td><td>زِد الوزن كلما وصلت أعلى تكرارات — مع مراقبة الاستشفاء (6 أيام كثيفة)</td></tr>
+    <tr><td>الأنسب لـ</td><td><b>المتقدّم</b> · من يريد زيادة حجم كل عضلة مرتين أسبوعياً بنظام كلاسيكي · محبوا التنوع</td></tr>
+    <tr><td>المدة</td><td>6-8 أسابيع ثم أسبوع <span class="en">deload</span> إجباري</td></tr>
+  </table>
+
+  <div class="note green">
+    <b>✅ مزايا وعيوب Arnold Split:</b>
+    <ul>
+      <li><b>مزايا:</b> تركيز مزدوج لكل عضلة أسبوعياً · جمع صدر+ظهر معاً يُحسّن التنافس بينهما ويوفر الوقت · طريقة أرنولد الأصلية (7× Mr. Olympia).</li>
+      <li><b>عيوب:</b> 6 أيام = التزام عالٍ · حصة <span class="en">Shoulders &amp; Arms</span> مزدحمة قليلاً · يحتاج نوماً وتغذية جيدين — لا تبدأ به كمبتدئ.</li>
+    </ul>
+  </div>
+
+  <h3 id="wk-arn">Weekly Schedule — ARNOLD SPLIT</h3>
+  <p class="sub-ar">جدول أيام الأسبوع — <b style="color:#f2b433">اضغط على أي يوم</b> لينقلك إلى حصته:</p>
+  <div class="week">
+    <a class="day push" href="#arn-cb1"><div class="d">الاثنين</div><div class="t">CHEST &amp; BACK A</div><div class="f">Width + Mass</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day pull" href="#arn-sa1"><div class="d">الثلاثاء</div><div class="t">SHOULDERS &amp; ARMS A</div><div class="f">Delts · Biceps · Triceps</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day legs" href="#arn-lg1"><div class="d">الأربعاء</div><div class="t">LEGS A</div><div class="f">Quads · Calves</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day push" href="#arn-cb2"><div class="d">الخميس</div><div class="t">CHEST &amp; BACK B</div><div class="f">Mass + Thickness</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day pull" href="#arn-sa2"><div class="d">الجمعة</div><div class="t">SHOULDERS &amp; ARMS B</div><div class="f">Delts · Arms</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day legs" href="#arn-lg2"><div class="d">السبت</div><div class="t">LEGS B</div><div class="f">Hamstrings · Glutes</div><div class="go">افتح البرنامج ↙</div></a>
+    <div class="day rest"><div class="d">الأحد</div><div class="t">REST</div><div class="f">راحة</div><div class="go">استشفاء كامل</div></div>
+  </div>
+
+  <div class="sess" id="arn-cb1">
+    <div class="sess-h">CHEST &amp; BACK A <span class="dayof">الاثنين</span> <span class="focus">Focus: Width + Mass</span><span class="dur">~75 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Bench Press</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الحركة الأساسية — أثقال أولاً</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Barbell Row</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">تبادل صدر/ظهر بين المجموعات</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Incline Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">زاوية 30° — <span class="en">Upper Chest</span></td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Lat Pulldown</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">عرض الظهر — شدّ كامل للأسفل</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Cable Fly</td><td class="num2">3 × 12-15</td><td class="num2">60-90 s</td><td class="note-c">ثبّت ثانيتين عند الانقباض</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Chest-Supported Row</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">كثافة الظهر — بلا تأرجح</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Straight-Arm Pulldown</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">عزل نهائي على الـ <span class="en">Lats</span></td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="arn-sa1">
+    <div class="sess-h">SHOULDERS &amp; ARMS A <span class="dayof">الثلاثاء</span> <span class="focus">Focus: Delts · Biceps · Triceps</span><span class="dur">~70 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Seated Dumbbell Shoulder Press</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">الأساسية — ظهر مستقيم</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Dumbbell Lateral Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">وزن خفيف — بدون قفز</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Face Pull</td><td class="num2">3 × 15-20</td><td class="num2">60 s</td><td class="note-c">صحة الكتف + الـ <span class="en">Rear Delts</span></td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Barbell Curl</td><td class="num2">3 × 8-10</td><td class="num2">60 s</td><td class="note-c">تناوب مع التمرين5 مباشرة</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Triceps Rope Pushdown</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">superset مع Barbell Curl</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Hammer Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c"><span class="en">Brachialis</span> + سماكة الساعد</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Skull Crusher</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">أداء نظيف — مرفقاً ثابتين</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="arn-lg1">
+    <div class="sess-h">LEGS A <span class="dayof">الأربعاء</span> <span class="focus">Focus: Quads + Calves</span><span class="dur">~75 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Back Squat</td><td class="num2">4 × 6-8</td><td class="num2">3 min</td><td class="note-c">الحركة الملكية — عمق <span class="en">parallel</span></td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Romanian Deadlift</td><td class="num2">3 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">نزول متحكَّم — إطالة الخلفية</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Leg Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">حجم إضافي للساقين</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Lying Leg Curl</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت في الأعلى ثانيتين</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Leg Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">إنهاء على الـ <span class="en">Quads</span></td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Standing Calf Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">تأخير في الهبوط 2-3 ثواني</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Hanging Leg Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Core — بلا تأرجح</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="arn-cb2">
+    <div class="sess-h">CHEST &amp; BACK B <span class="dayof">الخميس</span> <span class="focus">Focus: Mass + Thickness</span><span class="dur">~75 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Incline Barbell Press</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الأساسية — صدر علوي</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">T-Bar Row / Machine Row</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">شدّ ثانيتين في النهاية</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Flat Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">مدى أوسع من الـ <span class="en">Barbell</span></td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Seated Cable Row</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">شدّ الكتفين للوراء</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Pec Deck (Machine Fly)</td><td class="num2">3 × 12-15</td><td class="num2">60-90 s</td><td class="note-c"><span class="en">stretch</span> + انقباض</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Pull-Up / Lat Pulldown</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">عرض الظهر — للقدرات سطّلها <span class="en">Pulldown</span></td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Face Pull</td><td class="num2">3 × 15-20</td><td class="num2">60 s</td><td class="note-c">توازن الأكتاف — لا تهمله</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="arn-sa2">
+    <div class="sess-h">SHOULDERS &amp; ARMS B <span class="dayof">الجمعة</span> <span class="focus">Focus: Delts · Arms</span><span class="dur">~70 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Machine Shoulder Press</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">ثبات أعلى من الدومبل</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Cable Lateral Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">ضغط ثابت طوال الحركة</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Rear Delt Fly (Machine)</td><td class="num2">4 × 15-20</td><td class="num2">60 s</td><td class="note-c">وزن خفيف — تكرارات كثيرة</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Incline Dumbbell Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">إطالة ممتازة على الـ <span class="en">Biceps</span></td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Overhead Cable Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c"><span class="en">Long Head Triceps</span> — وضعية مدودة</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Preacher Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">عزل تام — بلا تأرجح</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Close-Grip Bench Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">حجم للـ <span class="en">Triceps</span> — مرفقاً قريباً من الجذع</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="arn-lg2">
+    <div class="sess-h">LEGS B <span class="dayof">السبت</span> <span class="focus">Focus: Hamstrings + Glutes + Calves</span><span class="dur">~75 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Front Squat / Hack Squat</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">ثقيل على الـ <span class="en">Quads</span></td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Bulgarian Split Squat</td><td class="num2">3 × 8-10 / رجل</td><td class="num2">90 s</td><td class="note-c">توازن + عمق</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Leg Press (Feet High)</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">قدمان في الأعلى = <span class="en">Glutes</span> أكثر</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Barbell Hip Thrust</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">ثبّت ثانيتين في الأعلى</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Nordic Curl / Leg Curl</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">حماية الركبة + <span class="en">Hamstrings</span></td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Seated Calf Raise</td><td class="num2">4 × 15-20</td><td class="num2">60 s</td><td class="note-c"><span class="en">Soleus</span></td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Cable Crunch</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Core بالمقاومة</td></tr>
+    </table>
+  </div>
+  </div><!-- /sp-arn -->
+
+  <div class="split" id="sp-bro">
+  <h2 id="bro-ov">Program Overview — BODYPART SPLIT <span class="mw">[<a href="#bro-ov">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">نظرة عامة على التقسيم الكلاسيكي (Bro Split) — عضلة واحدة لكل يوم · 5 أيام</p>
+  <table class="grid">
+    <tr><th style="width:24%">النقطة</th><th>التفصيل</th></tr>
+    <tr><td>نظام التدريب</td><td>عضلة واحدة كبيرة لكل يوم: <span class="en">Chest · Back · Shoulders · Arms · Legs</span></td></tr>
+    <tr><td>أيام التدريب</td><td><b>5 أيام</b> (اثنين ← جمعة) + يوما راحة</td></tr>
+    <tr><td>مدة الحصة</td><td>60-75 دقيقة</td></tr>
+    <tr><td>الراحة بين المجموعات</td><td>الحركات الأساسية: <b>2-3 دقيقة</b> — المساعدة: <b>60-90 ثانية</b></td></tr>
+    <tr><td>مستوى الشدة</td><td><span class="en">RPE 7-8</span></td></tr>
+    <tr><td>مبدأ التقدّم</td><td>زِد الوزن كلما وصلت أعلى تكرارات — تستفيد من استشفاء تام لكل عضلة</td></tr>
+    <tr><td>الأنسب لـ</td><td>المتوسط ← المتقدم · محبوا التركيز الكامل لعضلة واحدة كل يوم · من يحب الحصص الطويلة المركّزة</td></tr>
+    <tr><td>المدة</td><td>6-8 أسابيع ثم أسبوع <span class="en">deload</span></td></tr>
+  </table>
+
+  <div class="note green">
+    <b>✅ مزايا وعيوب Bodypart Split:</b>
+    <ul>
+      <li><b>مزايا:</b> تركيز كامل + استشفاء تام لعضلة واحدة قبل عودتها · حصة صدر فيها6-7 حركات = حجم كبير للعضلة · سهولة التخصيص (أضف عضلة ضعيفة في يومها).</li>
+      <li><b>عيوب:</b> تكرار أسبوعي واحد فقط لكل عضلة — <b>ليس الأفضل للمبتدئ</b> · حجم الحصة الواحدة كبير قد يتجاوز استشفاء العضلة إذا تجاوزت 16 مجموعة.</li>
+    </ul>
+  </div>
+
+  <h3 id="wk-bro">Weekly Schedule — BODYPART SPLIT</h3>
+  <p class="sub-ar">جدول أيام الأسبوع — <b style="color:#f2b433">اضغط على أي يوم</b> لينقلك إلى حصته:</p>
+  <div class="week">
+    <a class="day push" href="#bro-chest"><div class="d">الاثنين</div><div class="t">CHEST</div><div class="f">Pectorals</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day pull" href="#bro-back"><div class="d">الثلاثاء</div><div class="t">BACK</div><div class="f">Lats · Rhomboids</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day push" href="#bro-sh"><div class="d">الأربعاء</div><div class="t">SHOULDERS</div><div class="f">Delts · Traps</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day pull" href="#bro-arms"><div class="d">الخميس</div><div class="t">ARMS</div><div class="f">Biceps · Triceps</div><div class="go">افتح البرنامج ↙</div></a>
+    <a class="day legs" href="#bro-legs"><div class="d">الجمعة</div><div class="t">LEGS</div><div class="f">Quads · Hamstrings</div><div class="go">افتح البرنامج ↙</div></a>
+    <div class="day rest"><div class="d">السبت</div><div class="t">REST</div><div class="f">راحة</div><div class="go">Cardio خفيف</div></div>
+    <div class="day rest"><div class="d">الأحد</div><div class="t">REST</div><div class="f">راحة</div><div class="go">استشفاء كامل</div></div>
+  </div>
+
+  <div class="sess" id="bro-chest">
+    <div class="sess-h">CHEST <span class="dayof">الاثنين</span> <span class="focus">Focus: Pectorals — Full Workout</span><span class="dur">~65 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Bench Press</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الأساسية — أثقال أولاً</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Incline Barbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">زاوية 30° — صدر علوي</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Flat Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">مدى أوسع من الـ <span class="en">Barbell</span></td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Cable Fly</td><td class="num2">3 × 12-15</td><td class="num2">60-90 s</td><td class="note-c">ثبّت ثانيتين عند الانقباض</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Pec Deck (Machine Fly)</td><td class="num2">3 × 12-15</td><td class="num2">60-90 s</td><td class="note-c"><span class="en">stretch</span> كامل في البداية</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Dumbbell Pullover</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">إطالة على الصدر والـ <span class="en">Lats</span></td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="bro-back">
+    <div class="sess-h">BACK <span class="dayof">الثلاثاء</span> <span class="focus">Focus: Lats · Rhomboids · Rear Delts</span><span class="dur">~70 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Deadlift</td><td class="num2">3 × 5</td><td class="num2">3 min</td><td class="note-c">أساسية ثقيلة — أول حركة في اليوم</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Pull-Up / Lat Pulldown</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">عرض الظهر</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Barbell Row</td><td class="num2">4 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">ثبات في الجذع — بطن مشدود</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Seated Cable Row</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">شدّ الكتفين للوراء</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Straight-Arm Pulldown</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">عزل على الـ <span class="en">Lats</span></td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Chest-Supported Row</td><td class="num2">3 × 10-12</td><td class="num2">90 s</td><td class="note-c">كثافة — ثبّت ثانيتين</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Face Pull</td><td class="num2">3 × 15-20</td><td class="num2">60 s</td><td class="note-c">صحة الكتف + Rear Delts</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="bro-sh">
+    <div class="sess-h">SHOULDERS <span class="dayof">الأربعاء</span> <span class="focus">Focus: Delts · Traps</span><span class="dur">~65 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Seated Dumbbell Press</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">الأساسية — أوزان ثقيلة</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Machine Shoulder Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">ثبات أعلى — إكمال الحجم</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Dumbbell Lateral Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">الـ <span class="en">Side Delts</span> — وزن خفيف</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Cable Lateral Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">ضغط ثابت طوال الحركة</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Rear Delt Fly (Machine)</td><td class="num2">4 × 15-20</td><td class="num2">60 s</td><td class="note-c">الـ <span class="en">Rear Delts</span> — تكرارات كثيرة</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Upright Row</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">اختيارية — مرفقاً قريباً من الجذع</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="bro-arms">
+    <div class="sess-h">ARMS <span class="dayof">الخميس</span> <span class="focus">Focus: Biceps · Triceps</span><span class="dur">~65 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Curl</td><td class="num2">4 × 8-10</td><td class="num2">60 s</td><td class="note-c">الأساسية — بلا تأرجح</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Incline Dumbbell Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">إطالة ممتازة على الـ <span class="en">Biceps</span></td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Hammer Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c"><span class="en">Brachialis</span> + سماكة الساعد</td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Preacher Curl</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">عزل تام — نهاية يوم البايسبس</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Triceps Rope Pushdown</td><td class="num2">4 × 10-12</td><td class="num2">60 s</td><td class="note-c">انقباض قوي في النهاية</td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Skull Crusher</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">أداء نظيف — مرفقاً ثابتين</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Overhead Cable Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c"><span class="en">Long Head</span> — وضعية مدودة</td></tr>
+    </table>
+  </div>
+
+  <div class="sess" id="bro-legs">
+    <div class="sess-h">LEGS <span class="dayof">الجمعة</span> <span class="focus">Focus: Quads · Hamstrings · Calves</span><span class="dur">~75 min</span></div>
+    <table class="grid">
+      <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Barbell Back Squat</td><td class="num2">4 × 6-8</td><td class="num2">3 min</td><td class="note-c">الحركة الملكية — عمق <span class="en">parallel</span></td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Leg Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">حجم إضافي</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Romanian Deadlift</td><td class="num2">3 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">إطالة على الـ <span class="en">Hamstrings</span></td></tr>
+      <tr><td class="num2 idx">4</td><td class="en">Lying Leg Curl</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت في الأعلى ثانيتين</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Leg Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">إنهاء على الـ <span class="en">Quads</span></td></tr>
+      <tr><td class="num2 idx">6</td><td class="en">Standing Calf Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">تأخير في الهبوط 2-3 ثواني</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Hanging Leg Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">Core — بلا تأرجح</td></tr>
+    </table>
+  </div>
+  </div><!-- /sp-bro -->
+
+  </div><!-- /split-area -->
+
+  <h2 id="s5">Exercise Library <span class="mw">[<a href="#s5">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">دليل الحركات حسب العضلة — القائمة الكاملة للحركات المستخدمة في جميع البرامج ويمكن استبدالها:</p>
   <div class="lib">
-    <div class="grp"><h4>Chest —7 حركات</h4><ul>
+    <div class="grp"><h4>Chest — 7 حركات</h4><ul>
       <li><span class="en">Barbell Bench Press</span><span class="tg key">أساسية</span></li>
       <li><span class="en">Incline Barbell Press</span><span class="tg">زاوية 30°</span></li>
       <li><span class="en">Incline Dumbbell Press</span><span class="tg">العلوي</span></li>
@@ -750,7 +1246,7 @@
       <li><span class="en">Pec Deck (Machine Fly)</span><span class="tg">عزل</span></li>
       <li><span class="en">Dumbbell Pullover</span><span class="tg">إطالة</span></li>
     </ul></div>
-    <div class="grp"><h4>Back —8 حركات</h4><ul>
+    <div class="grp"><h4>Back — 8 حركات</h4><ul>
       <li><span class="en">Deadlift</span><span class="tg key">أساسية ثقيلة</span></li>
       <li><span class="en">Pull-Up</span><span class="tg">عرض</span></li>
       <li><span class="en">Barbell Row</span><span class="tg">كثافة</span></li>
@@ -760,7 +1256,7 @@
       <li><span class="en">Straight-Arm Pulldown</span><span class="tg">عزل</span></li>
       <li><span class="en">Face Pull</span><span class="tg">Rear Delts</span></li>
     </ul></div>
-    <div class="grp"><h4>Shoulders —6 حركات</h4><ul>
+    <div class="grp"><h4>Shoulders — 6 حركات</h4><ul>
       <li><span class="en">Seated Dumbbell Press</span><span class="tg key">أساسية</span></li>
       <li><span class="en">Machine Shoulder Press</span><span class="tg">ثبات</span></li>
       <li><span class="en">Dumbbell Lateral Raise</span><span class="tg">Lateral</span></li>
@@ -768,7 +1264,7 @@
       <li><span class="en">Rear Delt Fly</span><span class="tg">Rear</span></li>
       <li><span class="en">Upright Row</span><span class="tg">اختيارية</span></li>
     </ul></div>
-    <div class="grp"><h4>Quads —6 حركات</h4><ul>
+    <div class="grp"><h4>Quads — 6 حركات</h4><ul>
       <li><span class="en">Barbell Back Squat</span><span class="tg key">الملكية</span></li>
       <li><span class="en">Front Squat</span><span class="tg">أمامية</span></li>
       <li><span class="en">Hack Squat</span><span class="tg">ماكينة</span></li>
@@ -776,28 +1272,28 @@
       <li><span class="en">Leg Extension</span><span class="tg">عزل</span></li>
       <li><span class="en">Bulgarian Split Squat</span><span class="tg">فردية</span></li>
     </ul></div>
-    <div class="grp"><h4>Hamstrings &amp; Glutes —5 حركات</h4><ul>
+    <div class="grp"><h4>Hamstrings &amp; Glutes — 5 حركات</h4><ul>
       <li><span class="en">Romanian Deadlift</span><span class="tg key">أساسية</span></li>
       <li><span class="en">Lying Leg Curl</span><span class="tg">عزل</span></li>
       <li><span class="en">Nordic Curl</span><span class="tg">تقدّم</span></li>
       <li><span class="en">Barbell Hip Thrust</span><span class="tg">Glutes</span></li>
       <li><span class="en">Good Morning</span><span class="tg">اختيارية</span></li>
     </ul></div>
-    <div class="grp"><h4>Biceps —5 حركات</h4><ul>
+    <div class="grp"><h4>Biceps — 5 حركات</h4><ul>
       <li><span class="en">Barbell Curl</span><span class="tg key">أساسية</span></li>
       <li><span class="en">Incline Dumbbell Curl</span><span class="tg">إطالة</span></li>
       <li><span class="en">Hammer Curl</span><span class="tg">Brachialis</span></li>
       <li><span class="en">Cable Curl</span><span class="tg">ضغط ثابت</span></li>
       <li><span class="en">Preacher Curl</span><span class="tg">اختيارية</span></li>
     </ul></div>
-    <div class="grp"><h4>Triceps —5 حركات</h4><ul>
+    <div class="grp"><h4>Triceps — 5 حركات</h4><ul>
       <li><span class="en">Triceps Rope Pushdown</span><span class="tg key">أساسية</span></li>
       <li><span class="en">Skull Crusher</span><span class="tg">مكبس</span></li>
       <li><span class="en">Overhead Cable Extension</span><span class="tg">Long Head</span></li>
       <li><span class="en">Close-Grip Bench Press</span><span class="tg">حجم</span></li>
       <li><span class="en">Dumbbell Kickback</span><span class="tg">اختيارية</span></li>
     </ul></div>
-    <div class="grp"><h4>Calves + Core —7 حركات</h4><ul>
+    <div class="grp"><h4>Calves + Core — 7 حركات</h4><ul>
       <li><span class="en">Standing Calf Raise</span><span class="tg key">Gastroc</span></li>
       <li><span class="en">Seated Calf Raise</span><span class="tg">Soleus</span></li>
       <li><span class="en">Leg Press Calf Raise</span><span class="tg">حجم</span></li>
@@ -808,179 +1304,271 @@
     </ul></div>
   </div>
 
-  <h2 id="s6">كيفاش تقدّم <span class="mw">[<a href="#s6">تعديل</a>]</span></h2>
+  <h2 id="s6">How to Progress <span class="mw">[<a href="#s6">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">كيف تقدّم في البرنامج</p>
   <div class="note green">
-    <b>📈 الـ Progressive Overload:</b>
+    <b>📈 التحميل التدريجي (Progressive Overload):</b>
     <ul>
-      <li>وصلت أعلى تكرارات فالمجموعة الأساسية؟ زيد <b>2.5kg</b> (أعلى/تقل) و <b>5kg</b> (ساقين) و عاود من أسفل المدى.</li>
-      <li>الأداء نقص 3 مجموعات متتالية؟ نزل الوزن شوية و عاود بناء — الأهم هو الأداء ماشي الرقم.</li>
-      <li>كل 6-8 أسابيع: أسبوع <span class="en">deload</span> = نفس الحركات ولكن بـ 50-60% ديال الوزن.</li>
-      <li>سجّل كل حصة فدفتر ولا <span class="en">app</span> — بلا تسجيل ما كاينش تقدّم واضح.</li>
+      <li>وصلت إلى أعلى تكرارات في المجموعة الأساسية؟ زِد <b>2.5kg</b> (أعلى الجسم) و<b>5kg</b> (الساقين) وابدأ من أسفل المدى.</li>
+      <li>انخفض الأداء 3 مجموعات متتالية؟ أنزل الوزن قليلاً وأعد البناء — الأهم هو الأداء لا الرقم.</li>
+      <li>كل 6-8 أسابيع: أسبوع <span class="en">deload</span> = نفس الحركات لكن بـ 50-60% من الوزن.</li>
+      <li>سجّل كل حصة في دفتر أو تطبيق — بدون تسجيل لا يوجد تقدّم واضح.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <b>📌 ما هو RPE / RIR؟</b>
+    <ul>
+      <li><b><span class="en">RPE</span> (Rate of Perceived Exertion):</b> تقدير شدّتك من1 إلى 10. <span class="en">RPE 8</span> تعني أنك أكملت المجموعة وباقيك تكرار واحد فقط في الاحتياط.</li>
+      <li><b><span class="en">RIR</span> (Reps in Reserve):</b> عدد التكرارات المتبقية قبل الفشل الكامل. البرنامج يستعمل <span class="en">RPE 7-8</span> = <span class="en">RIR 2-1</span>.</li>
+      <li>لماذا نتجنّب الفشل الكامل (<span class="en">RPE 10</span>)؟ لأنه يزيد الإجهاد ويصعب الاستشفاء بلا فائدة إضافية مثبتة.</li>
     </ul>
   </div>
 
-  <h2 id="s7">التسخين والنظام الغذائي <span class="mw">[<a href="#s7">تعديل</a>]</span></h2>
+  <h2 id="s7">Warm-up &amp; Nutrition <span class="mw">[<a href="#s7">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">التسخين والنظام الغذائي</p>
   <div class="note blue">
-    <b>🔥 قبل كل حصة:</b> 5-10 دقايق <span class="en">cardio</span> خفيف + مجموعتين متدرّجين على الحركة الأساسية (من 50% لـ 75% ديال وزن الشغل).
+    <b>🔥 قبل كل حصة:</b> 5-10 دقائق <span class="en">cardio</span> خفيف + مجموعتان متدرّجتان على الحركة الأساسية (من 50% إلى 75% من وزن العمل).
   </div>
   <ul>
-    <li><b>البروتين:</b> <span class="en">1.6-2.2g</span> لكل كيلو من وزنك فاليوم.</li>
-    <li><b>النوم:</b> 7-9 سوايع — العضلات كتكبر فالنوم ماشي فالجيم.</li>
-    <li><b>السعرات:</b> خفّف 10-20% إلا بغيتي تخسّر، زايد 10% إلا بغيتي تزيد فالكتلة.</li>
-    <li><b>الماء:</b> لتر ونص فالنهار على الأقل، وزيد شوية فالجيم.</li>
+    <li><b>Protein:</b> <span class="en">1.6-2.2g</span> لكل كيلو من وزنك في اليوم.</li>
+    <li><b>النوم:</b> 7-9 ساعات — العضلات تكبر في النوم لا في الصالة.</li>
+    <li><b>السعرات:</b> خفّف 10-20% إذا أردت تخسيس، وزِد 10% إذا أردت زيادة الكتلة.</li>
+    <li><b>الماء:</b> لتر ونصف في اليوم على الأقل، وزِد قليلاً في الصالة.</li>
+    <li><b>التوّقيت:</b> وجبة فيها كارب + بروتين قبل التمرين بساعة-ساعتين تُحسّن الأداء.</li>
   </ul>
 
-  <h2 id="quotes">أجواء رياضية — اقتباسات <span class="mw">[<a href="#quotes">تعديل</a>]</span></h2>
-  <p>كلمات كتعطيك القوة ملي توصل لنقطة التعب — من أحسن لاعبين و مدربين فالعالم:</p>
+  <h2 id="quotes">Sports Quotes <span class="mw">[<a href="#quotes">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">أجواء رياضية — اقتباسات</p>
+  <p>كلمات تعطيك القوة عندما تصل إلى نقطة التعب — من أفضل اللاعبين والمدربين في العالم:</p>
 
   <div class="quotes">
     <div class="quote">
-      <p>"ما تقلقش من الألم اليوم... تعلّم باش تعيش باقي حياتك بصفة بطل."</p>
-      <div class="who">Muhammad Ali<span>أعظم ملاكم فالتاريخ</span></div>
+      <p>"لا تقلق من الألم اليوم... تعلّم أن تعيش بقية حياتك كبطل."</p>
+      <div class="who">Muhammad Ali<span>أعظم ملاكم في التاريخ</span></div>
     </div>
     <div class="quote">
-      <p>"آخر 3 ولا4 تكرارات هي اللي كيخليو العضلة تكبر."</p>
+      <p>"آخر 3 أو 4 تكرارات هي التي تجعل العضلة تكبر."</p>
       <div class="who">Arnold Schwarzenegger<span>7× Mr. Olympia</span></div>
     </div>
     <div class="quote">
-      <p>"الحديد ما كيكذبش عليك أبداً — كيعطيك ديما حسب اللي عطيتيه."</p>
+      <p>"الحديد لا يكذبك أبداً — يعطيك دائماً حسب ما أعطيته."</p>
       <div class="who">Arnold Schwarzenegger<span>أسطورة كمال الأجسام</span></div>
     </div>
     <div class="quote">
-      <p>"كلشي باغي يولي بوديبلدر... ولكن حتى واحد ما باغي يرفع الأوزان الثقيلة."</p>
+      <p>"الجميع يريد أن يصبح <span class="en">bodybuilder</span>... لكن لا أحد يريد رفع الأوزان الثقيلة."</p>
       <div class="who">Ronnie Coleman<span>8× Mr. Olympia</span></div>
     </div>
     <div class="quote">
-      <p>"القوة ما كتجيش من حجم الجسم... كتجيش من راسك."</p>
+      <p>"القوة لا تأتي من حجم الجسم... بل من عقلك."</p>
       <div class="who">Ronnie Coleman<span>8× Mr. Olympia</span></div>
     </div>
     <div class="quote">
-      <p>"ما خاصكش تكون مثالي باش تبدا... ولكن خاصك تبدا باش تولي مثالي."</p>
-      <div class="who">Zig Ziglar<span>محفّز و مطوّر ذات</span></div>
+      <p>"لا يجب أن تكون مثالياً لتبدأ... لكن عليك أن تبدأ لتكون مثالياً."</p>
+      <div class="who">Zig Ziglar<span>محفّز ومطوّر ذات</span></div>
     </div>
   </div>
 
   <div class="note gold" style="border-inline-start-color:#f2b433;background:rgba(242,180,51,.08)">
-    <b>🔥 القاعدة اللي كيتفقو عليها كامل:</b> النتيجة ماشي فالجيم وحدة — الجيم كيخليك تتعب، التغذية كتعطيك المادة، والنوم كيخلّي الجسم يصايب. <b>خلي الثلاثة مجموعات وحدة.</b>
+    <b>🔥 القاعدة التي يتفق عليها الجميع:</b> النتيجة ليست في الصالة وحدها — الصالة تجعلك تتعب، والتغذية تعطيك المادة، والنوم يُصلح الجسم. <b>اجعل الثلاثة معاً.</b>
   </div>
 
-  <h2 id="faq">الأسئلة الشائعة (FAQ) <span class="mw">[<a href="#faq">تعديل</a>]</span></h2>
-  <p class="faq-intro">أكثر الأسئلة اللي كيطرحها الناس على اللياقة و كمال الأجسام فالنت — مع أجوبة مباشرة و عملية:</p>
+  <h2 id="faq">FAQ <span class="mw">[<a href="#faq">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">الأسئلة الشائعة — أكثر الأسئلة التي يطرحها الناس حول اللياقة وكمال الأجسام على الإنترنت، مع أجوبة مباشرة وعملية:</p>
 
   <details class="faq" open>
-    <summary>شحال من مرة فالسيمانة خاصني نتمرن؟</summary>
+    <summary>كم مرة في الأسبوع يجب أن أتمرن؟</summary>
     <div class="ans">
-      حسب المستوى: <b>المبتدئ</b> 3-4 مرات (تكفي) — <b>المتوسط</b> 5-6 مرات وهو حالتك فهاد المقال (PPL مكرر =6 أيام) — <b>المتقدّم</b> 6-7 مع توزيع أحسن للأحمال.
-      <br>القاعدة: <b>كل عضلة خاصها تتدرب مرتين فالسيمانة</b> على الأقل باش النمو يكون أحسن — وهادشي علاش PPL مكرر كيخدم مزيان.
+      حسب المستوى: <b>المبتدئ</b> 3-4 مرات (تكفي) — <b>المتوسط</b> 5-6 مرات — <b>المتقدّم</b> 6-7 مع توزيع أفضل للأحمال.
+      <br>القاعدة: <b>كل عضلة يجب أن تتدرب مرتين في الأسبوع</b> على الأقل لكي يكون النمو أفضل — ولهذا تجد PPL وUpper/Lower يكرّران كل عضلة مرتين. وإذا لم يصلك وقت كافٍ، <b>Full Body 3 أيام</b> يعطيك نفس التكرار الأسبوعي تقريباً.
     </div>
   </details>
 
   <details class="faq">
-    <summary>واش خاصني ندير كارديو؟ وفين نحطّو فالبرنامج؟</summary>
+    <summary>هل أحتاج إلى Cardio؟ ومتى أضعه في البرنامج؟</summary>
     <div class="ans">
-      <b>إيه</b> — الكارديو مهم للصحة، الاستشفاء، وتحمّل أحمال أثقل. الخيارات:
+      <b>نعم</b> — الـ <span class="en">Cardio</span> مهم للصحة، والاستشفاء، وتحمّل أحمال أثقل. الخيارات:
       <ul>
-        <li><b>أحسن وقت:</b> بعد التمرين ولا على حدة (فوق الـ NEAT اليومي)</li>
-        <li><b>الكمية:</b> 2-4 جلسات فسيمانة، 20-30 دقيقة <span class="en">LISS</span> (مشي سريع/دراجة)</li>
-        <li>بلا ما تخاف — الكارديو المعقول ما كيحرقش العضلة، والعكس: الكارديو القليل كيحسّن الاستشفاء</li>
+        <li><b>أحسن وقت:</b> بعد التمرين أو منفصلاً (فوق الـ <span class="en">NEAT</span> اليومي)</li>
+        <li><b>الكمّية:</b> 2-4 جلسات في الأسبوع، 20-30 دقيقة <span class="en">LISS</span> (مشي سريع / دراجة)</li>
+        <li>لا تخف — الـ <span class="en">Cardio</span> المعقول لا يحرق العضلة، والعكس: القليل منه يحسّن الاستشفاء</li>
       </ul>
     </div>
   </details>
 
   <details class="faq">
-    <summary>شحال ناكل بروتين فاليوم؟ وواش خاصني مكمّلات؟</summary>
+    <summary>كم Protein أتناول في اليوم؟ وهل أحتاج Supplements؟</summary>
     <div class="ans">
-      <b>البروتين:</b> <span class="en">1.6-2.2g</span> لكل كيلو من وزنك — مثال:80 كيلو = <b>128-176g</b> فاليوم، موزّعين على 3-4 وجبات.
-      <br><b>المكمّلات:</b> ماشي ضرورية إلا كنتي كتأكل مزيان، ولكن <b>3 وحدات مفيدة فعلاً</b>:
+      <b>Protein:</b> <span class="en">1.6-2.2g</span> لكل كيلو من وزنك — مثال: 80 كيلو = <b>128-176g</b> في اليوم، موزّعين على 3-4 وجبات.
+      <br><b>Supplements:</b> ليست ضرورية إذا كنت تأكل جيداً، لكن <b>3 وحدات مفيدة فعلاً</b>:
       <ul>
-        <li><b>Creatine Monohydrate</b> — 5g فاليوم (أحسن مكمّل مثبت علمياً)</li>
-        <li><b>Whey Protein</b> — إلا صعّب عليك توصل للبروتين من الأكل</li>
+        <li><b>Creatine Monohydrate</b> — 5g في اليوم (أحسن مكمّل مثبت علمياً)</li>
+        <li><b>Whey Protein</b> — إذا صعُب عليك توصيل الـ Protein من الأكل</li>
         <li><b>Caffeine</b> — قبل التمرين للطاقة (اختياري)</li>
       </ul>
     </div>
   </details>
 
   <details class="faq">
-    <summary>علاش ما كنزيدش فالوزن حيت كنتمن بزاف؟</summary>
+    <summary>لماذا لا أزيد في الوزن رغم أنني أتدرب بجد؟</summary>
     <div class="ans">
       الأسباب الأشهر:
       <ul>
-        <li><b>السعرات:</b> كتأكل بحال اللي كتخرج — خاصك <b>فائض سعري خفيف</b> (200-300 سعرة)</li>
-        <li><b>ما كتسجّلش:</b> بلا تسجيل ما غاديش تعرف واش فعلاً كتزيد فالحمل</li>
-        <li><b>التحميل التدريجي:</b> كتعمل نفس الأوزان كل أسبوع = العضلة ما عندها سبب تتكيف</li>
-        <li><b>النوم و الستريس:</b> قلة النوم كتزيد الكورتيزول و كتقلّل النمو</li>
+        <li><b>السعرات:</b> تأكل كما لو كنت تُخرج — تحتاج <b>فائض سعري خفيفاً</b> (200-300 سعرة)</li>
+        <li><b>لا تُسجّل:</b> بدون تسجيل لن تعرف هل تزيد فعلاً في الحمل</li>
+        <li><b>التحميل التدريجي:</b> تفعل نفس الأوزان كل أسبوع = العضلة لا سبب لها لتكيف</li>
+        <li><b>النوم والضغط:</b> قلة النوم تزيد الكورتيزول وتقلّل النمو</li>
       </ul>
-      الحل: سجّل كل حصة، زايد وزن شوية كل ما وصلت أعلى تكرارات، وكل مزيان، ونم 7-9 سوايع.
+      الحل: سجّل كل حصة، زِد وزناً كلما وصلت أعلى تكرارات، وكل جيداً، ونم 7-9 ساعات.
     </div>
   </details>
 
   <details class="faq">
-    <summary>شحال كياخد الوقت باش نشوف نتائج؟</summary>
+    <summary>كم يستغرق الوقت حتى أرى النتائج؟</summary>
     <div class="ans">
       <ul>
-        <li><b>2-4 أسابيع:</b> تحس بالقوة و الطاقة (تكيف عصبي)</li>
-        <li><b>6-8 أسابيع:</b> الفرق يبدا يبان فالمirror و فالأوزان</li>
-        <li><b>3-6 شهور:</b> نتائج واضحة للناس اللي ما كيعرفوكش</li>
+        <li><b>2-4 أسابيع:</b> تشعر بالقوة والطاقة (تكيف عصبي)</li>
+        <li><b>6-8 أسابيع:</b> يبدأ الفرق يظهر في المرآة وفي الأوزان</li>
+        <li><b>3-6 أشهر:</b> نتائج واضحة لمن لا يعرفونك</li>
         <li><b>عام كامل:</b> تحوّل حقيقي — الانتظام هو السر</li>
       </ul>
-      خاصك <b>6-8 أسابيع على الأقل</b> قبل ما تحكم على أي برنامج.
+      تحتاج <b>6-8 أسابيع على الأقل</b> قبل الحكم على أي برنامج.
     </div>
   </details>
 
   <details class="faq">
-    <summary>واش الألم اللاحق (DOMS) معناه أن التمرين كان مزيان؟</summary>
+    <summary>هل الألم اللاحق (DOMS) يعني أن التمرين كان جيداً؟</summary>
     <div class="ans">
-      <b>لا بالضرورة.</b> الألم اللاحق (<span class="en">DOMS</span>) كيأثر على <b>المحفّزات</b> كثر من الكتلة العضلية، وكيقل مع الوقت (التكيّف).
-      <br>المؤشرات الحقيقية للتمرين المزيان: <b>1.</b> تحس بالتوتر فالعضلة (<span class="en">mind-muscle connection</span>) · <b>2.</b> كتزيد فالحمل أو التكرارات أسبوعياً · <b>3.</b> الأداء كيتحسّن.
-      <br>وبالنسبة للـ DOMS: عادي، ولكن <b>ألم حاد فالمفصل = وقّف الحركة</b> واستشر مختص.
+      <b>ليس بالضرورة.</b> الألم اللاحق (<span class="en">DOMS</span>) يؤثر على <b>المحفّزات</b> أكثر من الكتلة العضلية، ويتقل مع الوقت (التكيّف).
+      <br>المؤشرات الحقيقية للتمرين الجيد: <b>1.</b> تشعر بالتوتر في العضلة (<span class="en">mind-muscle connection</span>) · <b>2.</b> تزيد في الحمل أو التكرارات أسبوعياً · <b>3.</b> الأداء يتحسّن.
+      <br>وبالنسبة للـ <span class="en">DOMS</span>: عادي، لكن <b>ألم حادّ في المفصل = أوقف الحركة</b> واستشر مختصاً.
     </div>
   </details>
 
   <details class="faq">
-    <summary>واش نكمل التمرين إلا كنت مريض ولا مصاب؟</summary>
+    <summary>هل أكمل التمرين إذا كنت مريضاً أو مصاباً؟</summary>
     <div class="ans">
-      <b>قاعدة عامة:</b> الألم فوق العضلة (DOMS) = تكمل عادي. <b>ألم فالمفصل أو الرباط</b> = وقّف الحركة التي كتسبب الألم واستشر مختص.
-      <br>وإلا كنت مريض بحرارة أو انفلونزا: <b>راحة كاملة</b> — التمرين كيضعف المناعة أكثر.
-      <br>ملاحظة: ماشي كل الألم مؤشر تقدّم — الاستشفاء المزيان (نوم + أكل) أهم من مطاردة الألم.
+      <b>قاعدة عامة:</b> الألم فوق العضلة (<span class="en">DOMS</span>) = تكمل عادياً. <b>ألم في المفصل أو الرباط</b> = أوقف الحركة التي تسبب الألم واستشر مختصاً.
+      <br>وإذا كنت مريضاً بحرارة أو انفلونزا: <b>راحة كاملة</b> — التمرين يُضعف المناعة أكثر.
+      <br>ملاحظة: ليس كل الألم مؤشر تقدّم — الاستشفاء الجيد (نوم + أكل) أهم من مطاردة الألم.
     </div>
   </details>
 
   <details class="faq">
-    <summary>واش البرنامج هادو صالح للنساء تاني؟</summary>
+    <summary>هل هذا البرنامج مناسب للنساء أيضاً؟</summary>
     <div class="ans">
-      <b>إيه،100%.</b> المبادئ نفسها (تحميل تدريجي، بروتين كافي، استشفاء) كتطبق على الجميع.
-      <br>الفرق فقط: النسب و الأهداف — إلا كان الهدف <b>تنشيف</b>، زايد الكارديو شوية و عجز سعري خفيف؛ وإن كان الهدف <b>كتلة عضلية</b>، كمّل بحال ما هو.
-      <br>ماشي صحيح أن التمرين بوزن ثقيل غادي يخلي المرأة "متكتلة" — هادشي كيحتاج هرمونات ما كيتملكهاش بشكل طبيعي.
+      <b>نعم، 100%.</b> جميع البرامج الخمسة تُطبَّق على الجميع (المبادئ نفسها: تحميل تدريجي، Protein كافٍ، استشفاء).
+      <br>الفرق فقط: النسب والأهداف — إذا كان الهدف <b>Cutting</b>، زِد الـ Cardio قليلاً وعجزاً سعرياً خفيفاً؛ وإذا كان الهدف <b>Bulking</b>، كمّل كما هو.
+      <br>ليس صحيحاً أن التمرين بوزن ثقيل سيجعل المرأة «متكتلة» — هذا يحتاج هرمونات لا تمتلكها بشكل طبيعي.
     </div>
   </details>
 
   <details class="faq">
-    <summary>واش نقدر ندمج ديدليفت مع البرنامج؟ فين؟</summary>
+    <summary>هل يمكنني إضافة Deadlift إلى البرنامج؟ ومتى؟</summary>
     <div class="ans">
-      <b>إيه</b> — ولكن <span class="en">Deadlift</span> ثقيل بزاف على <span class="en">CNS</span>، علاش كننصحو:
+      <b>نعم</b> — لكن الـ <span class="en">Deadlift</span> ثقيل جداً على <span class="en">CNS</span>، لذا ننصح بـ:
       <ul>
-        <li><b>أحسن مكان:</b> PULL A أول حركة (4 × 5-6) و نقص من حجم Row شوية</li>
-        <li>ولا <b>مرة فسيمانة فقط</b> مع <span class="en">RDL</span> باقي أيام الظهر</li>
-        <li>بلا ما تزيد Deadlift و RDL ثقيلين فالحصة نفسهم — الاستشفاء غادي يأثر</li>
+        <li><b>أحسن مكان:</b> يوم الظهر (مثل <span class="en">PULL A</span>) كأول حركة (4 × 5-6) مع تقليل حجم الـ <span class="en">Row</span> قليلاً</li>
+        <li>أو <b>مرة في الأسبوع فقط</b> مع <span class="en">RDL</span> في بقية أيام الظهر</li>
+        <li>بدون إضافة <span class="en">Deadlift</span> و<span class="en">RDL</span> ثقيلين في الحصة نفسها — الاستشفاء سيتأثر</li>
+        <li>في برامج <span class="en">Full Body</span> و<span class="en">Bodypart</span> يوجد <span class="en">Deadlift</span> أصلاً — لا تزدده</li>
       </ul>
     </div>
   </details>
 
-  <h2 id="s8">المراجع والتنويه <span class="mw">[<a href="#s8">تعديل</a>]</span></h2>
+  <details class="faq">
+    <summary>أي وقت أحسن للتمرين: صباحاً أم مساءً؟</summary>
+    <div class="ans">
+      <b>الوقت الذي تستطيع الالتزام به يومياً هو الأهم</b> — الفروق بين الصباح والمساء طفيفة جداً في النتائج طويلة المدى.
+      <ul>
+        <li>قد تتفوّق قليلاً الأداء في فترة الظهيرة (الجسم دافئ ومشبع بالطاقة)</li>
+        <li>الصباح ممتاز لمن يخشى نسيان التمرين بعد العمل</li>
+        <li>تجنّب التمرين القوي قبل النوم مباشرة — يصعب النوم ويتأثر الاستشفاء</li>
+        <li>مهما اخترت: وجبة خفيفة قبل التمرين + نوم كافٍ أهم من التوقيت نفسه</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>شحال من مجموعة (Volume) لكل عضلة في الأسبوع؟</summary>
+    <div class="ans">
+      <b>للمتوسط: 10-20 مجموعة فعّالة لكل عضلة في الأسبوع</b> (المجموعات التي تصل فيها إلى قرب الفشل):
+      <ul>
+        <li><b>البداية:</b> ابدأ بـ 10-14 مجموعة — الجودة أهم من الكمية</li>
+        <li><b>العضلات الصغيرة</b> (ذراع، ساق، أكتاف خلفية) تكتفي بـ 6-12 مجموعة</li>
+        <li><b>العضلات الكبيرة</b> (ظهر، صدر، ساقين) تتحمل 14-20 مجموعة</li>
+        <li>إذا نقص الأداء المتكرر أو زاد الألم المزمن ← خفّض الحجم أو خذ أسبوع <span class="en">deload</span></li>
+      </ul>
+      مثال: في PPL تدرب الصدر في PUSH A + PUSH B = 6 مجموعات في كل حصة = 12 مجموعة أسبوعياً — نقطة بداية ممتازة.
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>متى أغيّر البرنامج؟ هل بعد 8 أسابيع؟</summary>
+    <div class="ans">
+      <b>لا تغيّر برنامجاً ما دام التقدّم مستمراً</b> — التغيير المتكرر يُفقدك التخصّص والتركيز.
+      <ul>
+        <li><b>كل 6-8 أسابيع:</b> أسبوع <span class="en">deload</span> فقط (نفس الحركات بوزن خفيف)</li>
+        <li><b>كل 8-12 أسبوعاً:</b> يمكنك تبديل 1-2 حركة أو ترتيب الحركات للتنويع</li>
+        <li><b>غيّر التقسيم كاملاً</b> فقط عند: ركود حقيقي (3-4 أسابيع بلا أي زيادة) · تغيّر هدفك (قوة ← كتلة) · تغيّر ظروفك (وقت أقل ← Full Body أو Upper/Lower)</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>كيفاش نحسب الوزن الثقيل الذي أقدر رفعه (1RM)؟</summary>
+    <div class="ans">
+      <b>لا تجرب الـ 1RM الحقيقي إلا إذا كنت متقدّماً ومدرَّباً جيداً</b> — خطر الإصابة عالٍ ومكسبه محدود.
+      <ul>
+        <li><b>تقدير بسيط:</b> الوزن الذي ترفعه 5 تكرارات ≈ <b>87-90%</b> من الـ 1RM · 10 تكرارات ≈ <b>75%</b></li>
+        <li><b>أو بالـ RPE:</b> اعمل مجموعة بـ <span class="en">RPE 8-9</span> مع تكرارات معدودة، ثم احسب الحد الأقصى بالمعادلة أعلاه</li>
+        <li>للاستخدام العملي في البرنامج: لا تحتاج 1RM — اعتمد الأوزان المكتوبة (6-8 تكرارات) و<span class="en">RPE 7-8</span></li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>واش ينفع التمرين في البيت بلا معدات؟</summary>
+    <div class="ans">
+      <b>نعم، ممكن</b> — لكن النتائج أبطأ من الـ Gym:
+      <ul>
+        <li><b>بدائل ممتازة:</b> سكوات بوزن الجسم · ضغط (<span class="en">Push-ups</span>) · سحب على حافة الطاولة أو باب · رافعة رومانية بحقيبة ثقيلة · <span class="en">Plank</span> · تمارين الأكتاف بحزام مطاطي</li>
+        <li><b>التركيز:</b> على التحكم الكامل (<span class="en">tempo</span>)، أقصى مدى الحركة، والتكرارات الأعلى (12-20)</li>
+        <li><b>الحد الأدنى:</b> حتى مرتين أسبوعاً في الـ Gym (حركة ثقيلة واحدة لكل عضلة) يُحسّن النتائج كثيراً</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="faq">
+    <summary>واش الصيام (رمضان) يأثر على التمرين؟</summary>
+    <div class="ans">
+      <b>نعم — عدّل بدل ما توقف:</b>
+      <ul>
+        <li><b>خفّف الشدة</b> قليلاً (<span class="en">RPE 6-7</span>) وتجنّب أرقام القياس (<span class="en">PRs</span>) في الأسبوع الأول</li>
+        <li><b>التوقيت:</b> قبل الإفطار بساعة (مع ترطيب جيد بعد الإفطار) أو بعد الوجبة بساعتين</li>
+        <li><b>التغذية:</b> ركّز على Protein والكربوهيدرات في وجبتي السحور والإفطار — كمّل البروتين اليومي كالعادة</li>
+        <li><b>النوم والطاقة:</b> تراجع طاقة التمرين طبيعي — اقبل تقدّماً أخف لشهر وارجع بعدها بقوة</li>
+      </ul>
+    </div>
+  </details>
+
+  <h2 id="s8">References <span class="mw">[<a href="#s8">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">المراجع والتنويه</p>
   <ol class="ref">
     <li><span class="marker">^</span> American College of Sports Medicine. <i>ACSM's Guidelines for Exercise Testing and Prescription</i> — التسخين والتقدّم بالتحميل التدريجي.</li>
-    <li><span class="marker">^</span> National Strength and Conditioning Association. <i>NSCA's Essentials of Strength Training and Conditioning</i> — تقسيم PPL وكفاءة التكرارات المتوسطة.</li>
-    <li><span class="marker">^</span> Schoenfeld et al. (2016). <i>Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training</i> — المدى ديال التكرارات 6-12.</li>
-    <li><span class="marker">^</span> Helms et al. (2014). <i>Evidence-based recommendations for natural bodybuilding contest preparation</i> — البروتين و التوزيع الغذائي.</li>
+    <li><span class="marker">^</span> National Strength and Conditioning Association. <i>NSCA's Essentials of Strength Training and Conditioning</i> — تقسيمات التدريب وكفاءة التكرارات المتوسطة.</li>
+    <li><span class="marker">^</span> Schoenfeld et al. (2016). <i>Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training</i> — مدى التكرارات 6-12.</li>
+    <li><span class="marker">^</span> Helms et al. (2014). <i>Evidence-based recommendations for natural bodybuilding contest preparation</i> — الـ Protein والتوزيع الغذائي.</li>
+    <li><span class="marker">^</span> Israetel et al. (2019). <i>Scientific Principles of Strength Training</i> — حجم التدريب (Volume) ومبادئ الـ M.E.V / M.V.</li>
   </ol>
   <div class="note red">
-    <b>⚠️ تنويه:</b> هاد المقال لأغراض تثقيفية شخصية وماشي نصيحة طبية — استشير <span class="en">professional</span> قبل ما تبدا أي برنامج، خصوصاً إلا عندك إصابة سابقة.
+    <b>⚠️ تنويه:</b> هذا المقال لأغراض تثقيفية شخصية وليس نصيحة طبية — استشر <span class="en">professional</span> قبل أن تبدأ أي برنامج، خصوصاً إذا كانت لديك إصابة سابقة.
   </div>
 
-  <h2 id="s9">التعليقات <span class="mw">[<a href="#s9">تعديل</a>]</span></h2>
+  <h2 id="s9">Comments <span class="mw">[<a href="#s9">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">التعليقات</p>
   <div class="comments-box">
     <div class="comments-fallback">
-      💬 عندك رأي ولا نصيحة على البرنامج؟ <b>الطريقة البسيطة:</b> <a href="https://github.com/wassime14/wassime14.github.io/issues">حلّ Issues فـ GitHub</a> وكتب تعليقك — ولا تحت كيف كاين، إلا كان مفعّل.
+      💬 لديك رأي أو نصيحة حول البرامج؟ <b>الطريقة البسيطة:</b> <a href="https://github.com/wassime14/wassime14.github.io/issues">افتح Issues على GitHub</a> واكتب تعليقك — أو أدناه مباشرة إذا كان مفعّلاً.
     </div>
     <div class="giscus-comments">
       <script src="https://giscus.app/client.js"
@@ -1006,8 +1594,8 @@
 
 <footer>
   <div class="line">
-    💪 <b>GymPedia</b> — مقال شخصي صنع بـ ❤️ من طرف <b>wassime</b> · 2026 ·
-    كيتشارك بهاد الترخيص: حر للنسخ مع الإسناد ·
+    💪 <b>GymPedia</b> — مقال شخصي صُنع بـ ❤️ من طرف <b>wassime</b> · 2026 ·
+    يُشارك بهذه الرخصة: حر للنسخ مع الإسناد ·
     <a href="Gym-Program-PPL.pdf" target="_blank">نسخة PDF</a> ·
     <a href="https://github.com/wassime14/wassime14.github.io">المصدر على GitHub</a>
   </div>
@@ -1019,7 +1607,36 @@ function findInPage() {
   if (q) window.find ? window.find(q) : null;
 }
 
-/* Reading progress bar */
+function toggleTr() {
+  var hidden = document.body.classList.toggle('hide-tr');
+  var s = document.getElementById('trstate');
+  if (s) s.textContent = hidden ? 'إظهار الترجمة' : 'الترجمة';
+}
+
+/* ===== Split chooser ===== */
+function showSplit(k) {
+  var all = document.querySelectorAll('.split');
+  for (var i = 0; i < all.length; i++) all[i].classList.remove('on');
+  var t = document.getElementById('sp-' + k);
+  if (t) t.classList.add('on');
+  var cs = document.querySelectorAll('.choice');
+  for (var j = 0; j < cs.length; j++) {
+    cs[j].classList.toggle('on', cs[j].getAttribute('data-k') === k);
+  }
+  try { localStorage.setItem('gympedia-split', k); } catch (e) {}
+}
+function pickSplit(k) {
+  showSplit(k);
+  var a = document.getElementById('split-area');
+  if (a) a.scrollIntoView({ behavior: 'smooth' });
+}
+window.addEventListener('DOMContentLoaded', function () {
+  try {
+    var k = localStorage.getItem('gympedia-split');
+    if (k && document.getElementById('sp-' + k)) showSplit(k);
+  } catch (e) {}
+});
+
 window.addEventListener('scroll', function () {
   var h = document.documentElement;
   var max = h.scrollHeight - h.clientHeight;
@@ -1027,15 +1644,14 @@ window.addEventListener('scroll', function () {
   document.getElementById('prog').style.width = pct + '%';
 });
 
-/* Rotating sports quotes */
 var QUOTES = [
-  ["ما تقلقش من الألم اليوم... تعلّم باش تعيش باقي حياتك بصفة بطل.", "Muhammad Ali"],
-  ["آخر 3 ولا4 تكرارات هي اللي كيخليو العضلة تكبر.", "Arnold Schwarzenegger"],
-  ["الحديد ما كيكذبش عليك أبداً — كيعطيك ديما حسب اللي عطيتيه.", "Arnold Schwarzenegger"],
-  ["كلشي باغي يولي بوديبلدر... ولكن حتى واحد ما باغي يرفع الأوزان الثقيلة.", "Ronnie Coleman"],
-  ["القوة ما كتجيش من حجم الجسم... كتجيش من راسك.", "Ronnie Coleman"],
-  ["ما خاصكش يكون مثالي باش تبدا... ولكن خاصك تبدا باش تولي مثالي.", "Zig Ziglar"],
-  ["النتيجة ماشي فالجيم وحدة — الجيم كيخليك تتعب، الأكل كيعطيك المادة، والنوم كيخلّي الجسم يصايب.", "GymPedia"]
+  ["هل آلمك الأمر؟ الألم حادّ؟ — تعلّم أن تعيش بقية حياتك كبطل.", "Muhammad Ali"],
+  ["آخر 3 أو 4 تكرارات هي التي تجعل العضلة تكبر.", "Arnold Schwarzenegger"],
+  ["الحديد لا يكذبك أبداً — يعطيك دائماً حسب ما أعطيته.", "Arnold Schwarzenegger"],
+  ["الجميع يريد أن يصبح bodybuilder... لكن لا أحد يريد رفع الأوزان الثقيلة.", "Ronnie Coleman"],
+  ["القوة لا تأتي من حجم الجسم... بل من عقلك.", "Ronnie Coleman"],
+  ["لا يجب أن تكون مثالياً لتبدأ... لكن عليك أن تبدأ لتكون مثالياً.", "Zig Ziglar"],
+  ["النتيجة ليست في الصالة وحدها — الصالة تجعلك تتعب، والأكل يعطيك المادة، والنوم يُصلح الجسم.", "GymPedia"]
 ];
 var qi = 0;
 function renderQuote() {
