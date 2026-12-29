@@ -563,6 +563,28 @@
 .v-blue{background:rgba(77,163,255,.12);border-color:#4da3ff;color:#7cc0ff}
 .bld-stats{font-size:12px;color:#8fa3c7;margin-bottom:8px}
 @media(max-width:900px){.builder{grid-template-columns:1fr}}
+
+/* ===== Print / PDF ===== */
+#printarea{display:none}
+@page{margin:12mm}
+@media print{
+  header,.page,footer,#prog{display:none!important}
+  body{background:#fff!important}
+  #printarea{display:block!important;font-family:'Cairo',sans-serif;color:#111;direction:rtl}
+  #printarea .ph{text-align:center;border-bottom:3px double #11203f;padding-bottom:10px;margin-bottom:14px}
+  #printarea .plogo{font-size:22px;font-weight:900;color:#11203f}
+  #printarea .plogo span{color:#f2b433}
+  #printarea h1{font-size:19px;margin:6px 0 2px;color:#11203f}
+  #printarea .pmeta{font-size:12px;color:#555}
+  #printarea table{width:100%;border-collapse:collapse;margin-top:6px}
+  #printarea th,#printarea td{border:1px solid #8a93a8;padding:6px 8px;font-size:12.5px;text-align:right}
+  #printarea th{background:#11203f;color:#fff;font-size:12px}
+  #printarea td.idx{width:5%;text-align:center;color:#555}
+  #printarea td.en2{font-weight:700;direction:ltr;text-align:right}
+  #printarea td.mu{color:#8a6d00;font-weight:700}
+  #printarea .pfoot{margin-top:16px;font-size:11px;color:#777;text-align:center;border-top:1px solid #ccc;padding-top:8px}
+  #printarea .pstats{display:flex;gap:14px;justify-content:center;font-size:12.5px;margin:8px 0;color:#11203f;font-weight:700}
+}
 </style>
 </head>
 <body>
@@ -599,7 +621,7 @@
     </div>
     <div class="stats">
       <div class="stat"><b>6</b><span>برامج</span></div>
-      <div class="stat"><b>191</b><span>حركة</span></div>
+      <div class="stat"><b>192</b><span>حركة</span></div>
       <div class="stat"><b>6-8</b><span>أسابيع</span></div>
       <div class="stat"><b>RPE 7-8</b><span>مستوى الشدة</span></div>
       <div class="stat"><b>PDF</b><span>4 صفحات</span></div>
@@ -1449,7 +1471,7 @@
   <p class="sub-ar tr">ابنِ برنامجك الخاص — اختر العضلة، فلتر الحركات المشهورة، وحدّد✅ اللي بغيتي</p>
   <div class="note blue">
     <b>🛠️ كيف تشتغل:</b> اختر <b>العضلة</b> من الشريط (مثلاً <span class="en">Chest</span> → تلقى غير حركات الصدر، بلا خلط مع ساقين أو ذراعين) ← فلتر <b>المعدات</b> أو ابحث بالاسم ← اضغط على الحركة لإضافتها إلى برنامجك.
-    منين تختار <b>حركتين على الأقل</b>، كيطلع ليك <b>تقييم تلقائي</b> ديال برنامجك: <b style="color:#ff8a80">أحمر = خايب</b> · <b style="color:#5fe0a0">أخضر = متوسط</b> · <b style="color:#7cc0ff">أزرق = زوين</b>. برنامجك كيتسجّل أوتوماتيك وتعطيه نسخة نصية أو تحمّلها ملف <span class="en">.txt</span>.
+    منين تختار <b>حركتين على الأقل</b>، كيطلع ليك <b>تقييم تلقائي</b> ديال برنامجك: <b style="color:#ff8a80">أحمر = خايب</b> · <b style="color:#5fe0a0">أخضر = متوسط</b> · <b style="color:#7cc0ff">أزرق = زوين</b>. برنامجك كيتسجّل أوتوماتيك — دوز على <b>🖨️ PDF</b> باش يخرج ليك الملف كامل حسب اللي اختارو (ثم اختر <span class="en\">Save as PDF</span> فالنافذة)، ولا <b>📋 نسخ</b> باش تلصقو.
   </div>
 
   <div class="builder" id="bld">
@@ -1471,7 +1493,7 @@
       <div id="blist"><div class="bld-empty">اضغط على الحركات باش تبدا تبني برنامجك 💪</div></div>
       <div class="bld-actions">
         <button onclick="bCopy()">📋 نسخ</button>
-        <button onclick="bDown()">⬇️ تحميل .txt</button>
+        <button onclick="bPrint()">🖨️ PDF</button>
         <button onclick="bClear()">🗑️ مسح الكل</button>
       </div>
     </div>
@@ -1765,6 +1787,8 @@
 </div><!-- /article -->
 </div><!-- /page -->
 
+<div id="printarea"></div>
+
 <footer>
   <div class="line">
     💪 <b>GymPedia</b> — مقال شخصي صُنع بـ ❤️ من طرف <b>wassime</b> · 2026 ·
@@ -1879,11 +1903,15 @@ var EXDB=[
 ["Face Pull","فيس بول","shoulders","Cable","مبتدئ","3×15-20"],
 ["Upright Row","رفع أمامي باربل","shoulders","Barbell","متوسط","3×12-15"],
 ["Front Raise","رفع أمامي دومبل","shoulders","Dumbbell","مبتدئ","3×12-15"],
+["Pike Push-Up","ضغط بايك (وزن الجسم)","shoulders","Bodyweight","متوسط","3×8-12"],
+["Wall Handstand Push-Up","ضغط حائط (وزن الجسم)","shoulders","Bodyweight","متقدم","3×5-8"],
 ["Barbell Shrug","شrug باربل","traps","Barbell","مبتدئ","4×10-15"],
 ["Dumbbell Shrug","شrug دومبل","traps","Dumbbell","مبتدئ","4×12-15"],
 ["Trap Bar Shrug","شrug هكس بار","traps","Other","متوسط","4×10-12"],
 ["Farmer's Walk","مشي المزارع","traps","Other","متوسط","3×40 m"],
 ["Behind-the-Back Shrug","شrug خلف الظهر","traps","Barbell","متقدم","3×12-15"],
+["Scapular Pull-Up","سحب لوح الكتف","traps","Bodyweight","متوسط","3×10"],
+["Prone Y-T-L Raise","رفع مستلقي ي-تي-إل","traps","Bodyweight","متوسط","3×10"],
 ["Barbell Curl","كيرل باربل","biceps","Barbell","مبتدئ","3×8-12"],
 ["EZ-Bar Curl","كيرل إي زد","biceps","Barbell","مبتدئ","3×8-12"],
 ["Incline Dumbbell Curl","كيرل دومبل مائل","biceps","Dumbbell","متوسط","3×10-12"],
@@ -1894,6 +1922,8 @@ var EXDB=[
 ["Cable Curl","كيرل كابل","biceps","Cable","مبتدئ","3×12-15"],
 ["Concentration Curl","كيرل التركيز","biceps","Dumbbell","متوسط","3×10-12"],
 ["Spider Curl","كيرل عنكبوت","biceps","Dumbbell","متقدم","3×10-12"],
+["Towel Curl (Isometric)","كيرل منشفة (ثابت)","biceps","Bodyweight","متوسط","3×20-30 s"],
+["Self-Resistance Curl","كيرل ذاتي المقاومة","biceps","Bodyweight","مبتدئ","3×12"],
 ["Triceps Rope Pushdown","داون بالحبل","triceps","Cable","مبتدئ","3×10-12"],
 ["Bar Pushdown (V-Bar)","داون بالبار","triceps","Cable","مبتدئ","3×10-12"],
 ["Overhead Cable Extension","امتداد كابل فوق الرأس","triceps","Cable","متوسط","3×12-15"],
@@ -2057,12 +2087,24 @@ function bFallback(t){
   try{document.execCommand('copy');alert('تم نسخ البرنامج ✅');}catch(e){alert('تعذّر النسخ — انسخ يدوياً');}
   document.body.removeChild(ta);
 }
-function bDown(){
-  var b=new Blob([bText()],{type:'text/plain;charset=utf-8'});
-  var a=document.createElement('a');a.href=URL.createObjectURL(b);
-  a.download='my-program-gympedia.txt';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
+function bPrint(){
+  if(!bm.sel.length){alert('اضغط على حركات أولاً باش تطبع برنامجك 💪');return;}
+  var g=0,ms={},k;
+  for(k=0;k<bm.sel.length;k++)ms[EXDB[bm.sel[k].i][2]]=1;
+  for(var q in ms)g++;
+  var d=new Date();
+  var ds=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+  var h='<div class="ph"><div class="plogo">Gym<span>Pedia</span> 💪</div><h1>برنامجي الخاص — التدريب</h1>'+
+        '<div class="pmeta">بتاريخ '+ds+' · صُنع بواسطة Muscle Builder Hub</div></div>'+
+        '<div class="pstats"><span>🏋️ '+bm.sel.length+' حركة</span><span>💪 '+g+' عضلة</span><span>📋 برنامج حسب الاختيار</span></div>'+
+        '<table><tr><th>#</th><th>الحركة (English)</th><th>الترجمة</th><th>العضلة</th><th>مجموعات × تكرارات</th></tr>';
+  for(k=0;k<bm.sel.length;k++){
+    var it=bm.sel[k],x=EXDB[it.i];
+    h+='<tr><td class="idx">'+(k+1)+'</td><td class="en2">'+x[0]+'</td><td>'+x[1]+'</td><td class="mu">'+bMus(x[2])+'</td><td>'+it.s+' × '+it.r+'</td></tr>';
+  }
+  h+='</table><div class="pfoot">GymPedia — https://bodybuilderhub.github.io/ · اختر «Save as PDF» أو «حفظ كـ PDF» من نافذة الطباعة لحفظ الملف على جهازك</div>';
+  document.getElementById('printarea').innerHTML=h;
+  window.print();
 }
 bInit();
 </script>
