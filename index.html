@@ -157,6 +157,8 @@
   .hero .hlinks a.ghost:hover { border-color: var(--gold); color: var(--gold); }
   .hero .hlinks a.blue { background: #4da3ff; color: #08152b; box-shadow: 0 4px 14px rgba(77,163,255,.4); animation:pulseB 2.2s infinite; }
   .hero .hlinks a.blue:hover { background: #7cc0ff; }
+  .hero .hlinks a.green { background: #2ecc71; color: #06231a; box-shadow: 0 4px 14px rgba(46,204,113,.35); }
+  .hero .hlinks a.green:hover { background: #5fe0a0; }
   @keyframes pulseB { 0%,100%{box-shadow:0 4px 14px rgba(77,163,255,.4)} 50%{box-shadow:0 4px 22px rgba(77,163,255,.75)} }
   @media (prefers-reduced-motion: reduce){ .hero .hlinks a.blue{animation:none} }
   .choicenote { margin-top: 10px; font-size: 13.5px; color: #c9d6ef; background: rgba(77,163,255,.1); border: 1px dashed rgba(77,163,255,.5); border-radius: 10px; padding: 8px 12px; }
@@ -640,6 +642,7 @@
       <a href="Gym-Program-PPL.pdf" target="_blank">📥 تحميل الـ PDF</a>
       <a class="ghost" href="#choose">اختر برنامجك ↓</a>
       <a class="blue" href="#builder">🛠️ ابن برنامجك الخاص ↙</a>
+      <a class="green" href="#diet">🥗 النظام الغذائي ↙</a>
     </div>
   </div>
 
@@ -739,7 +742,7 @@
       <span class="ic">🥗</span>
       <h4>Nutrition</h4>
       <span class="en2 tr">التغذية</span>
-      <p>بروتين <span class="en">1.6-2.2g</span> لكل كيلو، سعرات كافية (فائض لزيادة الكتلة، عجز لخسارة الدهون)، وكارب قبل التمرين.</p>
+      <p>بروتين <span class="en">1.6-2.2g</span> لكل كيلو، سعرات كافية (فائض لزيادة الكتلة، عجز لخسارة الدهون)، وكارب قبل التمرين. <a href="#diet" style="color:#f2b433">← الخطوات والأطعمة</a></p>
     </div>
     <div class="card gold">
       <span class="ic">😴</span>
@@ -783,10 +786,11 @@
       <li><span class="num">7</span><a href="#builder">Build Your Program <span class="toc-ar tr">— ابن برنامجك (فلتر + علامات + تقييم)</span></a></li>
       <li><span class="num">8</span><a href="#s6">How to Progress <span class="toc-ar tr">— كيف تقدّم + RPE</span></a></li>
       <li><span class="num">9</span><a href="#s7">Warm-up &amp; Nutrition <span class="toc-ar tr">— التسخين والتغذية</span></a></li>
-      <li><span class="num">10</span><a href="#quotes">Sports Quotes <span class="toc-ar tr">— أجواء رياضية</span></a></li>
-      <li><span class="num">11</span><a href="#faq">FAQ <span class="toc-ar tr">— الأسئلة الشائعة (15 سؤالاً)</span></a></li>
-      <li><span class="num">12</span><a href="#s8">References <span class="toc-ar tr">— المراجع والتنويه</span></a></li>
-      <li><span class="num">13</span><a href="#s9">Comments <span class="toc-ar tr">— التعليقات</span></a></li>
+      <li><span class="num">10</span><a href="#diet">Diet System — Cutting &amp; Bulking <span class="toc-ar tr">— النظام الغذائي: تقطير وتضخيم + الأطعمة</span></a></li>
+      <li><span class="num">11</span><a href="#quotes">Sports Quotes <span class="toc-ar tr">— أجواء رياضية</span></a></li>
+      <li><span class="num">12</span><a href="#faq">FAQ <span class="toc-ar tr">— الأسئلة الشائعة (15 سؤالاً)</span></a></li>
+      <li><span class="num">13</span><a href="#s8">References <span class="toc-ar tr">— المراجع والتنويه</span></a></li>
+      <li><span class="num">14</span><a href="#s9">Comments <span class="toc-ar tr">— التعليقات</span></a></li>
     </ol>
   </div>
 
@@ -1542,7 +1546,102 @@
     <li><b>السعرات:</b> خفّف 10-20% إذا أردت تخسيس، وزِد 10% إذا أردت زيادة الكتلة.</li>
     <li><b>الماء:</b> لتر ونصف في اليوم على الأقل، وزِد قليلاً في الصالة.</li>
     <li><b>التوقيت:</b> وجبة فيها كارب + بروتين قبل التمرين بساعة-ساعتين تُحسّن الأداء.</li>
+    <li><b>التخصّص:</b> تريد معرفة سعراتك بالضبط وأنواع الأطعمة لكل هدف؟ راجع <a href="#diet">النظام الغذائي — Cutting &amp; Bulking</a>.</li>
   </ul>
+
+  <h2 id="diet">Diet System — Cutting &amp; Bulking <span class="mw">[<a href="#diet">تعديل</a>]</span></h2>
+  <p class="sub-ar tr">النظام الغذائي — التقطير <span class="en">Cutting</span> (خسارة الدهن) والتضخيم <span class="en">Bulking</span> (زيادة الكتلة)</p>
+
+  <p>الصالة وحدها لا تكفي: <b>نتيجة تدريبك تُكتب في المطبخ</b>. أي رياضي يبحث عن مظهر محدّد يقع في أحد الهدفين — أو يجمع بينهما بالتتابع. هذا القسم يشرح الفرق، وكيف تحسب سعراتك، <b>وأنواع الأطعمة التي تأكلها لتحقيق هدفك بالضبط</b>.</p>
+
+  <div class="note blue">
+    <b>🎯 كيف تختار هدفك؟</b>
+    <ul>
+      <li>وزنك زائد ودهونك مرتفعة (خاصاً في البطن) ← ابدأ بـ <b><span class="en">Cutting</span> (التقطير)</b>: تفقد الدهن مع الحفاظ على عضلتك.</li>
+      <li>نحيف، تعذّر عليك زيادة الوزن، وتريد كتلة عضلية ← ابدأ بـ <b><span class="en">Bulking</span> (التضخيم)</b>: تأكل بفائض محسوب لتبني العضلة.</li>
+      <li>متوسط البنية وبعض الدهون حول الخصر ← <b><span class="en">Body Recomposition</span></b>: فائض صغير جداً + بروتين عالٍ + تدريب قوي — نتائج أبطأ لكن مستمرة.</li>
+    </ul>
+  </div>
+
+  <table class="grid">
+    <tr><th style="width:20%">النقطة</th><th style="width:40%">Bulking — التضخيم</th><th>Cutting — التقطير</th></tr>
+    <tr><td><b>الهدف</b></td><td>زيادة الكتلة العضلية (مع بعض الدهن بالضرورة)</td><td>خسارة الدهن مع الحفاظ على أقصى قدر من العضلات</td></tr>
+    <tr><td><b>السعرات</b></td><td><b>فائض 200-500 سعرة</b> عن حاجتك اليومية</td><td><b>عجز 300-500 سعرة</b> (أو 10-20% من حاجتك)</td></tr>
+    <tr><td><b>معدل التغيّر الأسبوعي</b></td><td>زيادة <b>0.25-0.5 كغ</b> في الأسبوع</td><td>نقص <b>0.5-1%</b> من وزن الجسم في الأسبوع</td></tr>
+    <tr><td><b>Protein (البروتين)</b></td><td><span class="en">1.6-2.2g</span> لكل كيلو من وزنك</td><td><b>2.0-2.4g</b> لكل كيلو — أعلى للحفاظ على العضلات</td></tr>
+    <tr><td><b>Carbs (الكربوهيدرات)</b></td><td>مرتفع: <span class="en">4-7g</span> لكل كيلو — طاقة للحصص الثقيلة</td><td>متوسط: <span class="en">3-5g</span> لكل كيلو — تتركز حول التمرين</td></tr>
+    <tr><td><b>Fats (الدهون)</b></td><td><span class="en">0.8-1.2g</span> لكل كيلو (20-30% من السعرات)</td><td><span class="en">0.6-1g</span> لكل كيلو — لا تنقصها تحت 20%</td></tr>
+    <tr><td><b>الكارديو</b></td><td>خفيف-متوسط (2-3 جلسات) لصحة القلب</td><td>متوسط-عالٍ (3-5 جلسات) لزيادة العجز</td></tr>
+    <tr><td><b>المدة النموذجية</b></td><td>8-16 أسبوعاً ثم راحة أو انتقال للـ <span class="en">Cutting</span></td><td>8-12 أسبوعاً حتى تصل لنسبة الدهن المستهدفة</td></tr>
+    <tr><td><b>الأنسب لـ</b></td><td>النحيف <span class="en">hardgainer</span> · المبتدئ · من يريد كتلة</td><td>من لديه دهون زائدة · من يريد كشف العضلات</td></tr>
+  </table>
+
+  <div class="note green">
+    <b>🧮 احسب سعراتك في 3 خطوات:</b>
+    <ol>
+      <li><b>الأيض الأساسي <span class="en">(BMR)</span>:</b> استخدم معادلة <span class="en">Mifflin-St Jeor</span> — <b>للرجل:</b> <span class="en">10×الوزن + 6.25×الطول − 5×العمر + 5</span> · <b>للمراة:</b> نفس المعادلة مع <span class="en">−161</span> بدل <span class="en">+5</span>.</li>
+      <li><b>الحرقة اليومية <span class="en">(TDEE)</span>:</b> اضرب النتيجة في معامل النشاط — <span class="en">1.2</span> (قليل الحركة) · <span class="en">1.375</span> (خفيف) · <span class="en">1.55</span> (متوسط — أغلب المتمرنين) · <span class="en">1.725</span> (عالٍ).</li>
+      <li><b>طبّق هدفك:</b> <b>Bulking</b> = الحرقة + 200-500 · <b>Cutting</b> = الحرقة − 300-500.</li>
+    </ol>
+    <b>مثال عملي:</b> رجل25 سنة، وزنه 75 كغ، طوله 180 سم، يتمرّن 3-4 مرات أسبوعياً ← <span class="en">BMR ≈ 1755</span> · <span class="en">TDEE ≈ 2720</span> سعرة ← <b style="color:#7cc0ff">Bulking ≈ 3000-3200</b> · <b style="color:#5fe0a0">Cutting ≈ 2200-2400</b> سعرة يومياً.
+  </div>
+
+  <h3 id="food-list">Food by Goal — الأطعمة التي تحقق هدفك</h3>
+  <p class="sub-ar">أنواع الأطعمة الأساسية وكيف تتعامل معها حسب الهدف — <b style="color:#f2b433">نفس الأطعمة، تختلف الكميات</b>:</p>
+
+  <table class="grid">
+    <tr><th style="width:26%">المجموعة</th><th style="width:44%">أمثلة (كمية واقعية)</th><th>دورها في الهدف</th></tr>
+    <tr><td><b>🥩 البروتين</b><br><span class="en">Protein</span></td><td>صدر دجاج مشوي <b>150-200g</b> · لحم أحمر قليل الدهن · سمك (تونة/سلمون) <b>150-200g</b> · بيض 3-5 حبات · زبادي/لبن قليل الدسم · تونة معلّبة بالماء · عدس وحمص مسلوق</td><td><b>أساس الاتنين</b> — يبني العضلة ويحميها من الانهيار في الـ <span class="en">Cutting</span> · شاركها على 3-5 وجبات (<b>0.4g لكل كغ</b> في كل وجبة)</td></tr>
+    <tr><td><b>🍚 الكربوهيدرات</b><br><span class="en">Carbs</span></td><td>أرز · بطاطا وحلوة البطاطا · شوفان · خبز قمح كامل · معكرونة قمح · موز وتمر</td><td><b>Bulking:</b> زِد الحصة (مثلاً أرز مطبوخ من 150g إلى 250g) · <b>Cutting:</b> قلّلها 20-30%، اختر الأليافية (شوفان، أرز بني) واجعل الخضار تملأ نصف الصحن</td></tr>
+    <tr><td><b>🫒 الدهون الصحية</b><br><span class="en">Fats</span></td><td>زيت زيتون · أفوكادو · لوز وجوز · زبدة الفول السوداني الطبيعية · صفار البيض</td><td>هرمونات وتراكم الطاقة · <b>Cutting:</b> راقب الكمية (المكسرات سعراتها مرتفعة — حفنة كافية) · <b>Bulking:</b> أسهل طريقة لزيادة السعرات</td></tr>
+    <tr><td><b>🥦 الخضار والفواكه</b></td><td>سبانخ · بروكلي · ملفوف · طماطم · فلفل · موز · توت · برتقال · تمر</td><td>ألياف وفيتامينات وامتصاص أفضل — <b>أساس في الهدفين</b> · في الـ <span class="en">Cutting</span>: الخضار قبل الوجبة تملأ المعدة وتنقص الشهية</td></tr>
+    <tr><td><b>💧 الماء</b></td><td>3-4 لترات يومياً (أكثر في الصالة وفي الحر)</td><td>أداء أفضل · شبع أكبر في الـ <span class="en">Cutting</span> · استشفاء أسرع</td></tr>
+    <tr><td><b>🚫 قلّل أو امنع</b></td><td>مشروبات غازية وعصائر مركّبة · <span class="en">Fast food</span> · حلويات ومعجنات · رقائق <span class="en">Chips</span> · الكحول</td><td>سعرات فارغة تُفسد الهدف — في الـ <span class="en">Cutting</span> تُنهي العجز بسرعة، وفي الـ <span class="en">Bulking</span> تزيد الدهن بلا عضلات</td></tr>
+  </table>
+
+  <div class="cards">
+    <div class="card gold">
+      <span class="ic">📈</span>
+      <h4>Bulking Day</h4>
+      <span class="en2 tr">يوم نموذجي — تضخيم (~3000 سعرة)</span>
+      <p>
+        <b>الفطور:</b> شوفان + موز + بيض3-4 + زبادي<br>
+        <b>سناك:</b> زبادي + حفنة لوز + عسل<br>
+        <b>الغداء:</b> أرز 250g + صدر دجاج 200g + خضار + ملعقة زيت زيتون<br>
+        <b>قبل التمرين:</b> موز + تمر<br>
+        <b>العشاء:</b> بطاطا + سمك أو لحم + سلطة<br>
+        <b>قبل النوم:</b> زبادي + مكسرات
+      </p>
+    </div>
+    <div class="card gold">
+      <span class="ic">📉</span>
+      <h4>Cutting Day</h4>
+      <span class="en2 tr">يوم نموذجي — تقطير (~2200 سعرة)</span>
+      <p>
+        <b>الفطور:</b> بيض2 + خبز قمح كامل + خضار<br>
+        <b>الغداء:</b> أرز 150g + دجاج 150g + خضار كثيرة<br>
+        <b>سناك:</b> تفاح + زبادي قليل الدسم<br>
+        <b>العشاء:</b> سمك أو دجاج + سلطة كبيرة + بطاطا صغيرة<br>
+        <b>قبل النوم:</b> كوب لبن<br>
+        <b>قبل التمرين:</b> وجبة كارب + بروتين بساعة
+      </p>
+    </div>
+  </div>
+
+  <div class="note gold" style="border-inline-start-color:#f2b433;background:rgba(242,180,51,.08)">
+    <b>⚖️ قواعد النجاح:</b>
+    <ul>
+      <li><b>وازن نفسك أسبوعياً</b> (صباحاً، على الريق، بعد نفس الروتين) — القياس لا يكذب.</li>
+      <li>إذا تغيّر وزنك أقل من المتوقع بعد <b>2-3 أسابيع</b> ← عدّل السعرات بـ 200-300 ثم أعد التقييم.</li>
+      <li><b>Protein ثابت في الهدفين</b> — ما تنقصوش أبداً عند خسارة الدهن.</li>
+      <li>لا تفقد أكثر من <b>1%</b> من وزنك أسبوعياً في الـ <span class="en">Cutting</span> — أسرع من ذلك = خسارة عضلات.</li>
+      <li>خسّن دورة واحدة ثم راجع: <span class="en">Bulking</span> و<span class="en">Cutting</span> يتغيّران — <b>الاستمرارية أهم من الكمال</b>.</li>
+    </ul>
+  </div>
+
+  <div class="note blue">
+    <b>🔗 مرتبط بالبرامج:</b> التغذية تُطبَّق على جميع البرامج الستة — راجع <a href="#s7">قواعد التغذية الأساسية</a>، وبني جدول تمارينك من <a href="#builder">ابن برنامجك الخاص</a>.
+  </div>
 
   <h2 id="quotes">Sports Quotes <span class="mw">[<a href="#quotes">تعديل</a>]</span></h2>
   <p class="sub-ar tr">أجواء رياضية — اقتباسات</p>
