@@ -597,6 +597,28 @@
   #printarea .pfoot{margin-top:16px;font-size:11px;color:#777;text-align:center;border-top:1px solid #ccc;padding-top:8px}
   #printarea .pstats{display:flex;gap:14px;justify-content:center;font-size:12.5px;margin:8px 0;color:#11203f;font-weight:700}
 }
+/* ===== Calorie Calculator ===== */
+.calc{background:#0f1b33;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;margin:16px 0}
+.calc h4{margin:0 0 4px;color:#f2b433;font-size:16px}
+.calc .csub2{font-size:12.5px;color:#8fa3c7;margin-bottom:12px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
+.calc label{display:block;font-size:12px;color:#c9d6ef;font-weight:700;margin-bottom:4px}
+.calc input,.calc select{width:100%;box-sizing:border-box;background:#0b1528;border:1px solid rgba(255,255,255,.15);color:#eaf1f2;border-radius:8px;padding:9px 10px;font-family:inherit;font-size:14px}
+.calc input:focus,.calc select:focus{outline:none;border-color:#f2b433}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;background:#16264a;border:1px solid rgba(255,255,255,.12);color:#c9d6ef;padding:8px 4px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:13px;transition:.15s}
+.seg button.on{background:#f2b433;color:#11203f;font-weight:800;border-color:#f2b433}
+.calc-go{margin-top:12px;background:#4da3ff;color:#08152b;border:none;border-radius:10px;padding:11px 30px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;transition:.15s}
+.calc-go:hover{background:#7cc0ff}
+.calc-out{display:none;margin-top:14px;background:#0b1528;border:1px dashed rgba(242,180,51,.5);border-radius:10px;padding:14px}
+.calc-out.show{display:block}
+.co-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:10px}
+.co-box{background:#142243;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 16px;text-align:center;min-width:118px}
+.co-box b{display:block;font-size:22px;color:#f2b433;font-weight:900}
+.co-box span{font-size:11.5px;color:#8fa3c7}
+.co-tip{font-size:13px;color:#c9d6ef;text-align:center;line-height:1.8}
+.co-err{color:#ff8a80;font-size:13px;text-align:center}
+@media(max-width:600px){.co-box{min-width:100px;padding:8px 10px}.co-box b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -742,7 +764,7 @@
       <span class="ic">🥗</span>
       <h4>Nutrition</h4>
       <span class="en2 tr">التغذية</span>
-      <p>بروتين <span class="en">1.6-2.2g</span> لكل كيلو، سعرات كافية (فائض لزيادة الكتلة، عجز لخسارة الدهون)، وكارب قبل التمرين. <a href="#diet" style="color:#f2b433">← الخطوات والأطعمة</a></p>
+      <p>بروتين <span class="en">1.6-2.2g</span> لكل كيلو، <span class="en">Calories</span> كافية (فائض لزيادة الكتلة، عجز لخسارة الدهون)، وكارب قبل التمرين. <a href="#diet" style="color:#f2b433">← الخطوات والأطعمة</a></p>
     </div>
     <div class="card gold">
       <span class="ic">😴</span>
@@ -771,7 +793,7 @@
   </div>
 
   <div class="note blue">
-    <b>⚡ فوائد Bodybuilding:</b> زيادة في الكتلة العضلية والقوة · وضعية جسدية أفضل · حرق سعرات أعلى حتى وأنت مرتاح · عظام أقوى · تحسّن في الثقة والتركيز · تحسّن الصحة العامة وتقليل خطر الإصابات.
+    <b>⚡ فوائد Bodybuilding:</b> زيادة في الكتلة العضلية والقوة · وضعية جسدية أفضل · حرق <span class="en">Calories</span> أعلى حتى وأنت مرتاح · عظام أقوى · تحسّن في الثقة والتركيز · تحسّن الصحة العامة وتقليل خطر الإصابات.
   </div>
 
   <div class="toc">
@@ -1543,16 +1565,16 @@
   <ul>
     <li><b>Protein:</b> <span class="en">1.6-2.2g</span> لكل كيلو من وزنك في اليوم.</li>
     <li><b>النوم:</b> 7-9 ساعات — العضلات تكبر في النوم لا في الصالة.</li>
-    <li><b>السعرات:</b> خفّف 10-20% إذا أردت تخسيس، وزِد 10% إذا أردت زيادة الكتلة.</li>
+    <li><b><span class="en">Calories</span>:</b> خفّف 10-20% إذا أردت تخسيس، وزِد 10% إذا أردت زيادة الكتلة.</li>
     <li><b>الماء:</b> لتر ونصف في اليوم على الأقل، وزِد قليلاً في الصالة.</li>
     <li><b>التوقيت:</b> وجبة فيها كارب + بروتين قبل التمرين بساعة-ساعتين تُحسّن الأداء.</li>
-    <li><b>التخصّص:</b> تريد معرفة سعراتك بالضبط وأنواع الأطعمة لكل هدف؟ راجع <a href="#diet">النظام الغذائي — Cutting &amp; Bulking</a>.</li>
+    <li><b>التخصّص:</b> تريد معرفة <span class="en">Calories</span> بالضبط وأنواع الأطعمة لكل هدف؟ راجع <a href="#diet">النظام الغذائي — Cutting &amp; Bulking</a>.</li>
   </ul>
 
   <h2 id="diet">Diet System — Cutting &amp; Bulking <span class="mw">[<a href="#diet">تعديل</a>]</span></h2>
   <p class="sub-ar tr">النظام الغذائي — التقطير <span class="en">Cutting</span> (خسارة الدهن) والتضخيم <span class="en">Bulking</span> (زيادة الكتلة)</p>
 
-  <p>الصالة وحدها لا تكفي: <b>نتيجة تدريبك تُكتب في المطبخ</b>. أي رياضي يبحث عن مظهر محدّد يقع في أحد الهدفين — أو يجمع بينهما بالتتابع. هذا القسم يشرح الفرق، وكيف تحسب سعراتك، <b>وأنواع الأطعمة التي تأكلها لتحقيق هدفك بالضبط</b>.</p>
+  <p>الصالة وحدها لا تكفي: <b>نتيجة تدريبك تُكتب في المطبخ</b>. أي رياضي يبحث عن مظهر محدّد يقع في أحد الهدفين — أو يجمع بينهما بالتتابع. هذا القسم يشرح الفرق، وكيف تحسب <span class="en">Calories</span>، <b>وأنواع الأطعمة التي تأكلها لتحقيق هدفك بالضبط</b>.</p>
 
   <div class="note blue">
     <b>🎯 كيف تختار هدفك؟</b>
@@ -1566,24 +1588,59 @@
   <table class="grid">
     <tr><th style="width:20%">النقطة</th><th style="width:40%">Bulking — التضخيم</th><th>Cutting — التقطير</th></tr>
     <tr><td><b>الهدف</b></td><td>زيادة الكتلة العضلية (مع بعض الدهن بالضرورة)</td><td>خسارة الدهن مع الحفاظ على أقصى قدر من العضلات</td></tr>
-    <tr><td><b>السعرات</b></td><td><b>فائض 200-500 سعرة</b> عن حاجتك اليومية</td><td><b>عجز 300-500 سعرة</b> (أو 10-20% من حاجتك)</td></tr>
+    <tr><td><b><span class="en">Calories</span></b></td><td><b>فائض 200-500 <span class="en">Calorie</span></b> عن حاجتك اليومية</td><td><b>عجز 300-500 <span class="en">Calorie</span></b> (أو 10-20% من حاجتك)</td></tr>
     <tr><td><b>معدل التغيّر الأسبوعي</b></td><td>زيادة <b>0.25-0.5 كغ</b> في الأسبوع</td><td>نقص <b>0.5-1%</b> من وزن الجسم في الأسبوع</td></tr>
     <tr><td><b>Protein (البروتين)</b></td><td><span class="en">1.6-2.2g</span> لكل كيلو من وزنك</td><td><b>2.0-2.4g</b> لكل كيلو — أعلى للحفاظ على العضلات</td></tr>
     <tr><td><b>Carbs (الكربوهيدرات)</b></td><td>مرتفع: <span class="en">4-7g</span> لكل كيلو — طاقة للحصص الثقيلة</td><td>متوسط: <span class="en">3-5g</span> لكل كيلو — تتركز حول التمرين</td></tr>
-    <tr><td><b>Fats (الدهون)</b></td><td><span class="en">0.8-1.2g</span> لكل كيلو (20-30% من السعرات)</td><td><span class="en">0.6-1g</span> لكل كيلو — لا تنقصها تحت 20%</td></tr>
+    <tr><td><b>Fats (الدهون)</b></td><td><span class="en">0.8-1.2g</span> لكل كيلو (20-30% من <span class="en">Calories</span>)</td><td><span class="en">0.6-1g</span> لكل كيلو — لا تنقصها تحت 20%</td></tr>
     <tr><td><b>الكارديو</b></td><td>خفيف-متوسط (2-3 جلسات) لصحة القلب</td><td>متوسط-عالٍ (3-5 جلسات) لزيادة العجز</td></tr>
     <tr><td><b>المدة النموذجية</b></td><td>8-16 أسبوعاً ثم راحة أو انتقال للـ <span class="en">Cutting</span></td><td>8-12 أسبوعاً حتى تصل لنسبة الدهن المستهدفة</td></tr>
     <tr><td><b>الأنسب لـ</b></td><td>النحيف <span class="en">hardgainer</span> · المبتدئ · من يريد كتلة</td><td>من لديه دهون زائدة · من يريد كشف العضلات</td></tr>
   </table>
 
   <div class="note green">
-    <b>🧮 احسب سعراتك في 3 خطوات:</b>
-    <ol>
-      <li><b>الأيض الأساسي <span class="en">(BMR)</span>:</b> استخدم معادلة <span class="en">Mifflin-St Jeor</span> — <b>للرجل:</b> <span class="en">10×الوزن + 6.25×الطول − 5×العمر + 5</span> · <b>للمراة:</b> نفس المعادلة مع <span class="en">−161</span> بدل <span class="en">+5</span>.</li>
-      <li><b>الحرقة اليومية <span class="en">(TDEE)</span>:</b> اضرب النتيجة في معامل النشاط — <span class="en">1.2</span> (قليل الحركة) · <span class="en">1.375</span> (خفيف) · <span class="en">1.55</span> (متوسط — أغلب المتمرنين) · <span class="en">1.725</span> (عالٍ).</li>
-      <li><b>طبّق هدفك:</b> <b>Bulking</b> = الحرقة + 200-500 · <b>Cutting</b> = الحرقة − 300-500.</li>
-    </ol>
-    <b>مثال عملي:</b> رجل25 سنة، وزنه 75 كغ، طوله 180 سم، يتمرّن 3-4 مرات أسبوعياً ← <span class="en">BMR ≈ 1755</span> · <span class="en">TDEE ≈ 2720</span> سعرة ← <b style="color:#7cc0ff">Bulking ≈ 3000-3200</b> · <b style="color:#5fe0a0">Cutting ≈ 2200-2400</b> سعرة يومياً.
+    <b>🧮 Calories — الحساب ببساطة:</b>
+    <ul>
+      <li><b><span class="en">Calories</span> = الطاقة التي تستهلكها يومياً</b> — أقل منها تخسر، أكثر منها تزيد.</li>
+      <li><b><span class="en">BMR</span> (الأيض الأساسي):</b> ما يحتاجه جسمك من Calories في الراحة — الحاسبة تحسبه من وزنك وطولك وعمرك.</li>
+      <li><b><span class="en">TDEE</span> (الحرقة اليومية):</b> = <span class="en">BMR ×</span> معامل نشاطك — هذا هو رقمك الأساسي.</li>
+      <li><b>الهدف:</b> <b>Bulking</b> = <span class="en">TDEE + 350</span> Calories · <b>Cutting</b> = <span class="en">TDEE − 400</span> Calories · <b>Protein</b> ثابت <span class="en">1.6-2.2g</span> لكل كيلو.</li>
+    </ul>
+    <b>💡 لا تحسب يدوياً:</b> استعمل <a href="#calcc">الحاسبة البسيطة</a> أدناه — أدخل بياناتك وستظهر لك <span class="en">Calories</span> و<span class="en">Protein</span> جاهزة.
+  </div>
+
+  <div class="calc" id="calcc" onkeydown="if(event.key==='Enter'){calcCal()}">
+    <h4>🧮 الحاسبة البسيطة — احسب <span class="en">Calories</span> في ثانية</h4>
+    <div class="csub2">أدخل بياناتك واضغط "احسب" — الحاسبة تقوم بالمعادلة كاملة نيابةً عنك.</div>
+    <div class="calc-grid">
+      <div>
+        <label>الجنس</label>
+        <div class="seg"><button id="sxm" class="on" onclick="setSex('m')">👨 رجل</button><button id="sxf" onclick="setSex('f')">👩 امرأة</button></div>
+      </div>
+      <div><label>العمر (سنة)</label><input type="number" id="cage" value="25" min="13" max="99"></div>
+      <div><label>الوزن (كغ)</label><input type="number" id="cw" value="75" min="30" max="250"></div>
+      <div><label>الطول (سم)</label><input type="number" id="ch" value="180" min="120" max="230"></div>
+      <div>
+        <label>مستوى النشاط</label>
+        <select id="ca">
+          <option value="1.2">قليل الحركة (مكتب)</option>
+          <option value="1.375">خفيف (1-3 تمارين)</option>
+          <option value="1.55" selected>متوسط (3-5 تمارين)</option>
+          <option value="1.725">عالٍ (6-7 تمارين)</option>
+          <option value="1.9">رياضي يومياً</option>
+        </select>
+      </div>
+      <div>
+        <label>الهدف</label>
+        <select id="cg">
+          <option value="cut">📉 تخسيس الدهن (Cutting)</option>
+          <option value="keep" selected>⚖️ تثبيت الوزن</option>
+          <option value="bulk">📈 زيادة الكتلة (Bulking)</option>
+        </select>
+      </div>
+    </div>
+    <button class="calc-go" onclick="calcCal()">💡 احسب</button>
+    <div class="calc-out" id="cout"></div>
   </div>
 
   <h3 id="food-list">Food by Goal — الأطعمة التي تحقق هدفك</h3>
@@ -1593,17 +1650,17 @@
     <tr><th style="width:26%">المجموعة</th><th style="width:44%">أمثلة (كمية واقعية)</th><th>دورها في الهدف</th></tr>
     <tr><td><b>🥩 البروتين</b><br><span class="en">Protein</span></td><td>صدر دجاج مشوي <b>150-200g</b> · لحم أحمر قليل الدهن · سمك (تونة/سلمون) <b>150-200g</b> · بيض 3-5 حبات · زبادي/لبن قليل الدسم · تونة معلّبة بالماء · عدس وحمص مسلوق</td><td><b>أساس الاتنين</b> — يبني العضلة ويحميها من الانهيار في الـ <span class="en">Cutting</span> · شاركها على 3-5 وجبات (<b>0.4g لكل كغ</b> في كل وجبة)</td></tr>
     <tr><td><b>🍚 الكربوهيدرات</b><br><span class="en">Carbs</span></td><td>أرز · بطاطا وحلوة البطاطا · شوفان · خبز قمح كامل · معكرونة قمح · موز وتمر</td><td><b>Bulking:</b> زِد الحصة (مثلاً أرز مطبوخ من 150g إلى 250g) · <b>Cutting:</b> قلّلها 20-30%، اختر الأليافية (شوفان، أرز بني) واجعل الخضار تملأ نصف الصحن</td></tr>
-    <tr><td><b>🫒 الدهون الصحية</b><br><span class="en">Fats</span></td><td>زيت زيتون · أفوكادو · لوز وجوز · زبدة الفول السوداني الطبيعية · صفار البيض</td><td>هرمونات وتراكم الطاقة · <b>Cutting:</b> راقب الكمية (المكسرات سعراتها مرتفعة — حفنة كافية) · <b>Bulking:</b> أسهل طريقة لزيادة السعرات</td></tr>
+    <tr><td><b>🫒 الدهون الصحية</b><br><span class="en">Fats</span></td><td>زيت زيتون · أفوكادو · لوز وجوز · زبدة الفول السوداني الطبيعية · صفار البيض</td><td>هرمونات وتراكم الطاقة · <b>Cutting:</b> راقب الكمية (المكسرات عالية في <span class="en">Calories</span> — حفنة كافية) · <b>Bulking:</b> أسهل طريقة لزيادة <span class="en">Calories</span></td></tr>
     <tr><td><b>🥦 الخضار والفواكه</b></td><td>سبانخ · بروكلي · ملفوف · طماطم · فلفل · موز · توت · برتقال · تمر</td><td>ألياف وفيتامينات وامتصاص أفضل — <b>أساس في الهدفين</b> · في الـ <span class="en">Cutting</span>: الخضار قبل الوجبة تملأ المعدة وتنقص الشهية</td></tr>
     <tr><td><b>💧 الماء</b></td><td>3-4 لترات يومياً (أكثر في الصالة وفي الحر)</td><td>أداء أفضل · شبع أكبر في الـ <span class="en">Cutting</span> · استشفاء أسرع</td></tr>
-    <tr><td><b>🚫 قلّل أو امنع</b></td><td>مشروبات غازية وعصائر مركّبة · <span class="en">Fast food</span> · حلويات ومعجنات · رقائق <span class="en">Chips</span> · الكحول</td><td>سعرات فارغة تُفسد الهدف — في الـ <span class="en">Cutting</span> تُنهي العجز بسرعة، وفي الـ <span class="en">Bulking</span> تزيد الدهن بلا عضلات</td></tr>
+    <tr><td><b>🚫 قلّل أو امنع</b></td><td>مشروبات غازية وعصائر مركّبة · <span class="en">Fast food</span> · حلويات ومعجنات · رقائق <span class="en">Chips</span> · الكحول</td><td><span class="en">Calories</span> فارغة تُفسد الهدف — في الـ <span class="en">Cutting</span> تُنهي العجز بسرعة، وفي الـ <span class="en">Bulking</span> تزيد الدهن بلا عضلات</td></tr>
   </table>
 
   <div class="cards">
     <div class="card gold">
       <span class="ic">📈</span>
       <h4>Bulking Day</h4>
-      <span class="en2 tr">يوم نموذجي — تضخيم (~3000 سعرة)</span>
+      <span class="en2 tr">يوم نموذجي — تضخيم (~3000 <span class="en">Calories</span>)</span>
       <p>
         <b>الفطور:</b> شوفان + موز + بيض3-4 + زبادي<br>
         <b>سناك:</b> زبادي + حفنة لوز + عسل<br>
@@ -1616,7 +1673,7 @@
     <div class="card gold">
       <span class="ic">📉</span>
       <h4>Cutting Day</h4>
-      <span class="en2 tr">يوم نموذجي — تقطير (~2200 سعرة)</span>
+      <span class="en2 tr">يوم نموذجي — تقطير (~2200 <span class="en">Calories</span>)</span>
       <p>
         <b>الفطور:</b> بيض2 + خبز قمح كامل + خضار<br>
         <b>الغداء:</b> أرز 150g + دجاج 150g + خضار كثيرة<br>
@@ -1632,7 +1689,7 @@
     <b>⚖️ قواعد النجاح:</b>
     <ul>
       <li><b>وازن نفسك أسبوعياً</b> (صباحاً، على الريق، بعد نفس الروتين) — القياس لا يكذب.</li>
-      <li>إذا تغيّر وزنك أقل من المتوقع بعد <b>2-3 أسابيع</b> ← عدّل السعرات بـ 200-300 ثم أعد التقييم.</li>
+      <li>إذا تغيّر وزنك أقل من المتوقع بعد <b>2-3 أسابيع</b> ← عدّل <span class="en">Calories</span> بـ 200-300 ثم أعد التقييم.</li>
       <li><b>Protein ثابت في الهدفين</b> — ما تنقصوش أبداً عند خسارة الدهن.</li>
       <li>لا تفقد أكثر من <b>1%</b> من وزنك أسبوعياً في الـ <span class="en">Cutting</span> — أسرع من ذلك = خسارة عضلات.</li>
       <li>خسّن دورة واحدة ثم راجع: <span class="en">Bulking</span> و<span class="en">Cutting</span> يتغيّران — <b>الاستمرارية أهم من الكمال</b>.</li>
@@ -1719,7 +1776,7 @@
     <div class="ans">
       الأسباب الأشهر:
       <ul>
-        <li><b>السعرات:</b> تأكل بكمية أقل مما يحتاجها جسمك — تحتاج <b>فائض سعري خفيفاً</b> (200-300 سعرة)</li>
+        <li><b><span class="en">Calories</span>:</b> تأكل بكمية أقل مما يحتاجها جسمك — تحتاج <b>فائض <span class="en">Calories</span> خفيفاً</b> (200-300)</li>
         <li><b>لا تُسجّل:</b> بدون تسجيل لن تعرف هل تزيد فعلاً في الحمل</li>
         <li><b>التحميل التدريجي:</b> تفعل نفس الأوزان كل أسبوع = العضلة لا سبب لها لتكيف</li>
         <li><b>النوم والضغط:</b> قلة النوم تزيد الكورتيزول وتقلّل النمو</li>
@@ -1763,7 +1820,7 @@
     <summary>هل هذا البرنامج مناسب للنساء أيضاً؟</summary>
     <div class="ans">
       <b>نعم، 100%.</b> جميع البرامج الست تُطبَّق على الجميع (المبادئ نفسها: تحميل تدريجي، Protein كافٍ، استشفاء).
-      <br>الفرق فقط: النسب والأهداف — إذا كان الهدف <b>Cutting</b>، زِد الـ Cardio قليلاً وعجزاً سعرياً خفيفاً؛ وإذا كان الهدف <b>Bulking</b>، كمّل كما هو.
+      <br>الفرق فقط: النسب والأهداف — إذا كان الهدف <b>Cutting</b>، زِد الـ Cardio قليلاً وعجز <span class="en">Calories</span> خفيفاً؛ وإذا كان الهدف <b>Bulking</b>، كمّل كما هو.
       <br>ليس صحيحاً أن التمرين بوزن ثقيل سيجعل المرأة «متكتلة» — هذا يحتاج هرمونات لا تمتلكها بشكل طبيعي.
     </div>
   </details>
@@ -1974,6 +2031,34 @@ function renderQuote() {
 }
 function nextQuote() { qi = (qi + 1) % QUOTES.length; renderQuote(); }
 setInterval(nextQuote, 7000);
+
+/* ===== Calorie Calculator ===== */
+var csex='m';
+function setSex(s){csex=s;document.getElementById('sxm').className=(s==='m'?'on':'');document.getElementById('sxf').className=(s==='f'?'on':'');}
+function calcCal(){
+  var age=+document.getElementById('cage').value, w=+document.getElementById('cw').value, h=+document.getElementById('ch').value;
+  var act=+document.getElementById('ca').value, goal=document.getElementById('cg').value;
+  var o=document.getElementById('cout');
+  if(!(age>=13&&age<=99&&w>=30&&w<=250&&h>=120&&h<=230)){
+    o.className='calc-out show';
+    o.innerHTML='<div class="co-err">تحقق من القيم المدخلة: العمر 13-99 سنة · الوزن 30-250 كغ · الطول 120-230 سم</div>';
+    return;
+  }
+  var bmr=10*w+6.25*h-5*age+(csex==='m'?5:-161);
+  var tdee=bmr*act;
+  var target,tip,label;
+  if(goal==='cut'){target=tdee-400;label='Calories — التقطير (عجز 400)';tip='انقص 0.5-1% من وزنك أسبوعياً · البروتين مرتفع · لا تتجاوز سرعة نقصان 1% أسبوعياً.';}
+  else if(goal==='bulk'){target=tdee+350;label='Calories — التضخيم (فائض 350)';tip='المطلوب زيادة 0.25-0.5 كغ أسبوعياً · إن زاد وزنك أسرع من ذلك قلّل 200 Calories.';}
+  else {target=tdee;label='Calories — تثبيت الوزن';tip='وازن نفسك أسبوعياً في نفس الوقت — إن تغيّر وزنك أكثر من كيلو في أسبوعين، عدّل Calories.';}
+  var prot=Math.round(w*(goal==='cut'?2.2:1.8));
+  o.className='calc-out show';
+  o.innerHTML='<div class="co-row">'+
+    '<div class="co-box"><b>'+Math.round(bmr)+'</b><span>الأيض الأساسي BMR</span></div>'+
+    '<div class="co-box"><b>'+Math.round(tdee)+'</b><span>الحرقة اليومية TDEE</span></div>'+
+    '<div class="co-box" style="border-color:#f2b433"><b>'+Math.round(target)+'</b><span>'+label+'</span></div>'+
+    '<div class="co-box"><b>'+prot+'g</b><span>Protein يومياً</span></div>'+
+    '</div><div class="co-tip">'+tip+'<br>ثبّت هذه الـ <span class="en">Calories</span> أسبوعين ثم قِس وزنك: لم يتغيّر؟ ← عدّل ±200 وأعد التقييم.</div>';
+}
 
 /* ===== Program Builder (119 famous exercises) ===== */
 var EXDB=[
