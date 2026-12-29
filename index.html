@@ -529,6 +529,9 @@
     .quote, .card, .choice { flex: 1 1 100%; }
     .day { flex: 1 1 44%; }
     .toc { min-width: 0; }
+    table.grid { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .hwrap .by { display: none; }
+    .stats .stat { min-width: 0; padding: 8px 10px; }
   }
 /* ===== Program Builder ===== */
 .builder{display:grid;grid-template-columns:1fr 340px;gap:16px;margin:18px 0}
@@ -642,7 +645,7 @@
 
   <div class="qbar">
     <span class="qmark">❝</span>
-    <span class="qtext" id="qrot">لا تقلق من الألم اليوم... تعلّم أن تعيش بقية حياتك كبطل. — <span class="who">Muhammad Ali</span></span>
+    <span class="qtext" id="qrot">هل آلمك الأمر؟ الألم حادّ؟ — تعلّم أن تعيش بقية حياتك كبطل. — <span class="who">Muhammad Ali</span></span>
     <button class="qnext" onclick="nextQuote()" title="الاقتباس التالي">↻</button>
   </div>
 
@@ -685,9 +688,9 @@
       💡 <b>كيف تختار؟</b> تدربت أقل من 6 أشهر؟ ← <b>Full Body</b> أو <b>Upper/Lower</b> ·
       مستوى متوسط ووقت كافٍ؟ ← <b>PPL</b> (6 أيام) أو <b>Upper/Lower</b> (4 أيام) ·
       متقدّم ومحب التنوع؟ ← <b>Arnold</b> · أردت تركيزاً كاملاً لعضلة كل يوم؟ ← <b>Bodypart</b> ·
-      رجعت بعد إصابة أو راحة طويلة؟ ← ابدأ بـ <b>Full Body</b> 3 أيام · ما عندكش اشتراك الصالة أو الوقت؟ ← <b>Home Workout</b> فالبيت.
+      رجعت بعد إصابة أو راحة طويلة؟ ← ابدأ بـ <b>Full Body</b> 3 أيام · لا يملك اشتراك الصالة أو الوقت؟ ← <b>Home Workout</b> في البيت.
     </div>
-    <div class="choicenote">🛠️ ما لقيتي البرنامج اللي يناسبك؟ <a href="#builder">ابنِ برنامجك الخاص ↙</a> — فلتر حسب العضلة والمعدات · <b>119 حركة</b> مشهورة · تقييم تلقائي بألوان · تصدير <b>PDF</b></div>
+    <div class="choicenote">🛠️ لم تجد البرنامج المناسب لك؟ <a href="#builder">ابنِ برنامجك الخاص ↙</a> — فلتر حسب العضلة والمعدات · <b>119 حركة</b> مشهورة · تقييم تلقائي بألوان · تصدير <b>PDF</b></div>
   </div>
 
   <div class="hatnote">مقال رئيسي: <a href="#s0">تدريب القوة</a> — جميع المستويات · من 3 إلى 6 أيام في الأسبوع</div>
@@ -702,7 +705,7 @@
       <tr><td class="k">النوع</td><td>تقسيمات عضلية (Splits)</td></tr>
       <tr><td class="k">المستوى</td><td>مبتدئ ← متقدم</td></tr>
       <tr><td class="k">أيام التدريب</td><td>3-6 حسب البرنامج</td></tr>
-      <tr><td class="k">مدة الحصة</td><td>45-75 دقيقة</td></tr>
+      <tr><td class="k">مدة الحصة</td><td>30-75 دقيقة (حسب البرنامج)</td></tr>
       <tr><td class="k">المعدات</td><td><span class="en">Gym</span> كامل</td></tr>
       <tr><td class="k">مدة الدورة</td><td>6-8 أسابيع</td></tr>
       <tr><td class="k">مستوى الشدة</td><td><span class="en">RPE 7-8</span></td></tr>
@@ -723,14 +726,14 @@
     <div class="tr-line tr"><b>الترجمة:</b> كمال الأجسام نشاط رياضي مبني على <b>المقاومة</b> — تُدرب عضلاتك ضد حمل خارجي (باربل، دومبل، ماكينات، كابلات) لزيادة <b>الكتلة العضلية</b> و<b>القوة</b> و<b>المظهر</b> و<b>الأداء</b>. ليس مجرد «رفع أوزان»: بل علم يركّز على الأداء الصحيح، والتحميل التدريجي، والتغذية، والاستشفاء.</div>
   </div>
 
-  <p>تنبّه <b>Bodybuilding</b> العضلة عن طريق <b>التوتر الميكانيكي</b> (<span class="en">mechanical tension</span>) و<b>الإجهاد الأيضي</b> (<span class="en">muscle damage / metabolic stress</span>)، ثم تتعافى العضلة وتكبر — وهذه هي عملية الـ <span class="en">hypertrophy</span>. وللوصول إلى نتيجة، تحتاج إلى 3 أركان تعمل معاً:</p>
+  <p>تحفّز <b>Bodybuilding</b> العضلة عن طريق <b>التوتر الميكانيكي</b> (<span class="en">mechanical tension</span>) و<b>الإجهاد الأيضي</b> (<span class="en">muscle damage / metabolic stress</span>)، ثم تتعافى العضلة وتكبر — وهذه هي عملية الـ <span class="en">hypertrophy</span>. وللوصول إلى نتيجة، تحتاج إلى 3 أركان تعمل معاً:</p>
 
   <div class="cards">
     <div class="card gold">
       <span class="ic">🏋️</span>
       <h4>Training</h4>
       <span class="en2 tr">التدريب</span>
-      <p>حِمْل ثقيل، مدى أوسع من التكرارات، وتحميل تدريجي مستمر. بدون زيادة في الحمل، لن تتكيف العضلة.</p>
+      <p>حِمْل ثقيل، مدى تكرارات أوسع، وتحميل تدريجي مستمر. بدون زيادة في الحمل، لن تتكيف العضلة.</p>
     </div>
     <div class="card gold">
       <span class="ic">🥗</span>
@@ -804,7 +807,7 @@
   <div class="note">
     <b>📌 القواعد الذهبية (تسري على جميع البرامج):</b>
     <ul>
-      <li><b>التسخين:</b> 5-10 دقائق <span class="en">cardio</span> + مجموعتان خفيفان على نفس الحركة.</li>
+      <li><b>التسخين:</b> 5-10 دقائق <span class="en">cardio</span> + مجموعتان خفيفتان على نفس الحركة.</li>
       <li><b>الأداء:</b> <span class="en">full range of motion</span> دائماً، بدون <span class="en">momentum</span> وبدون قفز في الوزن.</li>
       <li><b>التنفس:</b> شهيق قبل النزول، زفير عند الجهد.</li>
       <li><b>التسجيل:</b> سجّل كل حصة (وزن + تكرارات) — بدون تسجيل لن تعرف هل تقدّمت.</li>
@@ -864,7 +867,7 @@
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
       <tr><td class="num2 idx">1</td><td class="en">Barbell Back Squat</td><td class="num2">4 × 6-8</td><td class="num2">3 min</td><td class="note-c">الحركة الملكية — عمق على الأقل <span class="en">parallel</span></td></tr>
       <tr><td class="num2 idx">2</td><td class="en">Leg Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">بدون رفع الـ <span class="en">Glutes</span></td></tr>
-      <tr><td class="num2 idx">3</td><td class="en">Romanian Deadlift</td><td class="num2">3 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">نزول متحكَّم حتى تشعر بالانتساخ</td></tr>
+      <tr><td class="num2 idx">3</td><td class="en">Romanian Deadlift</td><td class="num2">3 × 8-10</td><td class="num2">2-3 min</td><td class="note-c">نزول متحكَّم حتى تشعر بالإطالة</td></tr>
       <tr><td class="num2 idx">4</td><td class="en">Lying Leg Curl</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">ثبّت في الأعلى ثانيتين</td></tr>
       <tr><td class="num2 idx">5</td><td class="en">Leg Extension</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">إنهاء على الـ <span class="en">Quads</span></td></tr>
       <tr><td class="num2 idx">6</td><td class="en">Standing Calf Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">تأخير في الهبوط 2-3 ثواني</td></tr>
@@ -937,7 +940,7 @@
     <b>✅ مزايا وعيوب Upper/Lower:</b>
     <ul>
       <li><b>مزايا:</b> 4 أيام فقط في الأسبوع · استشفاء ممتاز بين الحصص · تكرار عالٍ لكل عضلة (مرتان أسبوعياً) · حصة Upper تجمع صدر + ظهر + أكتاف = كفاءة عالية في الوقت.</li>
-      <li><b>عيوب:</b> الحصة طويلة قليلاً (8 حركات) — لذلك قُسّمت إلى نسختين A/B · أقل تنوعاً من PPL لمن يريد 6 أيام.</li>
+      <li><b>عيوب:</b> الحصة طويلة قليلاً (7 حركات) — لذلك قُسّمت إلى نسختين A/B · أقل تنوعاً من PPL لمن يريد 6 أيام.</li>
     </ul>
   </div>
 
@@ -985,7 +988,7 @@
     <div class="sess-h">UPPER B <span class="dayof">الخميس</span> <span class="focus">Focus: Shoulders &amp; Back</span><span class="dur">~70 min</span></div>
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
-      <tr><td class="num2 idx">1</td><td class="en">Overhead Press (Barbell)</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الأساسية للأكتاف — جذع مشدود</td></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Standing Overhead Press</td><td class="num2">4 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">الأساسية للأكتاف — جذع مشدود</td></tr>
       <tr><td class="num2 idx">2</td><td class="en">Chest-Supported Row</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">ثبّت ثانيتين في النهاية</td></tr>
       <tr><td class="num2 idx">3</td><td class="en">Incline Dumbbell Press</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">زاوية 30° — <span class="en">Upper Chest</span></td></tr>
       <tr><td class="num2 idx">4</td><td class="en">Face Pull</td><td class="num2">3 × 15-20</td><td class="num2">60 s</td><td class="note-c">صحة الكتف — لا تهملها</td></tr>
@@ -1063,7 +1066,7 @@
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
       <tr><td class="num2 idx">1</td><td class="en">Deadlift</td><td class="num2">3 × 5</td><td class="num2">3 min</td><td class="note-c">أساسية ثقيلة — مرة واحدة أسبوعياً فقط</td></tr>
-      <tr><td class="num2 idx">2</td><td class="en">Overhead Press (Barbell)</td><td class="num2">3 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">جذع مشدود — بدون انحناء للخلف</td></tr>
+      <tr><td class="num2 idx">2</td><td class="en">Standing Overhead Press</td><td class="num2">3 × 6-8</td><td class="num2">2-3 min</td><td class="note-c">جذع مشدود — بدون انحناء للخلف</td></tr>
       <tr><td class="num2 idx">3</td><td class="en">Barbell Row</td><td class="num2">3 × 8-10</td><td class="num2">2 min</td><td class="note-c">ثبات في الجذع</td></tr>
       <tr><td class="num2 idx">4</td><td class="en">Barbell Curl</td><td class="num2">3 × 8-10</td><td class="num2">60 s</td><td class="note-c">بدون تأرجح</td></tr>
       <tr><td class="num2 idx">5</td><td class="en">Leg Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">حجم إضافي للساقين</td></tr>
@@ -1271,7 +1274,7 @@
     <div class="sess-h">SHOULDERS <span class="dayof">الأربعاء</span> <span class="focus">Focus: Delts · Traps</span><span class="dur">~65 min</span></div>
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
-      <tr><td class="num2 idx">1</td><td class="en">Seated Dumbbell Press</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">الأساسية — أوزان ثقيلة</td></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Seated Dumbbell Shoulder Press</td><td class="num2">4 × 8-10</td><td class="num2">2 min</td><td class="note-c">الأساسية — أوزان ثقيلة</td></tr>
       <tr><td class="num2 idx">2</td><td class="en">Machine Shoulder Press</td><td class="num2">3 × 10-12</td><td class="num2">2 min</td><td class="note-c">ثبات أعلى — إكمال الحجم</td></tr>
       <tr><td class="num2 idx">3</td><td class="en">Dumbbell Lateral Raise</td><td class="num2">4 × 12-15</td><td class="num2">60 s</td><td class="note-c">الـ <span class="en">Side Delts</span> — وزن خفيف</td></tr>
       <tr><td class="num2 idx">4</td><td class="en">Cable Lateral Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">ضغط ثابت طوال الحركة</td></tr>
@@ -1317,7 +1320,7 @@
     <tr><td>نظام التدريب</td><td><span class="en">Home Workout</span> — وزن الجسم + أدوات بسيطة (كرسي، حقيبة ثقيلة، منشفة، درج)</td></tr>
     <tr><td>أيام التدريب</td><td><b>4 أيام</b> (الاثنين · الأربعاء · الجمعة · السبت) + 3 أيام راحة</td></tr>
     <tr><td>مدة الحصة</td><td>30-45 دقيقة فقط</td></tr>
-    <tr><td>الراحة بين المجموعات</td><td><b>60-90 ثانية</b> (الحركات بوزن خفيف — الراحة الأطول تكفي للمجموعات الأخيرة)</td></tr>
+    <tr><td>الراحة بين المجموعات</td><td><b>45-90 ثانية</b> (الحركات بوزن خفيف — الراحة الأقصر للتمارين الخفيفة)</td></tr>
     <tr><td>مستوى الشدة</td><td><span class="en">RPE 7-8</span> — اقترب من الفشل في آخر تكرارين</td></tr>
     <tr><td>مبدأ التقدّم</td><td>زِد التكرارات أولاً (مثلاً <span class="en">Push-Up</span> من 10 إلى 20) ثم أضف وزناً للحقيبة أو الحزام</td></tr>
     <tr><td>الأنسب لـ</td><td>المبتدئ · من لا يملك اشتراك الصالة · السفر والبيت والإجازة · أول 4-8 أسابيع من التدريب</td></tr>
@@ -1327,8 +1330,8 @@
   <div class="note green">
     <b>✅ مزايا وعيوب Home Workout:</b>
     <ul>
-      <li><b>مزايا:</b> بلا معدات وبلا اشتراك · في أي مكان وأي وقت · حصص قصيرة (30-45 دقيقة) · سهل جداً للمبتدئ · ممتاز للعودة بعد فترة راحة.</li>
-      <li><b>عيوب:</b> التقدّم محدود — ما كاينش الأثقال الثقيلة · حركات <span class="en">Pull</span> (السحب) أصعب تنفيذاً في البيت · بعد 3-4 أشهر تحتاج أوزان حقيقية ← انتقل لبرامج الـ <span class="en">Gym</span>.</li>
+      <li><b>مزايا:</b> بدون معدات وبدون اشتراك · في أي مكان وأي وقت · حصص قصيرة (30-45 دقيقة) · سهل جداً للمبتدئ · ممتاز للعودة بعد فترة راحة.</li>
+      <li><b>عيوب:</b> التقدّم محدود — لا توجد أوزان ثقيلة · حركات <span class="en">Pull</span> (السحب) أصعب تنفيذاً في البيت · بعد 3-4 أشهر تحتاج أوزان حقيقية ← انتقل لبرامج الـ <span class="en">Gym</span>.</li>
     </ul>
   </div>
 
@@ -1362,14 +1365,14 @@
     <div class="sess-h">HOME B <span class="dayof">الأربعاء</span> <span class="focus">Focus: Legs + Core</span><span class="dur">~40 min</span></div>
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
-      <tr><td class="num2 idx">1</td><td class="en">Bodyweight Squat</td><td class="num2">4 × 15-25</td><td class="num2">60-90 s</td><td class="note-c">عمق كامل — الوركان للأمام</td></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Bodyweight Squat</td><td class="num2">4 × 15-25</td><td class="num2">60-90 s</td><td class="note-c">عمق كامل — الركبتان للأمام</td></tr>
       <tr><td class="num2 idx">2</td><td class="en">Bulgarian Split Squat</td><td class="num2">3 × 10-12</td><td class="num2">60-90 s</td><td class="note-c">قدم خلف على الكرسي — لكل رجل</td></tr>
       <tr><td class="num2 idx">3</td><td class="en">Walking Lunge</td><td class="num2">3 × 12</td><td class="num2">60 s</td><td class="note-c">خطوة طويلة وثابتة — لكل رجل</td></tr>
       <tr><td class="num2 idx">4</td><td class="en">Glute Bridge</td><td class="num2">4 × 15-20</td><td class="num2">60 s</td><td class="note-c">ثبّت ثانيتين في الأعلى</td></tr>
-      <tr><td class="num2 idx">5</td><td class="en">Single-Leg Glute Bridge</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">برج رجل — لكل رجل</td></tr>
+      <tr><td class="num2 idx">5</td><td class="en">Single-Leg Glute Bridge</td><td class="num2">3 × 10-12</td><td class="num2">60 s</td><td class="note-c">رفع رجل واحدة — لكل رجل</td></tr>
       <tr><td class="num2 idx">6</td><td class="en">Calf Raise (on stairs)</td><td class="num2">4 × 15-20</td><td class="num2">45 s</td><td class="note-c">على حافة الدرج — تأخير في الهبوط</td></tr>
       <tr><td class="num2 idx">7</td><td class="en">Lying Leg Raise</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">الظهر ملتصق بالأرض</td></tr>
-      <tr><td class="num2 idx">8</td><td class="en">Russian Twist</td><td class="num2">3 × 20</td><td class="num2">60 s</td><td class="note-c">بكرة أو بلا — لكل جهة 10</td></tr>
+      <tr><td class="num2 idx">8</td><td class="en">Russian Twist</td><td class="num2">3 × 20</td><td class="num2">60 s</td><td class="note-c">كرة أو بدونها — لكل جهة 10</td></tr>
     </table>
   </div>
 
@@ -1383,7 +1386,7 @@
       <tr><td class="num2 idx">4</td><td class="en">Superman Hold</td><td class="num2">3 × 15-20</td><td class="num2">60 s</td><td class="note-c">استلقاء على البطن — رفع الأطراف</td></tr>
       <tr><td class="num2 idx">5</td><td class="en">Reverse Snow Angel</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">على البطن — <span class="en">Rear Delts</span></td></tr>
       <tr><td class="num2 idx">6</td><td class="en">Backpack Curl</td><td class="num2">3 × 12-15</td><td class="num2">60 s</td><td class="note-c">رفع الحقيبة — <span class="en">Biceps</span></td></tr>
-      <tr><td class="num2 idx">7</td><td class="en">Towel Curl (isometric)</td><td class="num2">3 × 20-30 s</td><td class="num2">60 s</td><td class="note-c">شدّ المنشفة بالمرفقين مثنين</td></tr>
+      <tr><td class="num2 idx">7</td><td class="en">Towel Curl (Isometric)</td><td class="num2">3 × 20-30 s</td><td class="num2">60 s</td><td class="note-c">شدّ المنشفة بالمرفقين مثنين</td></tr>
     </table>
   </div>
 
@@ -1391,7 +1394,7 @@
     <div class="sess-h">HOME D <span class="dayof">السبت</span> <span class="focus">Focus: Full Body + Cardio</span><span class="dur">~40 min</span></div>
     <table class="grid">
       <tr><th style="width:4%">#</th><th style="width:30%">الحركة</th><th class="num2" style="width:17%">مجموعات × تكرارات</th><th class="num2" style="width:13%">الراحة</th><th>ملاحظة</th></tr>
-      <tr><td class="num2 idx">1</td><td class="en">Burpee</td><td class="num2">4 × 8-12</td><td class="num2">60-90 s</td><td class="note-c">كامل — بدون قفز إلا كنت مبتدئاً</td></tr>
+      <tr><td class="num2 idx">1</td><td class="en">Burpee</td><td class="num2">4 × 8-12</td><td class="num2">60-90 s</td><td class="note-c">كامل — بدون قفز إذا كنت مبتدئاً</td></tr>
       <tr><td class="num2 idx">2</td><td class="en">Jump Squat</td><td class="num2">3 × 12-15</td><td class="num2">60-90 s</td><td class="note-c">هبوط ناعم — حماية الركبة</td></tr>
       <tr><td class="num2 idx">3</td><td class="en">Mountain Climber</td><td class="num2">3 × 30-45 s</td><td class="num2">60 s</td><td class="note-c">سرعة متوسطة — البطن مشدود</td></tr>
       <tr><td class="num2 idx">4</td><td class="en">Inchworm</td><td class="num2">3 × 8-10</td><td class="num2">60 s</td><td class="note-c">مشي باليدان ثم العودة</td></tr>
@@ -1405,7 +1408,7 @@
   </div><!-- /split-area -->
 
   <h2 id="s5">Exercise Library <span class="mw">[<a href="#s5">تعديل</a>]</span></h2>
-  <p class="sub-ar tr">دليل الحركات حسب العضلة — القائمة الكاملة للحركات المستخدمة في جميع البرامج، إضافة إلى بدائل معتمدة يمكنك استبدالها:</p>
+  <p class="sub-ar tr">دليل الحركات حسب العضلة — القائمة الأساسية لبرامج الـ <span class="en">Gym</span> مع بدائل معتمدة يمكنك استبدالها، وحركات البيت متوفرة في <a href="#builder">مكتبة ابن برنامجك</a>:</p>
   <div class="lib">
     <div class="grp"><h4>Chest — 7 حركات</h4><ul>
       <li><span class="en">Barbell Bench Press</span><span class="tg key">أساسية</span></li>
@@ -1428,7 +1431,7 @@
       <li><span class="en">Face Pull</span><span class="tg">Rear Delts</span></li>
     </ul></div>
     <div class="grp"><h4>Shoulders — 6 حركات</h4><ul>
-      <li><span class="en">Seated Dumbbell Press</span><span class="tg key">أساسية</span></li>
+      <li><span class="en">Seated Dumbbell Shoulder Press</span><span class="tg key">أساسية</span></li>
       <li><span class="en">Machine Shoulder Press</span><span class="tg">ثبات</span></li>
       <li><span class="en">Dumbbell Lateral Raise</span><span class="tg">Lateral</span></li>
       <li><span class="en">Cable Lateral Raise</span><span class="tg">ضغط ثابت</span></li>
@@ -1477,16 +1480,16 @@
   </div>
 
   <h2 id="builder">Build Your Program <span class="mw">[<a href="#builder">تعديل</a>]</span></h2>
-  <p class="sub-ar tr">ابنِ برنامجك الخاص — اختر العضلة، فلتر الحركات المشهورة، وحدّد✅ اللي بغيتي</p>
+  <p class="sub-ar tr">ابنِ برنامجك الخاص — اختر العضلة، فلتر الحركات المشهورة، وحدّد ما تريده</p>
   <div class="note blue">
-    <b>🛠️ كيف تشتغل:</b> اختر <b>العضلة</b> من الشريط (مثلاً <span class="en">Chest</span> → تلقى غير حركات الصدر، بلا خلط مع ساقين أو ذراعين) ← فلتر <b>المعدات</b> أو ابحث بالاسم ← اضغط على الحركة لإضافتها إلى برنامجك.
-    منين تختار <b>حركتين على الأقل</b>، كيطلع ليك <b>تقييم تلقائي</b> ديال برنامجك: <b style="color:#ff8a80">أحمر = خايب</b> · <b style="color:#5fe0a0">أخضر = متوسط</b> · <b style="color:#7cc0ff">أزرق = زوين</b>. برنامجك كيتسجّل أوتوماتيك — دوز على <b>🖨️ PDF</b> باش يخرج ليك الملف كامل حسب اللي اختارو (ثم اختر <span class="en\">Save as PDF</span> فالنافذة)، ولا <b>📋 نسخ</b> باش تلصقو.
+    <b>🛠️ كيف تعمل:</b> اختر <b>العضلة</b> من الشريط (مثلاً <span class="en">Chest</span> → ستجد حركات الصدر فقط، بدون خلط مع ساقين أو ذراعين) ← فلتر <b>المعدات</b> أو ابحث بالاسم ← اضغط على الحركة لإضافتها إلى برنامجك.
+    عندما تختار <b>حركتين على الأقل</b>، يظهر لك <b>تقييم تلقائي</b> لبرنامجك: <b style="color:#ff8a80">أحمر = رديء</b> · <b style="color:#5fe0a0">أخضر = متوسط</b> · <b style="color:#7cc0ff">أزرق = ممتاز</b>. يُحفظ برنامجك تلقائياً — اضغط على <b>🖨️ PDF</b> ليُخرج لك الملف كاملاً حسب ما اخترته (ثم اختر <span class="en">Save as PDF</span> في النافذة)، أو <b>📋 نسخ</b> لتلصقه.
   </div>
 
   <div class="builder" id="bld">
     <div class="bld-main">
       <div class="bld-filters">
-        <div class="bld-lab">💪 العضلة (فلتر صارم — بلا خلط):</div>
+        <div class="bld-lab">💪 العضلة (فلتر صارم — بدون خلط):</div>
         <div class="chips" id="mchips"></div>
         <div class="bld-lab">🔧 المعدات:</div>
         <div class="chips" id="echips"></div>
@@ -1499,7 +1502,7 @@
       <div class="bld-pt">📋 برنامجي <span class="bld-count" id="bcount">0</span></div>
       <div class="bld-stats" id="bstats">لم تختر أي حركة بعد</div>
       <div class="bverdict" id="bverdict"></div>
-      <div id="blist"><div class="bld-empty">اضغط على الحركات باش تبدا تبني برنامجك 💪</div></div>
+      <div id="blist"><div class="bld-empty">اضغط على الحركات لكي تبدأ ببناء برنامجك 💪</div></div>
       <div class="bld-actions">
         <button onclick="bCopy()">📋 نسخ</button>
         <button onclick="bPrint()">🖨️ PDF</button>
@@ -1547,7 +1550,7 @@
 
   <div class="quotes">
     <div class="quote">
-      <p>"لا تقلق من الألم اليوم... تعلّم أن تعيش بقية حياتك كبطل."</p>
+      <p>"هل آلمك الأمر؟ الألم حادّ؟ — تعلّم أن تعيش بقية حياتك كبطل."</p>
       <div class="who">Muhammad Ali<span>أعظم ملاكم في التاريخ</span></div>
     </div>
     <div class="quote">
@@ -1765,7 +1768,7 @@
     <li><span class="marker">^</span> Israetel et al. (2019). <i>Scientific Principles of Strength Training</i> — حجم التدريب (Volume) ومبادئ الـ M.E.V / M.V.</li>
   </ol>
   <div class="note red">
-    <b>⚠️ تنويه:</b> هذا المقال لأغراض تثقيفية شخصية وليس نصيحة طبية — استشر <span class="en">professional</span> قبل أن تبدأ أي برنامج، خصوصاً إذا كانت لديك إصابة سابقة.
+    <b>⚠️ تنويه:</b> هذا المقال لأغراض تثقيفية شخصية وليس نصيحة طبية — استشر <b>مختصاً</b> قبل أن تبدأ أي برنامج، خصوصاً إذا كانت لديك إصابة سابقة.
   </div>
 
   <h2 id="s9">Comments <span class="mw">[<a href="#s9">تعديل</a>]</span></h2>
@@ -1873,7 +1876,7 @@ function renderQuote() {
 function nextQuote() { qi = (qi + 1) % QUOTES.length; renderQuote(); }
 setInterval(nextQuote, 7000);
 
-/* ===== Program Builder (113 famous exercises) ===== */
+/* ===== Program Builder (119 famous exercises) ===== */
 var EXDB=[
 ["Barbell Bench Press","ضغط الباربل","chest","Barbell","مبتدئ","4×6-8"],
 ["Incline Barbell Press","ضغط باربل مائل","chest","Barbell","متوسط","3×8-10"],
@@ -1896,7 +1899,7 @@ var EXDB=[
 ["Single-Arm Dumbbell Row","جذب دومبل يد وحدة","back","Dumbbell","مبتدئ","3×10-12"],
 ["Pull-Up","سحب علوي","back","Bodyweight","متقدم","4×6-10"],
 ["Chin-Up","سحب بقبضة","back","Bodyweight","متقدم","3×8-10"],
-["Lat Pulldown (Wide)","سحب لات واسع","back","Cable","مبتدئ","3×10-12"],
+["Lat Pulldown","سحب لات واسع","back","Cable","مبتدئ","3×10-12"],
 ["Close-Grip Lat Pulldown","سحب لات مقرب","back","Cable","مبتدئ","3×10-12"],
 ["Straight-Arm Pulldown","سحب ذراعين مستقيمتين","back","Cable","متوسط","3×12-15"],
 ["Seated Machine Row","جذب ماكينة جالس","back","Machine","مبتدئ","3×10-12"],
@@ -1987,7 +1990,7 @@ var EXDB=[
 ["Russian Twist","تويست روسي","core","Dumbbell","متوسط","3×20"],
 ["Bicycle Crunch","كرانش دراجة","core","Bodyweight","مبتدئ","3×20"],
 ["Lying Leg Raise","رفع رجل راقد","core","Bodyweight","متوسط","3×12-15"],
-["Decline Sit-Up"," сит أب هابط","core","Bodyweight","متوسط","3×15-20"],
+["Decline Sit-Up","سيت أب هابط","core","Bodyweight","متوسط","3×15-20"],
 ["Pallof Press","بريف كابل","core","Cable","متوسط","3×10-12"],
 ["Thruster","ثراستر","full","Barbell","متقدم","3×8-10"],
 ["Kettlebell Swing","سوينج كيتل بيل","full","Other","متوسط","4×15-20"],
@@ -2026,7 +2029,7 @@ function bRender(){
     if(bm.q&&x[0].toLowerCase().indexOf(bm.q)<0&&x[1].indexOf(bm.q)<0)continue;
     var on=bSel(i)>=0;
     h+='<div class="ex'+(on?' on':'')+'" onclick="bToggle('+i+')"><span class="add">'+(on?'✔':'＋')+'</span><div class="xn">'+x[0]+'</div><div class="xa">'+x[1]+'</div><div class="xt"><span class="tg2">'+x[3]+'</span><span class="tg2">'+x[4]+'</span><span class="tg2">'+x[5]+'</span></div></div>';}
-  if(!h)h='<div class="bld-empty" style="grid-column:1/-1">ما كايناش حركات بهاد الفلتر — جرّب معدات أخرى</div>';
+  if(!h)h='<div class="bld-empty" style="grid-column:1/-1">لا توجد حركات بهذا الفلتر — جرّب معدات أخرى</div>';
   document.getElementById('bgrid').innerHTML=h;
 }
 function bSel(i){for(var k=0;k<bm.sel.length;k++)if(bm.sel[k].i===i)return k;return -1;}
@@ -2050,30 +2053,30 @@ function bList(){
   var h='';
   for(k=0;k<n;k++){var it=bm.sel[k],x=EXDB[it.i];
     h+='<div class="bp"><span class="bn">'+(k+1)+'. '+x[0]+'</span><input class="bi" value="'+it.s+'" onchange="bUpd('+k+',\'s\',this.value)" title="عدد المجموعات"><span style="color:#8fa3c7">×</span><input class="bi" value="'+it.r+'" onchange="bUpd('+k+',\'r\',this.value)" title="التكرارات"><span class="bx" onclick="bRm('+k+')" title="حذف">✕</span></div>';}
-  if(!n)h='<div class="bld-empty">اضغط على الحركات باش تبدا تبني برنامجك 💪</div>';
+  if(!n)h='<div class="bld-empty">اضغط على الحركات لكي تبدأ ببناء برنامجك 💪</div>';
   document.getElementById('blist').innerHTML=h;
   bVerdict(n,g,ms);
 }
 function bVerdict(n,g,ms){
   var el=document.getElementById('bverdict');
-  if(n<2){el.className='bverdict show v-idle';el.textContent='قيّم برنامجك: أضف حركتين على الأقل باش نحلّلو ليك';return;}
+  if(n<2){el.className='bverdict show v-idle';el.textContent='قيّم برنامجك: أضف حركتين على الأقل لنحلله لك';return;}
   var has=function(a){for(var i=0;i<a.length;i++)if(ms[a[i]])return true;return false;};
   var hasLegs=has(['quads','hamstrings','glutes','calves']);
   var hasArms=has(['biceps','triceps','forearms']);
   var hasBigUp=!!(ms.chest||ms.back||ms.shoulders);
   var cls,txt;
   if(hasLegs&&hasArms&&!hasBigUp){
-    cls='v-red';txt='❌ خايب: كتخلط الساقين مع الذراعين بلا صدر/ظهر/أكتاف — هادي ماشي برنامج متوازن. ركّز على عضلة كبيرة واحدة في الحصة (مثلاً صدر + ترايسبس، أو ساقين + بطن).';
+    cls='v-red';txt='❌ رديء: تخلط الساقين مع الذراعين بدون صدر/ظهر/أكتاف — هذا ليس برنامجاً متوازناً. ركّز على عضلة كبيرة واحدة في الحصة (مثلاً صدر + ترايسبس، أو ساقين + بطن).';
   }else if(n<4){
-    cls='v-red';txt='❌ خايب: '+n+' حركات فقط — البرنامج الحقيقي كيبدا من 4 حركات على الأقل (3-5 مجموعات لكل عضلة).';
+    cls='v-red';txt='❌ رديء: '+n+' حركات فقط — البرنامج الحقيقي يبدأ من 4 حركات على الأقل (3-5 مجموعات لكل عضلة).';
   }else if(g===1&&n>8){
-    cls='v-red';txt='❌ خايب: '+n+' حركة لعضلة وحدة — الحصة كتطول وبلا فائدة إضافية. خليها بين 4 و8 حركات.';
+    cls='v-red';txt='❌ رديء: '+n+' حركة لعضلة واحدة — الحصة تطول بدون فائدة إضافية. اجعلها بين 4 و8 حركات.';
   }else if((g===1&&n>=4&&n<=8)||(g>=3&&n>=6)||(g===2&&n>=7)){
-    cls='v-blue';txt='✅ زوين! برنامج متوازن بمعايير البرامج الحقيقية — '+n+' حركة كيغطي '+g+' عضلة. سجّل تقدّمك فيه وكمّل عليه.';
+    cls='v-blue';txt='✅ ممتاز! برنامج متوازن بمعايير البرامج الحقيقية — '+n+' حركة تغطي '+g+' عضلة. سجّل تقدّمك فيه وواصل عليه.';
   }else{
     var BIG=['chest','back','shoulders','quads','hamstrings','glutes'],miss='';
     for(var i=0;i<BIG.length;i++)if(!ms[BIG[i]]){miss=BIG[i];break;}
-    cls='v-green';txt='🟡 متوسط: برنامج كيبدا وواجد — '+n+' حركة ف'+g+' عضلة. ناقصو توازن: زيد حركات لـ '+bAr(miss)+' باش يكمل ويولي زوين.';
+    cls='v-green';txt='🟡 متوسط: برنامج جيد ويبدأ يتشكّل — '+n+' حركة في '+g+' عضلة. ينقصه التوازن: أضف حركات لـ '+bAr(miss)+' ليكتمل ويصبح ممتازاً.';
   }
   el.className='bverdict show '+cls;el.textContent=txt;
 }
@@ -2097,14 +2100,14 @@ function bFallback(t){
   document.body.removeChild(ta);
 }
 function bPrint(){
-  if(!bm.sel.length){alert('اضغط على حركات أولاً باش تطبع برنامجك 💪');return;}
+  if(!bm.sel.length){alert('اضغط على حركات أولاً لكي تطبع برنامجك 💪');return;}
   var g=0,ms={},k;
   for(k=0;k<bm.sel.length;k++)ms[EXDB[bm.sel[k].i][2]]=1;
   for(var q in ms)g++;
   var d=new Date();
   var ds=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
   var h='<div class="ph"><div class="plogo">Gym<span>Pedia</span> 💪</div><h1>برنامجي الخاص — التدريب</h1>'+
-        '<div class="pmeta">بتاريخ '+ds+' · صُنع بواسطة Muscle Builder Hub</div></div>'+
+        '<div class="pmeta">بتاريخ '+ds+' · GymPedia — من طرف wassime</div></div>'+
         '<div class="pstats"><span>🏋️ '+bm.sel.length+' حركة</span><span>💪 '+g+' عضلة</span><span>📋 برنامج حسب الاختيار</span></div>'+
         '<table><tr><th>#</th><th>الحركة (English)</th><th>الترجمة</th><th>العضلة</th><th>مجموعات × تكرارات</th></tr>';
   for(k=0;k<bm.sel.length;k++){
